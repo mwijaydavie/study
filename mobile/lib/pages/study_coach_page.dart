@@ -5,7 +5,7 @@ import '../coach/study_journal.dart';
 import '../design.dart';
 import '../study_data.dart';
 import '../ui/desk_motion.dart';
-import 'finance_quiz_page.dart';
+import 'practice_quiz_page.dart';
 
 class StudyCoachPage extends StatefulWidget {
   const StudyCoachPage({
@@ -32,10 +32,14 @@ class _StudyCoachPageState extends State<StudyCoachPage>
       : widget.data.courses.keys.first;
   final _minutes = TextEditingController();
   late String _editingDay;
-  late String? _source =
-      widget.data.financeQuiz?.sources.containsKey(widget.initialSource) == true
-      ? widget.initialSource
-      : null;
+  late final _initialPack =
+      widget.data.practiceQuiz?.sources[widget.initialSource];
+  late String? _source = _initialPack?.id;
+  late String? _subject =
+      _initialPack?.subject ??
+      (widget.data.practiceQuiz?.subjects.contains('FN200') == true
+          ? 'FN200'
+          : null);
   String? _error;
 
   String _dayAt(DateTime at) => campusDayKey(campusDayOf(at));
@@ -134,13 +138,15 @@ class _StudyCoachPageState extends State<StudyCoachPage>
   }
 
   void _practice() {
-    final questions = widget.data.financeQuiz?.practice(sourceId: _source);
+    final questions = widget.data.practiceQuiz?.practice(
+      sourceId: _source,
+      subject: _subject,
+    );
     if (questions == null || questions.isEmpty) return;
-    if (questions.isEmpty) return;
     FocusScope.of(context).unfocus();
     Navigator.of(context).push<void>(
       MaterialPageRoute(
-        builder: (_) => FinanceQuizPage(
+        builder: (_) => PracticeQuizPage(
           questions: questions,
           journal: widget.journal,
           now: widget.now,
@@ -160,7 +166,12 @@ class _StudyCoachPageState extends State<StudyCoachPage>
         Text(
           'Dakika ${day.totalMinutes}',
           key: const Key('coach-today-minutes'),
-          style: deskType(25, weight: FontWeight.w800, color: violet.ink),
+          style: deskType(
+            context,
+            25,
+            weight: FontWeight.w800,
+            color: violet.ink,
+          ),
         ),
         const SizedBox(height: 5),
         Text(
@@ -169,12 +180,12 @@ class _StudyCoachPageState extends State<StudyCoachPage>
               : day.minutesByCourse.entries
                     .map((entry) => '${entry.key}: ${entry.value}m')
                     .join('  ·  '),
-          style: deskType(12.5, color: violet.ink),
+          style: deskType(context, 12.5, color: violet.ink),
         ),
         const Divider(height: 18),
         Text(
           'Quiz leo: ${day.correct} / ${day.answered} sahihi',
-          style: deskType(12, color: violet.ink),
+          style: deskType(context, 12, color: violet.ink),
         ),
       ],
     ),
@@ -245,14 +256,17 @@ class _StudyCoachPageState extends State<StudyCoachPage>
   );
 
   Widget _quiz() {
-    final bank = widget.data.financeQuiz;
+    final bank = widget.data.practiceQuiz;
+    final eligible = bank?.sources.values.where(
+      (source) => _subject == null || _subject == source.subject,
+    );
     return DeskCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SectionTitle(
-            'Tujipime · FN200',
-            'Maswali ya offline kutoka handout za FN200. Kila jibu lina maelezo na rejea ya ukurasa.',
+            'Tujipime · Offline quiz',
+            'Pick a subject and a source. Every answer has an explanation and page reference.',
           ),
           const SizedBox(height: 9),
           if (bank == null)
@@ -264,31 +278,48 @@ class _StudyCoachPageState extends State<StudyCoachPage>
               spacing: 6,
               runSpacing: 4,
               children: [
-                for (final source in [null, ...bank.sources.values])
+                for (final subject in [null, ...bank.subjects])
                   ChoiceChip(
-                    label: Text(source?.title ?? 'PDF zote'),
-                    selected: _source == source?.id,
+                    label: Text(subject ?? 'Mix subjects'),
+                    selected: _subject == subject,
                     onSelected: (selected) {
-                      if (!selected || _source == source?.id) return;
+                      if (!selected || _subject == subject) return;
                       DeskHaptics.selection();
-                      setState(() => _source = source?.id);
+                      setState(() {
+                        _subject = subject;
+                        _source = null;
+                      });
                     },
                   ),
               ],
             ),
+            if (_subject != null) ...[
+              const SizedBox(height: 5),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  for (final source in [null, ...eligible!])
+                    ChoiceChip(
+                      label: Text(source?.title ?? 'All $_subject sources'),
+                      selected: _source == source?.id,
+                      onSelected: (selected) {
+                        if (!selected || _source == source?.id) return;
+                        DeskHaptics.selection();
+                        setState(() => _source = source?.id);
+                      },
+                    ),
+                ],
+              ),
+            ],
             const SizedBox(height: 8),
             FilledButton.tonalIcon(
-              key: const Key('start-fn200-quiz'),
+              key: const Key('start-study-quiz'),
               onPressed: _practice,
               icon: const Icon(Icons.quiz_outlined, size: 19),
               label: const Text('Anza quiz · maswali 5'),
             ),
           ],
-          const SizedBox(height: 7),
-          Text(
-            'Soma muhtasari: Materials → FN200. Quiz hii si huduma ya AI mtandaoni.',
-            style: deskType(11, color: DeskColors.muted, height: 1.4),
-          ),
         ],
       ),
     );
@@ -318,11 +349,15 @@ class _StudyCoachPageState extends State<StudyCoachPage>
                 background: DeskColors.gold,
               ),
               const SizedBox(height: 12),
+              if (_initialPack != null) ...[
+                _quiz(),
+                const SizedBox(height: 10),
+              ],
               _today(widget.journal.at(now)),
               const SizedBox(height: 10),
               _editor(),
               const SizedBox(height: 10),
-              _quiz(),
+              if (_initialPack == null) _quiz(),
               if (recent.isNotEmpty) ...[
                 const SizedBox(height: 13),
                 const SectionTitle(
@@ -337,12 +372,12 @@ class _StudyCoachPageState extends State<StudyCoachPage>
                       children: [
                         Text(
                           campusDayLabel(parseCampusDay(entry.key)!),
-                          style: deskType(13, weight: FontWeight.w800),
+                          style: deskType(context, 13, weight: FontWeight.w800),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           '${entry.value.totalMinutes}m · ${entry.value.minutesByCourse.keys.join(', ')}${entry.value.minutesByCourse.isEmpty ? 'Quiz only' : ''} · ${entry.value.correct}/${entry.value.answered} quiz',
-                          style: deskType(12, color: DeskColors.muted),
+                          style: deskType(context, 12, color: DeskColors.muted),
                         ),
                       ],
                     ),
@@ -364,6 +399,7 @@ class _StudyCoachPageState extends State<StudyCoachPage>
                     Text(
                       'Study Coach saves the minutes you enter and quiz totals. It does not monitor your phone or upload your notes.',
                       style: deskType(
+                        context,
                         12,
                         color: DeskColors.muted,
                         height: 1.45,
@@ -375,7 +411,7 @@ class _StudyCoachPageState extends State<StudyCoachPage>
                         widget.journal.unreadable
                             ? 'Stored history is unreadable. New entries are temporary until you clear it.'
                             : 'Local storage is unavailable; this visit is temporary.',
-                        style: deskType(12, color: peach.ink),
+                        style: deskType(context, 12, color: peach.ink),
                       ),
                     ],
                     if (widget.journal.hasHistory)

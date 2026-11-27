@@ -269,6 +269,7 @@ svg { flex: none; }
 .guide-source { margin-top: 5px; font-size: 10.5px; color: var(--muted); font-weight: 700; }
 .guide-intro { margin: 12px 0; font-size: 13px; line-height: 1.6; color: #4f5064; }
 .guide-sections { display: grid; gap: 12px; }
+.guide-sections p { white-space: pre-line; }
 .guide-sections h3, .install-steps h3 { font-size: 13px; font-weight: 850; margin-bottom: 4px; }
 .guide-sections p, .install-steps p { font-size: 12px; line-height: 1.65; color: var(--muted); }
 .install-steps { display: grid; gap: 8px; margin: 14px 0; }

@@ -4,8 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:studydesk/coach/assistant_preferences.dart';
 import 'package:studydesk/coach/desk_answers.dart';
+import 'package:studydesk/coach/knowledge_search.dart';
 import 'package:studydesk/design.dart';
 import 'package:studydesk/main.dart';
+import 'package:studydesk/pages/practice_quiz_page.dart';
 import 'package:studydesk/study_data.dart';
 import 'package:studydesk/workspace.dart';
 
@@ -60,8 +62,84 @@ void main() {
         ask('Risk and return').lines.single,
         contains('Risk and Return Analysis.pdf'),
       );
-      expect(ask('FN200').detail, contains('18 authored questions'));
+      expect(ask('FN200').detail, contains('24 authored questions'));
       expect(ask('Is there an exam tomorrow?').title, 'Quick capture');
+    },
+  );
+
+  test(
+    'study search returns sourced excerpts and keeps unrelated input unmatched',
+    () {
+      StudyMatch findTopic(String words) =>
+          searchStudyGuides(data, words).first;
+      final myth = findTopic('Software myths ni nini?');
+      expect(myth.guide.source, contains('Introduction-OOAD.pdf'));
+      expect(myth.excerpt, contains('management, customer and developer'));
+      expect(
+        findTopic('customer myth documentation').excerpt,
+        contains('maintainers'),
+      );
+      expect(findTopic('How do I find PV?').excerpt, contains('1,000,000'));
+      expect(findTopic('12 percent monthly').excerpt, contains('24.'));
+      expect(findTopic('standard deviation and CV').excerpt, contains('9.54'));
+      expect(
+        findTopic('tofauti ya hub na switch').excerpt,
+        contains('C’s MAC address'),
+      );
+      expect(findTopic('ip and mask').excerpt, contains('192.168.1.127'));
+      expect(
+        findTopic('Cb changes after pivot').excerpt,
+        contains('objective coefficient'),
+      );
+      expect(searchStudyGuides(data, 'Is there an exam tomorrow?'), isEmpty);
+      expect(searchStudyGuides(data, ''), isEmpty);
+    },
+  );
+
+  testWidgets(
+    'dark offline lesson links to the right source quiz and timetable',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 740);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      final workspace = Workspace(null);
+      addTearDown(workspace.dispose);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: deskTheme(brightness: Brightness.dark),
+          builder: staticDeskMotion,
+          home: DeskHome(data: data, workspace: workspace, now: () => now),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _tap(tester, find.byKey(const Key('nav-ai')));
+      await tester.enterText(
+        find.byKey(const Key('assistant-input')),
+        'software myths ni nini?',
+      );
+      await _tap(tester, find.byKey(const Key('assistant-send')));
+      expect(find.textContaining('Introduction-OOAD.pdf'), findsOneWidget);
+      await _tap(tester, find.text('Read full guide'));
+      expect(find.text('Customer myths · p. 11'), findsOneWidget);
+      await _tap(tester, find.byTooltip('Close'));
+      await _tap(tester, find.text('Practice this source'));
+      await _tap(tester, find.byKey(const Key('start-study-quiz')));
+      final round = tester.widget<PracticeQuizPage>(
+        find.byType(PracticeQuizPage),
+      );
+      expect(round.questions, hasLength(5));
+      expect(round.questions.every((q) => q.source.id == 'ooad-myths'), true);
+      for (var i = 0; i < 2; i++) {
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+      }
+      await _tap(tester, find.widgetWithText(ActionChip, 'Leo'));
+      expect(find.text('08:00–09:30 · IS237 · Computer Lab'), findsOneWidget);
+      await _tap(tester, find.text('Open timetable'));
+      expect(find.text('Thursday'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
     },
   );
 

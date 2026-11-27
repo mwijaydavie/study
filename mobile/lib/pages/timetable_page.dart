@@ -83,26 +83,28 @@ class _TimetablePageState extends State<TimetablePage> {
               showSelectedIcon: false,
               style: ButtonStyle(
                 textStyle: WidgetStatePropertyAll(
-                  deskType(11, weight: FontWeight.w800),
+                  deskType(context, 11, weight: FontWeight.w800),
                 ),
                 padding: const WidgetStatePropertyAll(
                   EdgeInsets.symmetric(horizontal: 12),
                 ),
                 minimumSize: const WidgetStatePropertyAll(Size(40, 36)),
                 visualDensity: VisualDensity.compact,
-                side: const WidgetStatePropertyAll(
-                  BorderSide(color: DeskColors.line),
+                side: WidgetStatePropertyAll(
+                  BorderSide(color: context.deskColor(DeskColors.line)),
                 ),
                 shape: WidgetStatePropertyAll(
                   RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                foregroundColor: const WidgetStatePropertyAll(DeskColors.ink),
+                foregroundColor: WidgetStatePropertyAll(
+                  context.deskColor(DeskColors.ink),
+                ),
                 backgroundColor: WidgetStateProperty.resolveWith(
                   (states) => states.contains(WidgetState.selected)
-                      ? DeskColors.gold
-                      : DeskColors.white,
+                      ? context.deskColor(DeskColors.gold)
+                      : context.deskColor(DeskColors.white),
                 ),
               ),
               onSelectionChanged: _selectView,
@@ -263,17 +265,21 @@ class _Weekday extends StatelessWidget {
               children: [
                 Text(
                   dayName(index).substring(0, 3),
-                  style: deskType(12, weight: FontWeight.w800),
+                  style: deskType(context, 12, weight: FontWeight.w800),
                 ),
                 if (today)
-                  const Icon(Icons.circle, size: 5, color: Color(0xff976303)),
+                  Icon(
+                    Icons.circle,
+                    size: 5,
+                    color: context.deskColor(DeskColors.brand),
+                  ),
               ],
             ),
             const SizedBox(height: 3),
             Text(
               '$count sessions',
               textAlign: TextAlign.center,
-              style: deskType(9, color: DeskColors.muted),
+              style: deskType(context, 9, color: DeskColors.muted),
             ),
           ],
         ),
@@ -314,14 +320,14 @@ class _DayList extends StatelessWidget {
               children: [
                 Text(
                   dayName(day),
-                  style: deskType(16, weight: FontWeight.w800),
+                  style: deskType(context, 16, weight: FontWeight.w800),
                 ),
                 if (today) const Pill('Today'),
               ],
             ),
             Text(
               '${items.length} sessions${items.isEmpty ? '' : ' · ${formatDuration(duration)}'}',
-              style: deskType(10.5, color: DeskColors.muted),
+              style: deskType(context, 10.5, color: DeskColors.muted),
             ),
           ],
         ),
@@ -339,12 +345,12 @@ class _DayList extends StatelessWidget {
                     children: [
                       Text(
                         'No scheduled classes',
-                        style: deskType(14, weight: FontWeight.w800),
+                        style: deskType(context, 14, weight: FontWeight.w800),
                       ),
                       const SizedBox(height: 3),
                       Text(
                         'Take a break or do a short review.',
-                        style: deskType(12, color: DeskColors.muted),
+                        style: deskType(context, 12, color: DeskColors.muted),
                       ),
                     ],
                   ),
@@ -400,12 +406,12 @@ class _SessionCard extends StatelessWidget {
                 children: [
                   Text(
                     formatTime(item.start, use24Hour: use24Hour),
-                    style: deskType(12, weight: FontWeight.w800),
+                    style: deskType(context, 12, weight: FontWeight.w800),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     formatTime(item.end, use24Hour: use24Hour),
-                    style: deskType(10.5, color: DeskColors.muted),
+                    style: deskType(context, 10.5, color: DeskColors.muted),
                   ),
                 ],
               ),
@@ -429,6 +435,7 @@ class _SessionCard extends StatelessWidget {
                         Text(
                           item.code!,
                           style: deskType(
+                            context,
                             9.5,
                             color: tone.ink,
                             weight: FontWeight.w800,
@@ -444,7 +451,12 @@ class _SessionCard extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     data.titleFor(item),
-                    style: deskType(13, weight: FontWeight.w800, height: 1.25),
+                    style: deskType(
+                      context,
+                      13,
+                      weight: FontWeight.w800,
+                      height: 1.25,
+                    ),
                   ),
                   const SizedBox(height: 5),
                   Wrap(
@@ -464,7 +476,11 @@ class _SessionCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 5),
-            const Icon(Icons.chevron_right, color: DeskColors.muted, size: 16),
+            Icon(
+              Icons.chevron_right,
+              color: context.deskColor(DeskColors.muted),
+              size: 16,
+            ),
           ],
         ),
       ),
@@ -538,6 +554,7 @@ class _NextCard extends StatelessWidget {
                           child: Text(
                             upcoming.inProgress ? 'SCHEDULED NOW' : 'UP NEXT',
                             style: deskType(
+                              context,
                               10,
                               color: light,
                               weight: FontWeight.w800,
@@ -550,6 +567,7 @@ class _NextCard extends StatelessWidget {
                     Text(
                       '${upcoming.dayLabel} · ${formatRange(item.start, item.end, use24Hour: use24Hour)}',
                       style: deskType(
+                        context,
                         10.5,
                         weight: FontWeight.w800,
                         color: const Color(0xfff6d889),
@@ -561,9 +579,10 @@ class _NextCard extends StatelessWidget {
                 Text(
                   data.titleFor(item),
                   style: deskType(
+                    context,
                     17,
                     weight: FontWeight.w800,
-                    color: DeskColors.white,
+                    color: const Color(0xfffaf6ff),
                     height: 1.26,
                   ),
                 ),
@@ -579,7 +598,11 @@ class _NextCard extends StatelessWidget {
                       onPressed: onOpen,
                       style: TextButton.styleFrom(
                         foregroundColor: light,
-                        textStyle: deskType(11, weight: FontWeight.w800),
+                        textStyle: deskType(
+                          context,
+                          11,
+                          weight: FontWeight.w800,
+                        ),
                       ),
                       icon: const Icon(Icons.north_east, size: 14),
                       label: const Text('Details'),
@@ -613,7 +636,7 @@ class _Overview extends StatelessWidget {
             children: [
               Text(
                 'Semester at a glance',
-                style: deskType(14, weight: FontWeight.w800),
+                style: deskType(context, 14, weight: FontWeight.w800),
               ),
               const SizedBox(height: 11),
               Wrap(
@@ -642,8 +665,8 @@ class _Overview extends StatelessWidget {
         ),
         const SizedBox(height: 9),
         DeskCard(
-          color: const Color(0xfffcf7e9),
-          border: const Color(0xffede4cc),
+          color: DeskColors.softPaper,
+          border: DeskColors.line,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -656,7 +679,7 @@ class _Overview extends StatelessWidget {
               const SizedBox(height: 5),
               Text(
                 'From the UAUT timetable, p. ${data.sourcePage}. Confirm room or time changes with the university.',
-                style: deskType(11, color: gold.ink, height: 1.45),
+                style: deskType(context, 11, color: gold.ink, height: 1.45),
               ),
               Builder(
                 builder: (buttonContext) => TextButton.icon(
@@ -727,12 +750,17 @@ Future<void> showTimetableSession(
             children: [
               Text(
                 'Suggested follow-up',
-                style: deskType(12, color: violet.ink, weight: FontWeight.w800),
+                style: deskType(
+                  context,
+                  12,
+                  color: violet.ink,
+                  weight: FontWeight.w800,
+                ),
               ),
               const SizedBox(height: 4),
               Text(
                 course.focus,
-                style: deskType(12, color: violet.ink, height: 1.5),
+                style: deskType(context, 12, color: violet.ink, height: 1.5),
               ),
             ],
           ),
@@ -772,7 +800,7 @@ class _DetailLine extends StatelessWidget {
             child: Text(
               value,
               textAlign: TextAlign.right,
-              style: deskType(12, weight: FontWeight.w800),
+              style: deskType(context, 12, weight: FontWeight.w800),
             ),
           ),
         ],

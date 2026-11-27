@@ -2,12 +2,13 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
-import 'coach/finance_quiz.dart';
+import 'coach/practice_quiz.dart';
 
 const financeGuideKeys = [
   'finance-function',
   'finance-instruments',
   'finance-risk-return',
+  'finance-tvm',
 ];
 
 const campusZone = 'Africa/Dar_es_Salaam';
@@ -198,12 +199,18 @@ class StudyBlock {
   int get minutes => toMinutes(end) - toMinutes(start);
 }
 
+List<String> _searchTerms(Map<String, dynamic> json) => List.unmodifiable(
+  (json['search'] as List<dynamic>? ?? const []).cast<String>(),
+);
+
 class GuideSection {
   GuideSection.fromJson(Map<String, dynamic> json)
     : title = json['title'] as String,
-      body = json['body'] as String;
+      body = json['body'] as String,
+      search = _searchTerms(json);
   final String title;
   final String body;
+  final List<String> search;
 }
 
 class StudyGuide {
@@ -212,6 +219,8 @@ class StudyGuide {
       source = json['source'] as String,
       intro = json['intro'] as String,
       exercise = json['exercise'] as String,
+      quizSource = json['quizSource'] as String?,
+      search = _searchTerms(json),
       sections = List.unmodifiable(
         (json['sections'] as List<dynamic>).map(
           (item) => GuideSection.fromJson(item as Map<String, dynamic>),
@@ -222,6 +231,8 @@ class StudyGuide {
   final String source;
   final String intro;
   final String exercise;
+  final String? quizSource;
+  final List<String> search;
   final List<GuideSection> sections;
 }
 
@@ -236,12 +247,12 @@ class StudyData {
     required this.sessions,
     required this.blocks,
     required this.guides,
-    required this.financeQuiz,
+    required this.practiceQuiz,
   });
 
-  static Future<FinanceQuizBank?> _loadOptionalQuiz(AssetBundle bundle) async {
+  static Future<PracticeQuizBank?> _loadOptionalQuiz(AssetBundle bundle) async {
     try {
-      return await FinanceQuizBank.load(bundle);
+      return await PracticeQuizBank.load(bundle);
     } catch (_) {
       // An invalid/missing quiz pack must not prevent offline timetable use.
       return null;
@@ -292,7 +303,7 @@ class StudyData {
               MapEntry(key, StudyGuide.fromJson(value as Map<String, dynamic>)),
         ),
       ),
-      financeQuiz: await quiz,
+      practiceQuiz: await quiz,
     );
   }
 
@@ -305,7 +316,7 @@ class StudyData {
   final List<Session> sessions;
   final List<StudyBlock> blocks;
   final Map<String, StudyGuide> guides;
-  final FinanceQuizBank? financeQuiz;
+  final PracticeQuizBank? practiceQuiz;
 
   String get termLabel => '$term · $year';
   String titleFor(Session session) =>

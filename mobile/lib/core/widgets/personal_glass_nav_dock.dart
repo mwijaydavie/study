@@ -130,7 +130,9 @@ class _TabStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final motion = DeskMotion.durationOf(context, _step);
+    final dark = context.deskDark;
     final labelStyle = deskType(
+      context,
       _labelSize,
       spacing: -.2,
       color: PersonalAppColors.inkObsidian,
@@ -184,17 +186,29 @@ class _TabStrip extends StatelessWidget {
                   ? RadialGradient(
                       center: const Alignment(-.55, -.2),
                       radius: 1.4,
-                      colors: [
-                        PersonalAppColors.solarYellowMain.withValues(
-                          alpha: .56,
-                        ),
-                        PersonalAppColors.solarGlowSoft.withValues(alpha: .82),
-                        PersonalAppColors.pureWhite.withValues(alpha: .94),
-                      ],
+                      colors: dark
+                          ? const [
+                              PersonalAppColors.activePillWash,
+                              Color(0xffffc85c),
+                              Color(0xffdfa633),
+                            ]
+                          : [
+                              PersonalAppColors.solarYellowMain.withValues(
+                                alpha: .56,
+                              ),
+                              PersonalAppColors.solarGlowSoft.withValues(
+                                alpha: .82,
+                              ),
+                              PersonalAppColors.pureWhite.withValues(
+                                alpha: .94,
+                              ),
+                            ],
                     )
                   : null,
               border: Border.all(
-                color: selected ? Colors.white : Colors.transparent,
+                color: selected
+                    ? (dark ? PersonalAppColors.solarYellowMain : Colors.white)
+                    : Colors.transparent,
               ),
             ),
             alignment: Alignment.center,
@@ -217,7 +231,7 @@ class _TabStrip extends StatelessWidget {
                       size: _iconSize,
                       color: selected
                           ? PersonalAppColors.inkObsidian
-                          : PersonalAppColors.inkMuted,
+                          : context.deskColor(DeskColors.muted),
                     ),
                   ),
                 ),
@@ -581,7 +595,10 @@ class _SpringScaleTapState extends State<SpringScaleTap>
               decoration: BoxDecoration(
                 borderRadius: radius,
                 border: _focused
-                    ? Border.all(color: PersonalAppColors.inkObsidian, width: 2)
+                    ? Border.all(
+                        color: Theme.of(context).colorScheme.primary,
+                        width: 2,
+                      )
                     : null,
               ),
               child: ScaleTransition(

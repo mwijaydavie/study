@@ -29,9 +29,9 @@ class DeskLaunchStage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
-    value: deskSystemBars,
+    value: deskSystemBars(context),
     child: ColoredBox(
-      color: DeskColors.launchSurface,
+      color: context.deskColor(DeskColors.launchSurface),
       child: AnimatedSwitcher(
         duration: DeskMotion.durationOf(context, DeskMotion.launch),
         switchInCurve: Curves.easeOutCubic,
@@ -75,19 +75,18 @@ class _DeskSplash extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(22),
-                child: Image.asset(
-                  'assets/art/app-mark.png',
-                  width: 96,
-                  height: 96,
-                  excludeFromSemantics: true,
-                  errorBuilder: (_, _, _) => const ColoredBox(
-                    color: DeskColors.gold,
-                    child: SizedBox.square(
-                      dimension: 96,
-                      child: Icon(Icons.menu_book_outlined, size: 44),
-                    ),
+              ExcludeSemantics(
+                child: Container(
+                  width: 80,
+                  height: 80,
+                  decoration: BoxDecoration(
+                    color: context.deskColor(DeskColors.launchTile),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Icon(
+                    Icons.menu_book_rounded,
+                    size: 36,
+                    color: context.deskColor(DeskColors.launchInk),
                   ),
                 ),
               ),
@@ -103,15 +102,18 @@ class _DeskSplash extends StatelessWidget {
                         TextSpan(
                           text: 'StudyDesk',
                           style: deskType(
+                            context,
                             34,
                             weight: FontWeight.w800,
                             spacing: -1.5,
                             height: 1.12,
                           ),
-                          children: const [
+                          children: [
                             TextSpan(
                               text: '.',
-                              style: TextStyle(color: Color(0xff865b10)),
+                              style: TextStyle(
+                                color: context.deskColor(DeskColors.brand),
+                              ),
                             ),
                           ],
                         ),
@@ -127,8 +129,9 @@ class _DeskSplash extends StatelessWidget {
                             : 'Opening your offline workspace…',
                         textAlign: TextAlign.center,
                         style: deskType(
+                          context,
                           13,
-                          color: DeskColors.muted,
+                          color: DeskColors.launchInk,
                           height: 1.5,
                         ),
                       ),

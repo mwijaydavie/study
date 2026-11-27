@@ -147,13 +147,18 @@ class _CampusEventsPageState extends State<CampusEventsPage> {
                           ),
                           title: Text(
                             event.title,
-                            style: deskType(14, weight: FontWeight.w800),
+                            style: deskType(
+                              context,
+                              14,
+                              weight: FontWeight.w800,
+                            ),
                           ),
                           subtitle: Padding(
                             padding: const EdgeInsets.only(top: 4),
                             child: Text(
                               '${_eventWhen(event, use24Hour: widget.use24Hour)}\n${event.kind.label} · ${event.status}',
                               style: deskType(
+                                context,
                                 11.5,
                                 color: DeskColors.muted,
                                 height: 1.45,
@@ -377,7 +382,7 @@ class CampusEventDetail extends StatelessWidget {
                       const SizedBox(height: 9),
                       Text(
                         event.title,
-                        style: deskType(24, weight: FontWeight.w800),
+                        style: deskType(context, 24, weight: FontWeight.w800),
                       ),
                       const SizedBox(height: 8),
                       MetaLabel(
@@ -396,7 +401,7 @@ class CampusEventDetail extends StatelessWidget {
                         const SizedBox(height: 6),
                         SelectableText(
                           event.link,
-                          style: deskType(11, color: DeskColors.muted),
+                          style: deskType(context, 11, color: DeskColors.muted),
                         ),
                         TextButton.icon(
                           onPressed: () => _openSource(context, source),
@@ -408,7 +413,7 @@ class CampusEventDetail extends StatelessWidget {
                         const Divider(height: 18),
                         Text(
                           'Private notes',
-                          style: deskType(12, weight: FontWeight.w800),
+                          style: deskType(context, 12, weight: FontWeight.w800),
                         ),
                         const SizedBox(height: 4),
                         SelectableText(event.notes),
@@ -450,13 +455,13 @@ class CampusEventDetail extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                         'Preference: ${event.reminderLabel}',
-                        style: deskType(13, weight: FontWeight.w800),
+                        style: deskType(context, 13, weight: FontWeight.w800),
                       ),
                       if (event.reminder != null) ...[
                         const SizedBox(height: 4),
                         Text(
                           _androidStatus(event),
-                          style: deskType(12, color: DeskColors.muted),
+                          style: deskType(context, 12, color: DeskColors.muted),
                         ),
                         if (reminders.access == NotificationAccess.allowed ||
                             reminders.access == NotificationAccess.unavailable)

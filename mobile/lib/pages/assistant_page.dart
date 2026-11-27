@@ -4,9 +4,11 @@ import 'package:flutter/services.dart';
 import '../app/theme/personal_yellow_theme.dart';
 import '../coach/assistant_preferences.dart';
 import '../coach/desk_answers.dart';
+import '../coach/knowledge_search.dart';
 import '../design.dart';
 import '../study_data.dart';
 import '../workspace.dart';
+import 'study_guide_sheet.dart';
 
 class AssistantPage extends StatefulWidget {
   const AssistantPage({
@@ -16,14 +18,15 @@ class AssistantPage extends StatefulWidget {
     required this.now,
     required this.openSettings,
     required this.openSchedule,
-    required this.openFinance,
+    required this.openFolder,
     required this.openCoach,
     this.initialQuery = '',
   });
   final StudyData data;
   final Workspace workspace;
   final DateTime Function() now;
-  final VoidCallback openSettings, openSchedule, openFinance;
+  final VoidCallback openSettings, openSchedule;
+  final ValueChanged<String> openFolder;
   final ValueChanged<String?> openCoach;
   final String initialQuery;
 
@@ -38,7 +41,10 @@ class _AssistantPageState extends State<AssistantPage> {
 
   void _run(String query) {
     FocusScope.of(context).unfocus();
-    _input.text = query;
+    _input.value = TextEditingValue(
+      text: query,
+      selection: TextSelection.collapsed(offset: query.length),
+    );
     setState(() {
       _query = query.trim();
       _pinStatus = null;
@@ -70,13 +76,155 @@ class _AssistantPageState extends State<AssistantPage> {
     super.dispose();
   }
 
+  Widget _deviceAnswer(DeskIntent intent, DateTime now) {
+    final answer = answerOnDevice(
+      intent: intent,
+      data: widget.data,
+      journal: widget.workspace.studyJournal,
+      now: now,
+      use24Hour: widget.workspace.use24Hour,
+      tone: widget.workspace.assistant.tone,
+    );
+    return DeskCard(
+      key: const Key('assistant-answer'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            header: true,
+            liveRegion: true,
+            child: Text(
+              answer.title,
+              style: deskType(context, 20, weight: FontWeight.w800),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            answer.detail,
+            style: deskType(context, 13, height: 1.5, color: DeskColors.muted),
+          ),
+          for (final line in answer.lines) ...[
+            const SizedBox(height: 6),
+            Text(line, style: deskType(context, 13, height: 1.4)),
+          ],
+          if (intent == DeskIntent.unknown) ...[
+            const SizedBox(height: 8),
+            Text(_query, style: deskType(context, 13, height: 1.4)),
+          ],
+          if (intent == DeskIntent.today ||
+              intent == DeskIntent.tomorrow ||
+              intent == DeskIntent.nextClass)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: widget.openSchedule,
+                icon: const Icon(Icons.calendar_month_outlined),
+                label: const Text('Open timetable'),
+              ),
+            ),
+          if (intent == DeskIntent.finance)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                onPressed: () => widget.openFolder('FN200'),
+                child: const Text('Open FN200 guides'),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _knowledgeCard(StudyMatch match) {
+    final guide = match.guide;
+    final source = guide.quizSource;
+    final practice =
+        source != null &&
+            widget.data.practiceQuiz?.sources.containsKey(source) == true
+        ? () => widget.openCoach(source)
+        : null;
+    return DeskCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          MetaLabel(
+            Icons.auto_stories_outlined,
+            'FROM YOUR OFFLINE NOTES',
+            color: violet.ink,
+          ),
+          const SizedBox(height: 7),
+          Semantics(
+            header: true,
+            child: Text(
+              match.title,
+              style: deskType(context, 18, weight: FontWeight.w800),
+            ),
+          ),
+          const SizedBox(height: 7),
+          Text(match.excerpt, style: deskType(context, 13, height: 1.5)),
+          const SizedBox(height: 7),
+          Text(
+            guide.source,
+            style: deskType(context, 11, color: DeskColors.muted, height: 1.4),
+          ),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 5,
+            runSpacing: 4,
+            children: [
+              FilledButton.tonal(
+                onPressed: () =>
+                    showStudyGuide(context, guide, practice: practice),
+                child: const Text('Read full guide'),
+              ),
+              if (practice != null)
+                TextButton(
+                  onPressed: practice,
+                  child: const Text('Practice this source'),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _capture(AssistantPreferences prefs) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      if (prefs.memory)
+        TextButton.icon(
+          key: const Key('pin-capture'),
+          onPressed: _pin,
+          icon: const Icon(Icons.push_pin_outlined, size: 17),
+          label: const Text('Pin note'),
+        )
+      else
+        TextButton(
+          onPressed: widget.openSettings,
+          child: const Text('Enable pins in AI Settings'),
+        ),
+      if (_pinStatus case final status?)
+        Semantics(
+          liveRegion: true,
+          child: Text(status, style: deskType(context, 12, height: 1.4)),
+        ),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final prefs = widget.workspace.assistant;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Personal AI'),
-        backgroundColor: PersonalAppColors.canvasWhite,
+        actions: [
+          IconButton(
+            tooltip: 'AI Settings',
+            onPressed: widget.openSettings,
+            icon: const Icon(Icons.tune_rounded),
+          ),
+        ],
       ),
       body: AmbientSolarBackdrop(
         child: SafeArea(
@@ -89,30 +237,26 @@ class _AssistantPageState extends State<AssistantPage> {
             builder: (context, _) {
               final now = widget.now();
               final intent = deskIntent(_query);
-              final answer = answerOnDevice(
-                intent: intent,
-                data: widget.data,
-                journal: widget.workspace.studyJournal,
-                now: now,
-                use24Hour: widget.workspace.use24Hour,
-                tone: prefs.tone,
-              );
+              final matches =
+                  intent == DeskIntent.unknown || intent == DeskIntent.risk
+                  ? searchStudyGuides(widget.data, _query)
+                  : const <StudyMatch>[];
               return DeskPage(
                 clock: CampusClock.at(now),
                 children: [
                   const DeskHero(
                     title: 'Ask your desk',
-                    caption: 'OFFLINE ASSISTANT',
+                    caption: 'OFFLINE STUDY COACH',
                     subtitle:
-                        'Check your classes, review your study log, or capture a private note. No online model is connected.',
+                        'Look up your timetable or review a worked example from your bundled notes. No internet or AI account needed.',
                     meta: 'On this device · EAT',
                     icon: Icons.auto_awesome_rounded,
                   ),
                   const SizedBox(height: 12),
                   SolarGlass(
                     radius: 18,
-                    padding: const EdgeInsets.all(13),
                     blur: 14,
+                    padding: const EdgeInsets.all(13),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -124,33 +268,32 @@ class _AssistantPageState extends State<AssistantPage> {
                               AssistantPreferences.noteLimit,
                             ),
                           ],
-                          textInputAction: TextInputAction.go,
+                          textInputAction: TextInputAction.search,
                           onSubmitted: _run,
                           decoration: InputDecoration(
-                            labelText: 'Ask or write a note',
+                            labelText: 'Topic, class lookup or private note',
+                            hintText: 'Try “PV formula” or “ratiba ya leo”',
                             filled: true,
-                            fillColor: DeskColors.white,
+                            fillColor: context.deskColor(DeskColors.white),
                             border: const OutlineInputBorder(),
                             suffixIcon: IconButton(
                               key: const Key('assistant-send'),
-                              tooltip: 'Run on device',
+                              tooltip: 'Look up on device',
                               onPressed: () => _run(_input.text),
-                              icon: const Icon(Icons.arrow_forward_rounded),
+                              icon: const Icon(Icons.search_rounded),
                             ),
                           ),
                         ),
-                        const SizedBox(height: 7),
+                        const SizedBox(height: 6),
                         Wrap(
                           spacing: 5,
                           runSpacing: 3,
                           children: [
-                            for (final query in [
+                            for (final query in const [
                               'Leo',
                               'Kesho',
                               'Next class',
                               'Study log',
-                              'FN200',
-                              'Risk and return',
                             ])
                               ActionChip(
                                 label: Text(query),
@@ -162,107 +305,55 @@ class _AssistantPageState extends State<AssistantPage> {
                     ),
                   ),
                   if (_query.isNotEmpty) ...[
-                    const SizedBox(height: 12),
-                    DeskCard(
-                      key: const Key('assistant-answer'),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Semantics(
-                            header: true,
-                            liveRegion: true,
-                            child: Text(
-                              answer.title,
-                              style: deskType(20, weight: FontWeight.w800),
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            answer.detail,
-                            style: deskType(
-                              13,
-                              height: 1.5,
-                              color: DeskColors.muted,
-                            ),
-                          ),
-                          if (intent == DeskIntent.unknown) ...[
-                            const SizedBox(height: 10),
-                            Text(
-                              'Your note',
-                              style: deskType(11, color: DeskColors.muted),
-                            ),
-                            Text(_query, style: deskType(13, height: 1.4)),
-                          ],
-                          for (final line in answer.lines) ...[
-                            const SizedBox(height: 7),
-                            Text(line, style: deskType(13, height: 1.4)),
-                          ],
-                          const SizedBox(height: 7),
-                          Wrap(
-                            spacing: 6,
-                            runSpacing: 4,
-                            children: [
-                              if (intent == DeskIntent.today ||
-                                  intent == DeskIntent.tomorrow ||
-                                  intent == DeskIntent.nextClass)
-                                FilledButton.tonal(
-                                  onPressed: widget.openSchedule,
-                                  child: const Text('Open timetable'),
-                                ),
-                              if (intent == DeskIntent.studyLog ||
-                                  intent == DeskIntent.finance ||
-                                  intent == DeskIntent.risk)
-                                FilledButton.tonal(
-                                  onPressed: () => widget.openCoach(
-                                    intent == DeskIntent.risk
-                                        ? 'risk-return'
-                                        : null,
-                                  ),
-                                  child: const Text('Open Study Coach'),
-                                ),
-                              if (intent == DeskIntent.finance ||
-                                  intent == DeskIntent.risk)
-                                TextButton(
-                                  onPressed: widget.openFinance,
-                                  child: const Text('Open FN200 guides'),
-                                ),
-                              if (intent == DeskIntent.unknown && prefs.memory)
-                                FilledButton.tonal(
-                                  key: const Key('pin-capture'),
-                                  onPressed: _pin,
-                                  child: const Text('Pin note'),
-                                ),
-                              if (intent == DeskIntent.unknown && !prefs.memory)
-                                TextButton(
-                                  onPressed: widget.openSettings,
-                                  child: const Text(
-                                    'Enable pins in AI Settings',
-                                  ),
-                                ),
-                            ],
-                          ),
-                          if (_pinStatus case final status?) ...[
-                            const SizedBox(height: 4),
-                            Semantics(
-                              liveRegion: true,
-                              child: Text(
-                                status,
-                                style: deskType(12, height: 1.4),
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
+                    const SizedBox(height: 10),
+                    if (matches.isEmpty) _deviceAnswer(intent, now),
+                    for (final match in matches) ...[
+                      _knowledgeCard(match),
+                      const SizedBox(height: 7),
+                    ],
+                    if (intent == DeskIntent.unknown) _capture(prefs),
                   ],
-                  const SizedBox(height: 9),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TextButton.icon(
-                      onPressed: widget.openSettings,
-                      icon: const Icon(Icons.tune_rounded, size: 18),
-                      label: const Text('AI Settings'),
-                    ),
+                  const SizedBox(height: 16),
+                  const SectionTitle(
+                    'Study topics',
+                    'Tap a topic to look it up offline.',
+                  ),
+                  const SizedBox(height: 5),
+                  Wrap(
+                    spacing: 5,
+                    runSpacing: 3,
+                    children: [
+                      for (final topic in const [
+                        'Software myths',
+                        'Time value of money',
+                        'Discounting',
+                        'Risk and return',
+                        'Hub vs switch',
+                        'Subnet mask',
+                        'Simplex pivot',
+                      ])
+                        ActionChip(
+                          label: Text(topic),
+                          onPressed: () => _run(topic),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 5),
+                  Wrap(
+                    spacing: 5,
+                    runSpacing: 4,
+                    children: [
+                      FilledButton.tonalIcon(
+                        onPressed: () => widget.openCoach(null),
+                        icon: const Icon(Icons.quiz_outlined, size: 18),
+                        label: const Text('Open Study Coach'),
+                      ),
+                      TextButton.icon(
+                        onPressed: () => widget.openFolder(''),
+                        icon: const Icon(Icons.folder_open_outlined, size: 18),
+                        label: const Text('Browse Materials'),
+                      ),
+                    ],
                   ),
                 ],
               );
@@ -308,10 +399,7 @@ class AiSettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: const Text('AI Settings'),
-      backgroundColor: PersonalAppColors.canvasWhite,
-    ),
+    appBar: AppBar(title: const Text('AI Settings')),
     body: AmbientSolarBackdrop(
       child: SafeArea(
         top: false,
@@ -333,10 +421,10 @@ class AiSettingsPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SectionTitle('Model', 'Offline Study Coach'),
+                    SectionTitle('Mode', 'Offline Study Coach'),
                     SizedBox(height: 7),
                     Text(
-                      'Uses bundled timetable and study materials. No cloud model or provider is connected.',
+                      'Searches bundled study guides and reads your local timetable. No chatbot model, PDF scanning or network requests.',
                     ),
                   ],
                 ),

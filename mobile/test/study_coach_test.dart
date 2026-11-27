@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:studydesk/coach/finance_quiz.dart';
+import 'package:studydesk/coach/practice_quiz.dart';
 import 'package:studydesk/coach/study_journal.dart';
 import 'package:studydesk/design.dart';
 import 'package:studydesk/main.dart';
-import 'package:studydesk/pages/finance_quiz_page.dart';
+import 'package:studydesk/pages/practice_quiz_page.dart';
 import 'package:studydesk/study_data.dart';
 import 'package:studydesk/workspace.dart';
 
@@ -21,7 +21,7 @@ Future<void> _tap(WidgetTester tester, Finder target) async {
   await tester.pumpAndSettle();
 }
 
-const _quizAsset = 'assets/data/finance-quiz.json';
+const _quizAsset = 'assets/data/study-quiz.json';
 
 class _UnreadableQuizBundle extends CachingAssetBundle {
   @override
@@ -33,17 +33,17 @@ class _UnreadableQuizBundle extends CachingAssetBundle {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late StudyData data;
-  late FinanceQuizBank bank;
+  late PracticeQuizBank bank;
   final morning = DateTime.utc(2026, 11, 19, 6);
 
   setUpAll(() async {
     data = await StudyData.load(rootBundle);
-    bank = data.financeQuiz!;
+    bank = data.practiceQuiz!;
   });
 
   test('a missing quiz pack leaves the offline semester available', () async {
     final withoutQuiz = await StudyData.load(_UnreadableQuizBundle());
-    expect(withoutQuiz.financeQuiz, isNull);
+    expect(withoutQuiz.practiceQuiz, isNull);
     expect(withoutQuiz.sessions, isNotEmpty);
     expect(withoutQuiz.guides, contains('finance-function'));
   });
@@ -51,18 +51,17 @@ void main() {
   test(
     'FN200 practice alternates sources and rejects invalid PDF references',
     () async {
-      expect(bank.sources.values.map((source) => source.pageCount), [
-        39,
-        8,
-        30,
-      ]);
-      expect(bank.questions, hasLength(18));
-      final mixed = bank.practice(random: Random(7));
+      expect(bank.sources['tvm']?.pageCount, 22);
+      expect(bank.sources['ooad-myths']?.pageCount, 20);
+      expect(bank.subjects, {'FN200', 'IS274', 'Networking', 'Simplex'});
+      expect(bank.questions, hasLength(45));
+      final mixed = bank.practice(subject: 'FN200', random: Random(7));
       expect(mixed, hasLength(5));
       expect(mixed.map((question) => question.source.id).toSet(), {
         'function',
         'instruments',
         'risk-return',
+        'tvm',
       });
       expect(mixed.map((question) => question.id).toSet(), hasLength(5));
       expect(
@@ -71,12 +70,20 @@ void main() {
             .every((q) => q.source.id == 'instruments'),
         true,
       );
+      for (final source in bank.sources.values) {
+        final selected = bank.practice(sourceId: source.id, random: Random(7));
+        expect(selected, hasLength(5));
+        expect(selected.every((q) => q.source.id == source.id), true);
+      }
+      final crossTopic = bank.practice(random: Random(7));
+      expect(crossTopic.map((q) => q.source.id).toSet(), hasLength(5));
+      expect(bank.practice(subject: 'IS274', sourceId: 'tvm'), isEmpty);
       final broken =
           jsonDecode(await rootBundle.loadString(_quizAsset))
               as Map<String, dynamic>;
       broken['questions'][0]['pages'] = [40];
       expect(
-        () => FinanceQuizBank.decode(jsonEncode(broken)),
+        () => PracticeQuizBank.decode(jsonEncode(broken)),
         throwsFormatException,
       );
     },
@@ -165,9 +172,9 @@ void main() {
 
       expect(find.text('Financial instruments'), findsOneWidget);
       await _tap(tester, find.text('Financial instruments'));
-      await _tap(tester, find.byKey(const Key('start-fn200-quiz')));
+      await _tap(tester, find.byKey(const Key('start-study-quiz')));
       final questions = tester
-          .widget<FinanceQuizPage>(find.byType(FinanceQuizPage))
+          .widget<PracticeQuizPage>(find.byType(PracticeQuizPage))
           .questions;
       expect(questions, hasLength(5));
       expect(

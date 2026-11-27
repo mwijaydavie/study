@@ -165,11 +165,14 @@ class _PersonalDocumentsPageState extends State<PersonalDocumentsPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(file.name, style: deskType(14, weight: FontWeight.w800)),
+                  Text(
+                    file.name,
+                    style: deskType(context, 14, weight: FontWeight.w800),
+                  ),
                   const SizedBox(height: 4),
                   Text(
                     '${file.formatLabel} · ${file.sizeLabel} · On this phone',
-                    style: deskType(11, color: DeskColors.muted),
+                    style: deskType(context, 11, color: DeskColors.muted),
                   ),
                 ],
               ),
@@ -255,7 +258,10 @@ class _PersonalDocumentsPageState extends State<PersonalDocumentsPage> {
               DeskCard(
                 color: peach.surface,
                 border: peach.surface,
-                child: Text(message, style: deskType(12, color: peach.ink)),
+                child: Text(
+                  message,
+                  style: deskType(context, 12, color: peach.ink),
+                ),
               ),
               const SizedBox(height: 8),
             ],

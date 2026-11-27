@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'coach/assistant_preferences.dart';
@@ -15,6 +15,11 @@ class Workspace extends ChangeNotifier {
       assistant = AssistantPreferences(_preferences) {
     final settings = _read(_settingsKey);
     use24Hour = settings['use24Hour'] != false;
+    _themeMode = switch (settings['appearance']) {
+      'light' => ThemeMode.light,
+      'dark' => ThemeMode.dark,
+      _ => ThemeMode.system,
+    };
     defaultView = settings['view'] == 'week'
         ? ScheduleView.week
         : ScheduleView.day;
@@ -34,6 +39,8 @@ class Workspace extends ChangeNotifier {
   bool _disposed = false;
   bool canSave = false;
   bool use24Hour = true;
+  late ThemeMode _themeMode;
+  ThemeMode get themeMode => _themeMode;
   ScheduleView defaultView = ScheduleView.day;
   ScheduleView? _viewOverride;
   String? _weekKey;
@@ -68,8 +75,18 @@ class Workspace extends ChangeNotifier {
     }
   }
 
-  Future<void> _saveSettings() =>
-      _save(_settingsKey, {'use24Hour': use24Hour, 'view': defaultView.name});
+  Future<void> _saveSettings() => _save(_settingsKey, {
+    'use24Hour': use24Hour,
+    'view': defaultView.name,
+    'appearance': _themeMode.name,
+  });
+
+  Future<void> setThemeMode(ThemeMode mode) {
+    if (mode == _themeMode) return Future.value();
+    _themeMode = mode;
+    notifyListeners();
+    return _saveSettings();
+  }
 
   void setView(ScheduleView next) {
     _viewOverride = next;

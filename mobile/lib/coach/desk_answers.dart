@@ -13,14 +13,25 @@ DeskIntent deskIntent(String input) => switch (input
   'today' ||
   'today’s plan' ||
   "today's plan" ||
-  'plan today' => DeskIntent.today,
-  'kesho' || 'tomorrow' || 'class tomorrow' => DeskIntent.tomorrow,
-  'next' || 'next class' || 'darasa linalofuata' => DeskIntent.nextClass,
+  'plan today' ||
+  'ratiba ya leo' ||
+  'nina class gani leo' ||
+  'what classes do i have today' => DeskIntent.today,
+  'kesho' ||
+  'tomorrow' ||
+  'class tomorrow' ||
+  'ratiba ya kesho' ||
+  'nina class gani kesho' ||
+  'what classes do i have tomorrow' => DeskIntent.tomorrow,
+  'next' ||
+  'next class' ||
+  'darasa linalofuata' ||
+  'what is my next class' => DeskIntent.nextClass,
   'study log' ||
   'study progress' ||
   'umesoma nini leo' ||
   'nimesoma nini leo' => DeskIntent.studyLog,
-  'fn200' || 'finance' || 'finance quiz' || 'quiz' => DeskIntent.finance,
+  'fn200' || 'finance' || 'finance quiz' => DeskIntent.finance,
   'risk and return' || 'risk and return analysis' => DeskIntent.risk,
   _ => DeskIntent.unknown,
 };
@@ -91,7 +102,11 @@ DeskAnswer answerOnDevice({
         ],
       );
     case DeskIntent.finance:
-      final count = data.financeQuiz?.questions.length ?? 0;
+      final count =
+          data.practiceQuiz?.questions
+              .where((q) => q.source.subject == 'FN200')
+              .length ??
+          0;
       return (
         title: 'FN200 revision',
         detail: count == 0
@@ -115,7 +130,7 @@ DeskAnswer answerOnDevice({
       return (
         title: 'Quick capture',
         detail:
-            'No online model is connected. Try Leo, Kesho, Next class, Study log or FN200. You can also pin this as a private note.',
+            'No matching timetable command or topic in the offline library. Try a topic name or keep this as a private note.',
         lines: const [],
       );
   }

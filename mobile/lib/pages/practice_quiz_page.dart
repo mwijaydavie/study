@@ -2,35 +2,35 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../coach/finance_quiz.dart';
+import '../coach/practice_quiz.dart';
 import '../coach/study_journal.dart';
 import '../design.dart';
 import '../study_data.dart';
 import '../ui/desk_motion.dart';
 
-class FinanceQuizPage extends StatefulWidget {
-  FinanceQuizPage({
+class PracticeQuizPage extends StatefulWidget {
+  PracticeQuizPage({
     super.key,
     required this.questions,
     required this.journal,
     required this.now,
   }) : assert(questions.isNotEmpty);
 
-  final List<FinanceQuestion> questions;
+  final List<PracticeQuestion> questions;
   final StudyJournal journal;
   final DateTime Function() now;
 
   @override
-  State<FinanceQuizPage> createState() => _FinanceQuizPageState();
+  State<PracticeQuizPage> createState() => _PracticeQuizPageState();
 }
 
-class _FinanceQuizPageState extends State<FinanceQuizPage> {
+class _PracticeQuizPageState extends State<PracticeQuizPage> {
   int _index = 0;
   int? _selection;
   bool _checked = false;
   bool _finished = false;
-  final _review = <FinanceQuestion>[];
-  FinanceQuestion get _question => widget.questions[_index];
+  final _review = <PracticeQuestion>[];
+  PracticeQuestion get _question => widget.questions[_index];
 
   void _check() {
     if (_selection == null || _checked) return;
@@ -69,12 +69,18 @@ class _FinanceQuizPageState extends State<FinanceQuizPage> {
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-          side: BorderSide(color: picked || right ? tone.ink : DeskColors.line),
-          backgroundColor: picked ? tone.surface : DeskColors.white,
-          disabledBackgroundColor: picked || right
-              ? tone.surface
-              : DeskColors.white,
-          disabledForegroundColor: DeskColors.ink,
+          side: BorderSide(
+            color: context.deskColor(
+              picked || right ? tone.ink : DeskColors.line,
+            ),
+          ),
+          backgroundColor: context.deskColor(
+            picked ? tone.surface : DeskColors.white,
+          ),
+          disabledBackgroundColor: context.deskColor(
+            picked || right ? tone.surface : DeskColors.white,
+          ),
+          disabledForegroundColor: context.deskColor(DeskColors.ink),
         ),
         onPressed: _checked
             ? null
@@ -94,13 +100,15 @@ class _FinanceQuizPageState extends State<FinanceQuizPage> {
                   ? Icons.radio_button_checked
                   : Icons.radio_button_unchecked,
               size: 19,
-              color: picked || right ? tone.ink : DeskColors.muted,
+              color: context.deskColor(
+                picked || right ? tone.ink : DeskColors.muted,
+              ),
             ),
             const SizedBox(width: 9),
             Expanded(
               child: Text(
                 _question.choices[index],
-                style: deskType(13, height: 1.32),
+                style: deskType(context, 13, height: 1.32),
               ),
             ),
           ],
@@ -112,7 +120,7 @@ class _FinanceQuizPageState extends State<FinanceQuizPage> {
   List<Widget> _result() => [
     DeskHero(
       title: 'Umemaliza!',
-      caption: 'FN200 · OFFLINE PRACTICE',
+      caption: 'STUDY COACH · OFFLINE PRACTICE',
       subtitle:
           '${widget.questions.length - _review.length} / ${widget.questions.length} correct. Review the source before your next round.',
       meta: 'Practice counts stay on this phone',
@@ -129,14 +137,20 @@ class _FinanceQuizPageState extends State<FinanceQuizPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(item.prompt, style: deskType(13, weight: FontWeight.w800)),
+              Text(
+                item.prompt,
+                style: deskType(context, 13, weight: FontWeight.w800),
+              ),
               const SizedBox(height: 5),
               Text(
                 item.choices[item.answer],
-                style: deskType(13, color: green.ink),
+                style: deskType(context, 13, color: green.ink),
               ),
               const SizedBox(height: 5),
-              Text(item.citation, style: deskType(11, color: DeskColors.muted)),
+              Text(
+                item.citation,
+                style: deskType(context, 11, color: DeskColors.muted),
+              ),
             ],
           ),
         ),
@@ -156,7 +170,7 @@ class _FinanceQuizPageState extends State<FinanceQuizPage> {
   Widget build(BuildContext context) {
     final correct = _selection == _question.answer;
     return Scaffold(
-      appBar: AppBar(title: const Text('FN200 practice')),
+      appBar: AppBar(title: const Text('Offline practice')),
       body: SafeArea(
         top: false,
         child: DeskPage(
@@ -181,6 +195,7 @@ class _FinanceQuizPageState extends State<FinanceQuizPage> {
                             child: Text(
                               _question.prompt,
                               style: deskType(
+                                context,
                                 21,
                                 weight: FontWeight.w800,
                                 height: 1.25,
@@ -219,18 +234,26 @@ class _FinanceQuizPageState extends State<FinanceQuizPage> {
                                 correct
                                     ? 'Sahihi!'
                                     : 'Jibu sahihi: ${_question.choices[_question.answer]}',
-                                style: deskType(14, weight: FontWeight.w800),
+                                style: deskType(
+                                  context,
+                                  14,
+                                  weight: FontWeight.w800,
+                                ),
                               ),
                             ),
                             const SizedBox(height: 6),
                             Text(
                               _question.explanation,
-                              style: deskType(13, height: 1.45),
+                              style: deskType(context, 13, height: 1.45),
                             ),
                             const SizedBox(height: 7),
                             Text(
                               _question.citation,
-                              style: deskType(11, color: DeskColors.muted),
+                              style: deskType(
+                                context,
+                                11,
+                                color: DeskColors.muted,
+                              ),
                             ),
                           ],
                         ),

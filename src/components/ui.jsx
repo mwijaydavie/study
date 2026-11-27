@@ -2,7 +2,7 @@ import { useEffect, useId, useRef } from 'react';
 import { ArrowDownToLine, BookOpen, Calculator, Church, Code2, Database, Landmark, Laptop, Network, X } from 'lucide-react';
 import { courses } from '../schedule.js';
 
-const courseIcons = { CS243: Laptop, IS274: Code2, IS264: Database, ST119: Calculator, IS237: Network, FN200: Landmark, networking: Network, tools: BookOpen };
+const courseIcons = { CS243: Laptop, IS274: Code2, IS264: Database, ST119: Calculator, IS237: Network, FN200: Landmark, networking: Network, simplex: Calculator, tools: BookOpen };
 
 export const downloads = {
   print: '/downloads/bit-year-2-timetable.pdf',

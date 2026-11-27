@@ -250,7 +250,10 @@ class _CampusEventEditorState extends State<CampusEventEditor> {
                       ? 'Enter an event title.'
                       : null,
                 ),
-                Text('Category', style: deskType(13, weight: FontWeight.w800)),
+                Text(
+                  'Category',
+                  style: deskType(context, 13, weight: FontWeight.w800),
+                ),
                 DropdownButton<CampusEventKind>(
                   isExpanded: true,
                   value: _kind,
@@ -274,7 +277,7 @@ class _CampusEventEditorState extends State<CampusEventEditor> {
                 ),
                 Text(
                   'Starts (EAT)',
-                  style: deskType(13, weight: FontWeight.w800),
+                  style: deskType(context, 13, weight: FontWeight.w800),
                 ),
                 _whenButtons(end: false),
                 SwitchListTile(
@@ -290,7 +293,7 @@ class _CampusEventEditorState extends State<CampusEventEditor> {
                 if (_hasEnd) ...[
                   Text(
                     _allDay ? 'Last day (inclusive)' : 'Ends (EAT)',
-                    style: deskType(13, weight: FontWeight.w800),
+                    style: deskType(context, 13, weight: FontWeight.w800),
                   ),
                   _whenButtons(end: true),
                 ],
@@ -358,7 +361,10 @@ class _CampusEventEditorState extends State<CampusEventEditor> {
                   DeskCard(
                     color: peach.surface,
                     border: peach.surface,
-                    child: Text(message, style: deskType(12, color: peach.ink)),
+                    child: Text(
+                      message,
+                      style: deskType(context, 12, color: peach.ink),
+                    ),
                   ),
                 ],
                 const SizedBox(height: 10),

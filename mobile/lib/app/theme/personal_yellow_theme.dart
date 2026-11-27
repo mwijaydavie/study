@@ -11,6 +11,11 @@ abstract final class PersonalAppColors {
   static const activePillWash = Color(0xffffe57f);
   static const inkObsidian = Color(0xff1a1814);
   static const inkMuted = Color(0xff7a7367);
+  static const nightCanvas = Color(0xff161519);
+  static const nightSurface = Color(0xff211f25);
+  static const nightInk = Color(0xfff5f1e8);
+  static const nightMuted = Color(0xffcec5b9);
+  static const nightLine = Color(0xff49424f);
   static const goldenShadow = Color(0xffc89b1e);
 }
 
@@ -23,10 +28,17 @@ class AmbientSolarBackdrop extends StatelessWidget {
   Widget build(BuildContext context) => Stack(
     fit: StackFit.expand,
     children: [
-      const RepaintBoundary(
-        child: ColoredBox(
-          color: PersonalAppColors.canvasWhite,
-          child: CustomPaint(painter: _SolarMesh()),
+      RepaintBoundary(
+        child: Builder(
+          builder: (context) {
+            final dark = Theme.of(context).brightness == Brightness.dark;
+            return ColoredBox(
+              color: dark
+                  ? PersonalAppColors.nightCanvas
+                  : PersonalAppColors.canvasWhite,
+              child: CustomPaint(painter: _SolarMesh(dark)),
+            );
+          },
         ),
       ),
       child,
@@ -35,7 +47,8 @@ class AmbientSolarBackdrop extends StatelessWidget {
 }
 
 class _SolarMesh extends CustomPainter {
-  const _SolarMesh();
+  const _SolarMesh(this.dark);
+  final bool dark;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -56,18 +69,19 @@ class _SolarMesh extends CustomPainter {
       Offset(size.width * .84, size.height * .14),
       size.width * .65,
       PersonalAppColors.solarGlowSoft,
-      .78,
+      dark ? .08 : .78,
     );
     bloom(
       Offset(size.width * .52, size.height * .89),
       size.width * .85,
       PersonalAppColors.solarYellowMain,
-      .34,
+      dark ? .09 : .34,
     );
   }
 
   @override
-  bool shouldRepaint(covariant _SolarMesh oldDelegate) => false;
+  bool shouldRepaint(covariant _SolarMesh oldDelegate) =>
+      dark != oldDelegate.dark;
 }
 
 /// A bounded blur with a solid high-contrast fallback for glass surfaces.
@@ -87,6 +101,13 @@ class SolarGlass extends StatelessWidget {
   Widget build(BuildContext context) {
     final shape = BorderRadius.circular(radius);
     final solid = MediaQuery.highContrastOf(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final glassTop = dark
+        ? const Color(0xff2b2830)
+        : PersonalAppColors.pureWhite;
+    final glassBottom = dark
+        ? PersonalAppColors.nightSurface
+        : const Color(0xfffffdf5);
     final surface = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: shape,
@@ -94,12 +115,26 @@ class SolarGlass extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            PersonalAppColors.pureWhite.withValues(alpha: solid ? 1 : .86),
-            const Color(0xfffffdf5).withValues(alpha: solid ? 1 : .74),
+            glassTop.withValues(
+              alpha: solid
+                  ? 1
+                  : dark
+                  ? .94
+                  : .86,
+            ),
+            glassBottom.withValues(
+              alpha: solid
+                  ? 1
+                  : dark
+                  ? .90
+                  : .74,
+            ),
           ],
         ),
         border: Border.all(
-          color: PersonalAppColors.pureWhite.withValues(alpha: .92),
+          color: dark
+              ? PersonalAppColors.nightLine
+              : PersonalAppColors.pureWhite.withValues(alpha: .92),
           width: 1.2,
         ),
       ),
@@ -110,7 +145,9 @@ class SolarGlass extends StatelessWidget {
         borderRadius: shape,
         boxShadow: [
           BoxShadow(
-            color: PersonalAppColors.goldenShadow.withValues(alpha: .16),
+            color: PersonalAppColors.goldenShadow.withValues(
+              alpha: dark ? .08 : .16,
+            ),
             blurRadius: 24,
             offset: const Offset(0, 10),
           ),

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="studydesk_launch_surface">#FAF9F6</color>
+    <color name="studydesk_launch_tile">#EEEBE5</color>
+    <color name="studydesk_launch_ink">#28252B</color>
+    <color name="studydesk_launch_accent">#865B10</color>
+</resources>

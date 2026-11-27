@@ -5,7 +5,5 @@
         <item name="android:windowSplashScreenBackground">@color/studydesk_launch_surface</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/studydesk_launch_animation</item>
         <item name="android:windowSplashScreenAnimationDuration">340</item>
-        <item name="android:statusBarColor">@color/studydesk_launch_surface</item>
-        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

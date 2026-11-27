@@ -21,7 +21,7 @@ const insideFrame = window.top !== window.self;
 function readRoute() {
   const [page, folder] = location.hash.slice(1).split('/');
   const current = navigation.find((item) => item.id === page) ?? navigation[0];
-  const selected = current.id === 'materials' && [...Object.keys(courses), 'networking', 'tools'].includes(folder) ? folder : '';
+  const selected = current.id === 'materials' && [...Object.keys(courses), 'networking', 'simplex', 'tools'].includes(folder) ? folder : '';
   return { current, selected };
 }
 

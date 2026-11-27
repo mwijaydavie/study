@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Flutter uses the same light palette in both device appearance modes. -->
-    <color name="studydesk_launch_surface">#FBF4E1</color>
     <style name="StudyDeskWindow" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">@color/studydesk_launch_surface</item>
         <item name="android:forceDarkAllowed">false</item>
+        <item name="android:statusBarColor">@color/studydesk_launch_surface</item>
+        <item name="android:navigationBarColor">@color/studydesk_launch_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 
     <style name="LaunchTheme" parent="@style/StudyDeskWindow">

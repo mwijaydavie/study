@@ -6,6 +6,7 @@ import { CourseIcon, downloads, Modal } from './ui.jsx';
 
 const folders = [
   { id: 'IS274', title: 'Object-Oriented Analysis and Design', description: 'Start with software development, requirements and UML.', items: [
+    { guide: 'ooad-myths', label: 'Software myths and the software crisis', meta: 'Study guide · management, customer and developer myths' },
     { guide: 'ooad', label: 'OOAD in plain language', meta: 'Study guide · Introduction slides' },
     { href: downloads.slides, label: 'OOAD revision slides', meta: 'Editable PowerPoint · PPTX' },
   ] },
@@ -13,8 +14,12 @@ const folders = [
     { guide: 'sql', label: 'Group work: an SQL roadmap', meta: 'Study guide · COMPLETE GROUPS WORK' },
   ] },
   { id: 'networking', title: 'Networking', description: 'Supplementary notes. Confirm the course code with your lecturer.', items: [
+    { guide: 'lan-basics', label: 'LAN basics: hub, switch and router', meta: 'Companion guide · local forwarding' },
     { guide: 'ip', label: 'Unit I — IP fundamentals', meta: 'Study guide · packets, IPv4 and NAT' },
     { guide: 'subnet', label: 'Unit II — Subnetting', meta: 'Study guide · prefixes, FLSM and VLSM' },
+  ] },
+  { id: 'simplex', title: 'Simplex practice', description: 'Supplementary optimization notes in the lecturer’s tableau format.', items: [
+    { guide: 'simplex', label: 'Simplex: the lecturer’s Cj − Zj method', meta: 'Study guide · pivot selection and a worked example' },
   ] },
   { id: 'tools', title: 'Semester downloads', description: 'A printable timetable and a planner you can edit.', items: [
     { href: downloads.print, label: 'BIT Year 2 weekly timetable', meta: 'Print-friendly · PDF' },
@@ -24,10 +29,11 @@ const folders = [
     { guide: 'finance-function', label: 'The finance function', meta: 'Study guide · decisions, liquidity and agency' },
     { guide: 'finance-instruments', label: 'Financial instruments', meta: 'Study guide · assets, liabilities and equity' },
     { guide: 'finance-risk-return', label: 'Risk and return analysis', meta: 'Study guide · probabilities, expected return and types of risk' },
+    { guide: 'finance-tvm', label: 'Time value of money', meta: 'Study guide · compounding and discounting' },
   ] },
   ...['CS243', 'IS237', 'ST119'].map((id) => ({ id, ...courses[id], description: courses[id].focus, items: [] })),
 ];
-const filters = [{ id: '', label: 'All folders' }, ...folders.map(({ id }) => ({ id, label: ({ networking: 'Networking', tools: 'Downloads' })[id] ?? id }))];
+const filters = [{ id: '', label: 'All folders' }, ...folders.map(({ id }) => ({ id, label: ({ networking: 'Networking', tools: 'Downloads', simplex: 'Simplex' })[id] ?? id }))];
 
 function Guide({ guide, onClose }) {
   return <Modal label="Study guide" title={guide.title} onClose={onClose}>
@@ -49,7 +55,7 @@ export default function Materials({ selected }) {
   const [guide, setGuide] = useState(null);
   const needle = query.trim().toLowerCase();
   const visible = folders.filter(({ id, title, description, items }) => (!selected || id === selected) &&
-    [id, title, description, ...items.flatMap(({ label, meta, guide: key }) => [label, meta, key && guides[key]?.source])].join(' ').toLowerCase().includes(needle));
+    [id, title, description, ...items.flatMap(({ label, meta, guide: key }) => [label, meta, key && guides[key]?.source, ...(guides[key]?.search ?? [])])].join(' ').toLowerCase().includes(needle));
   return <>
     <section className="hero secondary-hero library-hero" aria-labelledby="page-title">
       <div className="hero-copy">

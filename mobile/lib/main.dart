@@ -36,26 +36,16 @@ void main() {
   runApp(const StudyDeskApp());
 }
 
-class StudyDeskApp extends StatelessWidget {
+class StudyDeskApp extends StatefulWidget {
   const StudyDeskApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    title: 'StudyDesk · Mwijay',
-    theme: deskTheme(),
-    home: const _BootPage(),
-  );
+  State<StudyDeskApp> createState() => _StudyDeskAppState();
 }
 
-class _BootPage extends StatefulWidget {
-  const _BootPage();
-
-  @override
-  State<_BootPage> createState() => _BootPageState();
-}
-
-class _BootPageState extends State<_BootPage> {
+class _StudyDeskAppState extends State<StudyDeskApp> {
+  late final _dayTheme = deskTheme();
+  late final _nightTheme = deskTheme(brightness: Brightness.dark);
   late final Future<StudyData> _load;
   Workspace? _workspace;
   ReminderController? _reminders;
@@ -69,19 +59,14 @@ class _BootPageState extends State<_BootPage> {
   }
 
   Future<StudyData> _start() async {
-    final data = await StudyData.load(rootBundle);
     final android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+    // Start reading the saved appearance alongside the bundled content.
+    final prefsReady = _loadPreferences();
+    final data = await StudyData.load(rootBundle);
     final eventsReady = android
         ? CampusEventBook.load(const AndroidCampusPlatform())
         : null;
-    SharedPreferences? prefs;
-    try {
-      prefs = await SharedPreferences.getInstance().timeout(
-        const Duration(seconds: 3),
-      );
-    } catch (_) {
-      // A failed preference store doesn't block the bundled timetable.
-    }
+    final prefs = await prefsReady;
     final events = await eventsReady;
     if (mounted) {
       _workspace = Workspace(prefs);
@@ -100,6 +85,17 @@ class _BootPageState extends State<_BootPage> {
     return data;
   }
 
+  Future<SharedPreferences?> _loadPreferences() async {
+    try {
+      return await SharedPreferences.getInstance().timeout(
+        const Duration(seconds: 3),
+      );
+    } catch (_) {
+      // Failed preferences must not block the bundled timetable.
+      return null;
+    }
+  }
+
   @override
   void dispose() {
     _reminders?.dispose();
@@ -112,20 +108,32 @@ class _BootPageState extends State<_BootPage> {
   @override
   Widget build(BuildContext context) => FutureBuilder<StudyData>(
     future: _load,
-    builder: (context, snapshot) => DeskLaunchStage(
-      failed: snapshot.hasError,
-      ready: snapshot.hasData && _workspace != null
-          ? DeskHome(
-              data: snapshot.data!,
-              workspace: _workspace!,
-              reminders: _reminders,
-              welcomeVoice: _welcomeVoice,
-              documents:
-                  !kIsWeb && defaultTargetPlatform == TargetPlatform.android
-                  ? const AndroidDocumentLibrary()
-                  : null,
-            )
-          : null,
+    builder: (context, snapshot) => ListenableBuilder(
+      listenable: Listenable.merge([_workspace]),
+      builder: (context, home) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'StudyDesk · Mwijay',
+        theme: _dayTheme,
+        darkTheme: _nightTheme,
+        themeMode: _workspace?.themeMode ?? ThemeMode.system,
+        themeAnimationDuration: Duration.zero,
+        home: home,
+      ),
+      child: DeskLaunchStage(
+        failed: snapshot.hasError,
+        ready: snapshot.hasData && _workspace != null
+            ? DeskHome(
+                data: snapshot.data!,
+                workspace: _workspace!,
+                reminders: _reminders,
+                welcomeVoice: _welcomeVoice,
+                documents:
+                    !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+                    ? const AndroidDocumentLibrary()
+                    : null,
+              )
+            : null,
+      ),
     ),
   );
 }
@@ -318,9 +326,9 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
         Navigator.of(route).pop();
         _openPlan(_PlanSection.timetable);
       },
-      openFinance: () {
+      openFolder: (id) {
         Navigator.of(route).pop();
-        _openFolder('FN200');
+        _openFolder(id);
       },
     ),
   );
@@ -465,7 +473,7 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
         _selectDestination(PersonalTab.home);
     },
     child: AnnotatedRegion<SystemUiOverlayStyle>(
-      value: deskSystemBars,
+      value: deskSystemBars(context),
       child: ListenableBuilder(
         listenable: widget.workspace,
         builder: (context, _) => AmbientSolarBackdrop(
@@ -512,9 +520,11 @@ class _DeskHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      color: DeskColors.white,
-      border: Border(bottom: BorderSide(color: DeskColors.line)),
+    decoration: BoxDecoration(
+      color: context.deskColor(DeskColors.white),
+      border: Border(
+        bottom: BorderSide(color: context.deskColor(DeskColors.line)),
+      ),
     ),
     child: SafeArea(
       bottom: false,
@@ -540,23 +550,26 @@ class _DeskHeader extends StatelessWidget {
                     TextSpan(
                       text: 'StudyDesk',
                       style: deskType(
+                        context,
                         20,
                         weight: FontWeight.w800,
                         spacing: -.9,
                       ),
-                      children: const [
+                      children: [
                         TextSpan(
                           text: '.',
-                          style: TextStyle(color: Color(0xffa46d09)),
+                          style: TextStyle(
+                            color: context.deskColor(DeskColors.brand),
+                          ),
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 2),
-                  const MetaLabel(
+                  MetaLabel(
                     Icons.check_circle_outline,
                     'OFFLINE READY',
-                    color: Color(0xff2f664b),
+                    color: green.ink,
                     size: 8.5,
                   ),
                 ],
