@@ -437,9 +437,7 @@ class _FolderCard extends StatelessWidget {
                 ),
               ),
             ),
-        if (folder.id == 'FN200' &&
-            openCoach != null &&
-            quizSources.contains('tvm'))
+        if (folder.id == 'FN200' && openCoach != null && quizSources.isNotEmpty)
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton.icon(

@@ -93,7 +93,12 @@ List<StudyMatch> searchStudyGuides(StudyData data, String query) {
     if (score > 0) found.add((score, StudyMatch(guide, bestSection)));
   }
   if (found.isEmpty) return const [];
-  found.sort((a, b) => b.$1.compareTo(a.$1));
+  found.sort((a, b) {
+    final byScore = b.$1.compareTo(a.$1);
+    return byScore != 0
+        ? byScore
+        : a.$2.guide.title.compareTo(b.$2.guide.title);
+  });
   return List.unmodifiable(
     found
         .where((hit) => hit.$1 >= found.first.$1 - 3)

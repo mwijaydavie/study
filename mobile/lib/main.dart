@@ -37,7 +37,10 @@ void main() {
 }
 
 class StudyDeskApp extends StatefulWidget {
-  const StudyDeskApp({super.key});
+  const StudyDeskApp({super.key, this.data});
+
+  /// Optional preloaded semester data (e.g. in widget tests).
+  final StudyData? data;
 
   @override
   State<StudyDeskApp> createState() => _StudyDeskAppState();
@@ -62,7 +65,7 @@ class _StudyDeskAppState extends State<StudyDeskApp> {
     final android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
     // Start reading the saved appearance alongside the bundled content.
     final prefsReady = _loadPreferences();
-    final data = await StudyData.load(rootBundle);
+    final data = widget.data ?? await StudyData.load(rootBundle);
     final eventsReady = android
         ? CampusEventBook.load(const AndroidCampusPlatform())
         : null;

@@ -1,6 +1,6 @@
 # StudyDesk for Mwijay · Flutter personal app
 
-A separate, personal app for UAUT BIT Year 2. The warm white and yellow shell opens on **Home**. **Plan** contains the timetable and weekly study checklist, **Materials** contains the library, and **Settings** contains device preferences. A detached AI orb opens the offline assistant. The timetable, guides and three generated study files are bundled, so they need no connection, web preview, or sign-in. Day/Week, checklist rollover, class reminders and Campus events use Dar es Salaam time (EAT / UTC+3), not the phone’s configured time zone. Android has opt-in local notifications, an optional Calendar handoff, a private **Materials → My files** library, and spoken welcomes.
+A separate, personal app for UAUT BIT Year 2. The workspace opens on **Home**, with light and dark palettes and a gold accent. **Plan** contains the timetable and weekly study checklist, **Materials** contains the library, and **Settings** contains device preferences. A detached AI orb opens the offline assistant. The timetable, guides and three generated study files are bundled, so they need no connection, web preview, or sign-in. Day/Week, checklist rollover, class reminders and Campus events use Dar es Salaam time (EAT / UTC+3), not the phone’s configured time zone. Android has opt-in local notifications, an optional Calendar handoff, a private **Materials → My files** library, and spoken welcomes.
 
 ## Build and run
 
@@ -28,7 +28,7 @@ The native reminder, calendar and document tests can be run after the debug buil
 
 ## Android 17 and APK from GitHub
 
-**Current verified build: StudyDesk `0.7.0+7`.** The [branch checks](https://github.com/mwijaydavie/study/actions/runs/44665581944) passed the Flutter display and integration tests, Android debug build and JVM tests, APK ID/signature, 16 KiB alignment, and welcome-audio packaging. No `0.7.0+7` APK was attached in this verification run.
+**Prior verified build: StudyDesk `0.7.0+7`.** The [branch checks](https://github.com/mwijaydavie/study/actions/runs/44665581944) passed the Flutter display and integration tests, Android debug build and JVM tests, APK ID/signature, 16 KiB alignment, and welcome-audio packaging. No `0.7.0+7` APK was attached in this verification run.
 
 **Prior verified build: StudyDesk `0.6.0+6`.** The [branch verification run](https://github.com/mwijaydavie/study/actions/runs/44491730115) passed the PWA and asset checks, Flutter analysis and tests, Android debug build and JVM tests. It checked the normal APK's package ID, signature, ARM64 and 16 KiB alignment, and all five uncompressed welcome clips. This run did not publish an APK.
 
@@ -62,6 +62,15 @@ base64 < "$HOME/studydesk-test.jks" | tr -d '\n' | gh secret set STUDYDESK_TEST_
 ```
 
 `android` is the conventional **debug** key password, not a release password. Set the secret from your own machine or GitHub repository settings and keep the private keystore backed up securely. Never commit it, send it in chat, or reuse a release key here. Only the manual main build uses the secret if configured. No CI key is configured by the source change. Compare the APK signing certificate fingerprints in the Actions log before installing an update.
+
+## Appearance and offline knowledge (`0.8.0+8`)
+
+- **Settings → Appearance:** choose **System**, **Light** or **Dark**. It is saved on the phone along with, but separately from, the time format and default Day/Week preference. The native starting window follows the phone’s appearance (neutral off-white or charcoal); Flutter applies the saved override once local settings load. There is no added splash delay. The book mark, gold dock accent and optional spoken greetings remain.
+- **Plan → Timetable:** same revised draft, sessions, venues, Day/Week views and EAT reference as before. No calendar feed or new official dates.
+- **AI orb:** try `ratiba ya leo`, `software myths ni nini?`, `PV formula`, `hub vs switch` or `simplex pivot`. The coach matches headings and common terms against curated guides, displays the source, and can open the guide or its practice. It cannot look up outside information, infer exam dates, solve arbitrary inputs or read **My files**. Long-press still opens AI Settings for tone and optional manual pins.
+- **Materials:** Time Value of Money (FN200), Software Myths and Software Crisis (IS274), LAN/IP and subnetting, and the Simplex `Cj − Zj` example. **Practice this source** opens a targeted round in Study Coach. Study Coach also offers mixed rounds and preserves the existing EAT study journal. The 45 questions have explanations and source pages. The original handouts and notebook photo are not in the APK. Use **Materials → My files → Add file** to keep your own already-downloaded original on the phone.
+
+**Phone check:** In airplane mode, cold-start once with system Light and once with system Dark. Check the native-to-Flutter splash and status bar, then switch to **Settings → Appearance → Dark** and restart to confirm the setting. Check **Plan → Timetable → Week**, tap a class, and check the same class against the draft. In the AI orb, type `software myths`, open the guide and complete one question; try `discounting` to check the FN200 example. Check that My files and the study log have not changed across a same-signature upgrade. Android handset results are separate from automated tests.
 
 ## Launch, motion and touch feedback (`0.5.0+5`)
 

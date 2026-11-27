@@ -5,11 +5,11 @@
     "intro": "Start with what the user needs before deciding how the software will accomplish it. Fikiria tatizo kwanza, halafu suluhisho.",
     "sections": [
       {"title": "01 / Analysis vs. design", "body": "Analysis asks ‘what does the system need to do?’ For a campus app: a student must be able to find the room for their next class. Design asks ‘how will it do that?’ Give each session a day, time and venue; choose how the app selects the next session.", "search": ["analysis vs design", "what versus how", "analysis design difference"]},
-      {"title": "02 / Choose your UML diagram", "body": "A use case shows an actor’s goal. A class diagram shows concepts and their relationships. A sequence diagram shows who sends which message and when. An activity diagram describes the steps and decisions in a workflow."},
-      {"title": "03 / Connect the ideas", "body": "A Course can have many Sessions. A Session has a start time, end time and venue. Abstraction keeps the details relevant to the task; encapsulation keeps the rules for updating the data with the object responsible for it."}
+      {"title": "02 / Choose your UML diagram", "body": "A use case shows an actor’s goal. A class diagram shows concepts and their relationships. A sequence diagram shows who sends which message and when. An activity diagram describes the steps and decisions in a workflow.", "search": ["use case", "class diagram", "sequence diagram", "activity diagram"]},
+      {"title": "03 / Connect the ideas", "body": "A Course can have many Sessions. A Session has a start time, end time and venue. Abstraction keeps the details relevant to the task; encapsulation keeps the rules for updating the data with the object responsible for it.", "search": ["abstraction", "encapsulation", "oop concepts"]}
     ],
     "exercise": "Without your notes, write the use case ‘Check next class’ with one alternate flow for a day with no classes. Sketch two classes that can support it.",
-    "search": ["OOAD", "IS274", "object oriented analysis and design", "UML", "class diagram", "use case"]
+    "search": ["OOAD", "IS274", "object oriented analysis and design", "UML"]
   },
   "sql": {
     "title": "Group work: an SQL roadmap",
@@ -86,12 +86,12 @@
       {"title": "01 / Measure the uncertainty · pp. 6–11", "body": "Range compares the two extremes: highest minus lowest return (20% − 5% = 15 percentage points). Variance and standard deviation compare dispersion around the mean. Probability gives the chance of an outcome; it is not a measure of how large a loss would be."},
       {"title": "02 / Identify what changed · pp. 12–19", "body": "A share-price drop is market risk; an unpaid customer balance is credit risk; an asset that cannot be sold fast enough to pay bills is liquidity risk. Higher rates can reduce the value of existing fixed-rate bonds. Inflation changes purchasing power, and exchange rates change the shilling cost of foreign-currency obligations."},
       {"title": "03 / Operations vs. borrowing · pp. 18–23", "body": "Business risk can affect a debt-free firm: weak sales or rising costs can reduce operating profit and cash inflow. In the handout’s narrower comparison, financial risk comes mainly from borrowing and having to meet interest and principal payments even when cash inflows disappoint."},
-      {"title": "04 / Expected return is a weighted average · pp. 26–30", "body": "Multiply each possible return by its probability, keep any negative sign, then add the products. On PDF page 30: 0.50 × 20% + 0.30 × 10% + 0.20 × (−5%) = 12%. This average is not a promise that the actual return will be 12%.", "search": ["expected return formula", "weighted average", "james", "expected return calculation"]},
+      {"title": "04 / Expected return is a weighted average · pp. 26–30", "body": "Multiply each possible return by its probability, keep any negative sign, then add the products. On PDF page 30: 0.50 × 20% + 0.30 × 10% + 0.20 × (−5%) = 12%. This average is not a promise that the actual return will be 12%.", "search": ["expected return", "expected return formula", "weighted average", "james", "expected return calculation"]},
       {"title": "Variance, SD and CV · practice using p. 30", "body": "For the handout’s 50% / 30% / 20% chances of 20% / 10% / −5% returns, the expected return is 12%. Use decimals: variance = 0.5 × (0.20 − 0.12)^2 + 0.3 × (0.10 − 0.12)^2 + 0.2 × (−0.05 − 0.12)^2 = 0.0091. SD = √0.0091 ≈ 9.54 percentage points. CV ≈ 9.54 ÷ 12 = 0.795 (risk per unit of positive expected return). SD is spread, not the chance of loss; loss occurs in the 20% bad state.", "search": ["variance", "standard deviation", "sd", "cv", "coefficient of variation", "variance sd cv", "spread around mean"]}
     ],
     "exercise": "Try 25% chance of a 16% return, 50% chance of 8%, and 25% chance of −4%. Calculate the expected return and the range, then explain why neither number tells you what you will actually earn. Check: expected return 7%; range 20 percentage points.",
     "quizSource": "risk-return",
-    "search": ["risk and return", "risk return analysis", "risk", "expected return"]
+    "search": ["risk and return", "risk return analysis", "risk"]
   },
   "ooad-myths": {
     "title": "Software myths and the software crisis",

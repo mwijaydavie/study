@@ -15,9 +15,9 @@ const _settings = 'studydesk.native.settings.v1';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  late StudyData data;
   setUpAll(() async {
-    // Warm the bundled strings before entering the widget test's fake clock.
-    await StudyData.load(rootBundle);
+    data = await StudyData.load(rootBundle);
   });
 
   test(
@@ -108,7 +108,7 @@ void main() {
 
       Brightness theme() =>
           Theme.of(tester.element(find.byType(DeskHome))).brightness;
-      await tester.pumpWidget(const StudyDeskApp());
+      await tester.pumpWidget(StudyDeskApp(data: data));
       await tester.pumpAndSettle();
       expect(theme(), Brightness.light);
       await tap(const Key('nav-settings'));
@@ -120,7 +120,7 @@ void main() {
       expect(find.byKey(const Key('plan-timetable')), findsOneWidget);
       expect(find.text('OFFLINE READY'), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pumpWidget(const StudyDeskApp());
+      await tester.pumpWidget(StudyDeskApp(data: data));
       await tester.pumpAndSettle();
       expect(theme(), Brightness.dark);
       await tap(const Key('nav-settings'));
