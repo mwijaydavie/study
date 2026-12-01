@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Dedicated StudyDesk Firebase project only. Owner access is enforced by
+    // Functions on every request. Admin SDK bypasses these client rules.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

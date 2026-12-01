@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'app/theme/personal_yellow_theme.dart';
+import 'app/theme/personal_blue_theme.dart';
 import 'campus/campus_calendar.dart';
 import 'campus/campus_events.dart';
 import 'core/widgets/personal_glass_nav_dock.dart';
@@ -13,6 +13,7 @@ import 'design.dart';
 import 'documents/personal_documents.dart';
 import 'pages/assistant_page.dart';
 import 'pages/campus_events_page.dart';
+import 'pages/class_notes_page.dart';
 import 'pages/home_page.dart';
 import 'pages/materials_page.dart';
 import 'pages/plan_page.dart';
@@ -36,26 +37,19 @@ void main() {
   runApp(const StudyDeskApp());
 }
 
-class StudyDeskApp extends StatelessWidget {
-  const StudyDeskApp({super.key});
+class StudyDeskApp extends StatefulWidget {
+  const StudyDeskApp({super.key, this.data});
+
+  /// Optional preloaded semester data (e.g. in widget tests).
+  final StudyData? data;
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    title: 'StudyDesk · Mwijay',
-    theme: deskTheme(),
-    home: const _BootPage(),
-  );
+  State<StudyDeskApp> createState() => _StudyDeskAppState();
 }
 
-class _BootPage extends StatefulWidget {
-  const _BootPage();
-
-  @override
-  State<_BootPage> createState() => _BootPageState();
-}
-
-class _BootPageState extends State<_BootPage> {
+class _StudyDeskAppState extends State<StudyDeskApp> {
+  late final _dayTheme = deskTheme();
+  late final _nightTheme = deskTheme(brightness: Brightness.dark);
   late final Future<StudyData> _load;
   Workspace? _workspace;
   ReminderController? _reminders;
@@ -69,19 +63,14 @@ class _BootPageState extends State<_BootPage> {
   }
 
   Future<StudyData> _start() async {
-    final data = await StudyData.load(rootBundle);
     final android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+    // Start reading the saved appearance alongside the bundled content.
+    final prefsReady = _loadPreferences();
+    final data = widget.data ?? await StudyData.load(rootBundle);
     final eventsReady = android
         ? CampusEventBook.load(const AndroidCampusPlatform())
         : null;
-    SharedPreferences? prefs;
-    try {
-      prefs = await SharedPreferences.getInstance().timeout(
-        const Duration(seconds: 3),
-      );
-    } catch (_) {
-      // A failed preference store doesn't block the bundled timetable.
-    }
+    final prefs = await prefsReady;
     final events = await eventsReady;
     if (mounted) {
       _workspace = Workspace(prefs);
@@ -100,6 +89,17 @@ class _BootPageState extends State<_BootPage> {
     return data;
   }
 
+  Future<SharedPreferences?> _loadPreferences() async {
+    try {
+      return await SharedPreferences.getInstance().timeout(
+        const Duration(seconds: 3),
+      );
+    } catch (_) {
+      // Failed preferences must not block the bundled timetable.
+      return null;
+    }
+  }
+
   @override
   void dispose() {
     _reminders?.dispose();
@@ -112,20 +112,32 @@ class _BootPageState extends State<_BootPage> {
   @override
   Widget build(BuildContext context) => FutureBuilder<StudyData>(
     future: _load,
-    builder: (context, snapshot) => DeskLaunchStage(
-      failed: snapshot.hasError,
-      ready: snapshot.hasData && _workspace != null
-          ? DeskHome(
-              data: snapshot.data!,
-              workspace: _workspace!,
-              reminders: _reminders,
-              welcomeVoice: _welcomeVoice,
-              documents:
-                  !kIsWeb && defaultTargetPlatform == TargetPlatform.android
-                  ? const AndroidDocumentLibrary()
-                  : null,
-            )
-          : null,
+    builder: (context, snapshot) => ListenableBuilder(
+      listenable: Listenable.merge([_workspace]),
+      builder: (context, home) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'StudyDesk · Mwijay',
+        theme: _dayTheme,
+        darkTheme: _nightTheme,
+        themeMode: _workspace?.themeMode ?? ThemeMode.light,
+        themeAnimationDuration: Duration.zero,
+        home: home,
+      ),
+      child: DeskLaunchStage(
+        failed: snapshot.hasError,
+        ready: snapshot.hasData && _workspace != null
+            ? DeskHome(
+                data: snapshot.data!,
+                workspace: _workspace!,
+                reminders: _reminders,
+                welcomeVoice: _welcomeVoice,
+                documents:
+                    !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+                    ? const AndroidDocumentLibrary()
+                    : null,
+              )
+            : null,
+      ),
     ),
   );
 }
@@ -192,7 +204,12 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
     if (reminders == null) return;
     final opened = await reminders.takeOpenedReminder();
     if (opened == null || !mounted) return;
-    Navigator.of(context).popUntil((route) => route.isFirst);
+    // A reminder may open while a class note has unsaved edits. Keep any
+    // guarded editor underneath the reminder rather than dropping the draft.
+    Navigator.of(context).popUntil(
+      (route) =>
+          route.isFirst || route.popDisposition == RoutePopDisposition.doNotPop,
+    );
     setState(() {
       _tab = opened.event == null ? PersonalTab.plan : PersonalTab.settings;
       if (opened.event == null) _planSection = _PlanSection.timetable;
@@ -227,6 +244,7 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
         openFolder: _openFolder,
         reminders: reminders,
         confirmedDay: occurrence.campusDay,
+        takeNotes: _newClassNote,
       ),
     );
   }
@@ -288,6 +306,38 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
     });
   }
 
+  void _openClassNotes() {
+    _unfocus();
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => ClassNotesPage(
+          notes: widget.workspace.classNotes,
+          courses: widget.data.courses,
+          now: widget.now,
+          use24Hour: widget.workspace.use24Hour,
+        ),
+      ),
+    );
+  }
+
+  void _newClassNote([String? course]) {
+    _unfocus();
+    final current = widget.data.upcoming(CampusClock.at(widget.now()));
+    unawaited(
+      openClassNote(
+        context,
+        notes: widget.workspace.classNotes,
+        courses: widget.data.courses,
+        now: widget.now,
+        use24Hour: widget.workspace.use24Hour,
+        course:
+            course ??
+            (current?.inProgress == true ? current?.session.code : null) ??
+            '',
+      ),
+    );
+  }
+
   void _openCoach([String? source]) => Navigator.of(context).push<void>(
     MaterialPageRoute(
       builder: (_) => StudyCoachPage(
@@ -318,9 +368,9 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
         Navigator.of(route).pop();
         _openPlan(_PlanSection.timetable);
       },
-      openFinance: () {
+      openFolder: (id) {
         Navigator.of(route).pop();
-        _openFolder('FN200');
+        _openFolder(id);
       },
     ),
   );
@@ -340,7 +390,7 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
         pageBuilder: (context, _, _) => builder(context),
         transitionsBuilder: (context, animation, _, child) {
           if (MediaQuery.disableAnimationsOf(context)) return child;
-          final ease = animation.drive(CurveTween(curve: DeskMotion.solar));
+          final ease = animation.drive(CurveTween(curve: DeskMotion.easeOut));
           return FadeTransition(
             opacity: ease,
             child: SlideTransition(
@@ -407,6 +457,7 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
                     workspace: widget.workspace,
                     openFolder: _openFolder,
                     reminders: widget.reminders,
+                    takeNotes: _newClassNote,
                   )
                 : PlanPage(
                     data: widget.data,
@@ -430,6 +481,8 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
       openTimetable: () => _openPlan(_PlanSection.timetable),
       openPlan: () => _openPlan(_PlanSection.checklist),
       openFinance: () => _openFolder('FN200'),
+      openClassNotes: _openClassNotes,
+      newClassNote: _newClassNote,
     ),
     PersonalTab.plan => _plan(),
     PersonalTab.materials => MaterialsPage(
@@ -465,10 +518,10 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
         _selectDestination(PersonalTab.home);
     },
     child: AnnotatedRegion<SystemUiOverlayStyle>(
-      value: deskSystemBars,
+      value: deskSystemBars(context),
       child: ListenableBuilder(
         listenable: widget.workspace,
-        builder: (context, _) => AmbientSolarBackdrop(
+        builder: (context, _) => AmbientBlueBackdrop(
           child: Scaffold(
             extendBody: true,
             backgroundColor: Colors.transparent,
@@ -512,9 +565,11 @@ class _DeskHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      color: DeskColors.white,
-      border: Border(bottom: BorderSide(color: DeskColors.line)),
+    decoration: BoxDecoration(
+      color: context.deskColor(DeskColors.white),
+      border: Border(
+        bottom: BorderSide(color: context.deskColor(DeskColors.line)),
+      ),
     ),
     child: SafeArea(
       bottom: false,
@@ -540,23 +595,26 @@ class _DeskHeader extends StatelessWidget {
                     TextSpan(
                       text: 'StudyDesk',
                       style: deskType(
+                        context,
                         20,
                         weight: FontWeight.w800,
                         spacing: -.9,
                       ),
-                      children: const [
+                      children: [
                         TextSpan(
                           text: '.',
-                          style: TextStyle(color: Color(0xffa46d09)),
+                          style: TextStyle(
+                            color: context.deskColor(DeskColors.brand),
+                          ),
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 2),
-                  const MetaLabel(
+                  MetaLabel(
                     Icons.check_circle_outline,
                     'OFFLINE READY',
-                    color: Color(0xff2f664b),
+                    color: sky.ink,
                     size: 8.5,
                   ),
                 ],
@@ -568,8 +626,8 @@ class _DeskHeader extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: Pill(
                   cohort.toUpperCase(),
-                  background: gold.surface,
-                  color: gold.ink,
+                  background: cobalt.surface,
+                  color: cobalt.ink,
                 ),
               ),
             ),

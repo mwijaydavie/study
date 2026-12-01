@@ -8,7 +8,7 @@ import 'package:studydesk/ui/desk_launch.dart';
 import 'package:studydesk/ui/desk_motion.dart';
 import 'package:studydesk/workspace.dart';
 
-const _opening = 'Opening your offline workspace…';
+final _opening = find.byKey(const Key('opening-workspace'));
 const _selection = 'HapticFeedbackType.selectionClick';
 const _confirm = 'HapticFeedbackType.lightImpact';
 
@@ -53,16 +53,16 @@ void main() {
         ),
       ),
     );
-    expect(find.text(_opening), findsOneWidget);
+    expect(_opening, findsOneWidget);
     ready.value = true;
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
     // The previous frame is still fading, but it can't intercept input.
-    expect(find.text(_opening), findsOneWidget);
+    expect(_opening, findsOneWidget);
     await tester.tap(find.text('Open timetable'));
     expect(presses, 1);
     await tester.pumpAndSettle();
-    expect(find.text(_opening), findsNothing);
+    expect(_opening, findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -88,10 +88,10 @@ void main() {
         ),
       ),
     );
-    expect(find.text(_opening), findsOneWidget);
+    expect(_opening, findsOneWidget);
     ready.value = true;
     await tester.pump();
-    expect(find.text(_opening), findsNothing);
+    expect(_opening, findsNothing);
     final content = find.text('Ready timetable');
     final opacity = find.ancestor(of: content, matching: find.byType(Opacity));
     expect(tester.widget<Opacity>(opacity).opacity, 1);

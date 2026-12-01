@@ -10,3 +10,17 @@ __pycache__/
 
 # Personalized submission covers and their local profile/logo.
 /study-materials/private/
+
+# Cloud environment configuration, exported credentials and generated input.
+.env
+.env.*
+!.env.example
+.secret.local
+.firebase/
+.firebaserc
+firebase-debug*.log
+firestore-debug.log
+/backend/content/
+/backend/*-service-account*.json
+*-firebase-adminsdk-*.json
+serviceAccountKey.json

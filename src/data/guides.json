@@ -1,110 +1,150 @@
 {
   "ooad": {
-    "title": "OOAD in plain language", "source": "Introduction-OOAD.pdf · pp. 4–20", "intro": "Start with what the user needs before deciding how the software will accomplish it. Fikiria tatizo kwanza, halafu suluhisho.",
+    "title": "OOAD in plain language",
+    "source": "Introduction-OOAD.pdf · pp. 4–20",
+    "intro": "Start with what the user needs before deciding how the software will accomplish it. Fikiria tatizo kwanza, halafu suluhisho.",
     "sections": [
-      { "title": "01 / Analysis vs. design", "body": "Analysis asks ‘what does the system need to do?’ For a campus app: a student must be able to find the room for their next class. Design asks ‘how will it do that?’ Give each session a day, time and venue; choose how the app selects the next session." },
-      { "title": "02 / Choose your UML diagram", "body": "A use case shows an actor’s goal. A class diagram shows concepts and their relationships. A sequence diagram shows who sends which message and when. An activity diagram describes the steps and decisions in a workflow." },
-      { "title": "03 / Connect the ideas", "body": "A Course can have many Sessions. A Session has a start time, end time and venue. Abstraction keeps the details relevant to the task; encapsulation keeps the rules for updating the data with the object responsible for it." }
+      {"title": "01 / Analysis vs. design", "body": "Analysis asks ‘what does the system need to do?’ For a campus app: a student must be able to find the room for their next class. Design asks ‘how will it do that?’ Give each session a day, time and venue; choose how the app selects the next session.", "search": ["analysis vs design", "what versus how", "analysis design difference"]},
+      {"title": "02 / Choose your UML diagram", "body": "A use case shows an actor’s goal. A class diagram shows concepts and their relationships. A sequence diagram shows who sends which message and when. An activity diagram describes the steps and decisions in a workflow.", "search": ["use case", "class diagram", "sequence diagram", "activity diagram"]},
+      {"title": "03 / Connect the ideas", "body": "A Course can have many Sessions. A Session has a start time, end time and venue. Abstraction keeps the details relevant to the task; encapsulation keeps the rules for updating the data with the object responsible for it.", "search": ["abstraction", "encapsulation", "oop concepts"]}
     ],
-    "exercise": "Without your notes, write the use case ‘Check next class’ with one alternate flow for a day with no classes. Sketch two classes that can support it."
+    "exercise": "Without your notes, write the use case ‘Check next class’ with one alternate flow for a day with no classes. Sketch two classes that can support it.",
+    "search": ["OOAD", "IS274", "object oriented analysis and design", "UML"]
   },
   "sql": {
-    "title": "Group work: an SQL roadmap", "source": "COMPLETE GROUPS WORK.pdf · Group 7 to Group 1, then Class Works", "intro": "One pack covers multiple group briefs. Confirm your assigned group and deadline before using this roadmap. Tumia sample data tu.",
+    "title": "Group work: an SQL roadmap",
+    "source": "COMPLETE GROUPS WORK.pdf · Group 7 to Group 1, then Class Works",
+    "intro": "One pack covers multiple group briefs. Confirm your assigned group and deadline before using this roadmap. Tumia sample data tu.",
     "sections": [
-      { "title": "01 / Find your section", "body": "Groups 7 and 6 work on student/course databases and core SQL; Group 5 includes relational operations and query logic. Groups 4, 3 and 2 cover integrity, roles and secure database case studies. Group 1 has a hospital database; Class Works extends into object-relational models." },
-      { "title": "02 / Build before you query", "body": "Draw entities and cardinalities, then create tables and keys. A student can take many courses and a course can have many students: bridge the relationship with Enrolment and foreign keys. Insert deliberately varied fictional data before testing queries." },
-      { "title": "03 / Check the output", "body": "An INNER JOIN shows students with matching enrolments. A LEFT JOIN starting at Student also keeps unenrolled students, with NULL for the enrolment columns. For reports, include purpose, schema, SQL, expected result and a screenshot of your actual result." }
+      {"title": "01 / Find your section", "body": "Groups 7 and 6 work on student/course databases and core SQL; Group 5 includes relational operations and query logic. Groups 4, 3 and 2 cover integrity, roles and secure database case studies. Group 1 has a hospital database; Class Works extends into object-relational models."},
+      {"title": "02 / Build before you query", "body": "Draw entities and cardinalities, then create tables and keys. A student can take many courses and a course can have many students: bridge the relationship with Enrolment and foreign keys. Insert deliberately varied fictional data before testing queries."},
+      {"title": "03 / Check the output", "body": "An INNER JOIN shows students with matching enrolments. A LEFT JOIN starting at Student also keeps unenrolled students, with NULL for the enrolment columns. For reports, include purpose, schema, SQL, expected result and a screenshot of your actual result."}
     ],
     "exercise": "Invent three students, two courses and enrol only two students. Predict what both join types will return, then compare your predictions with the database."
   },
   "ip": {
-    "title": "Unit I — IP fundamentals", "source": "UNIT I.pdf · pp. 2–20 · Course code not confirmed", "intro": "Think of an IP packet as an envelope: the header helps deliver it; the payload is the message. IP itself is best effort, not a guarantee of delivery.",
+    "title": "Unit I — IP fundamentals",
+    "source": "UNIT I.pdf · pp. 2–20 · Course code not confirmed",
+    "intro": "Think of an IP packet as an envelope: the header helps deliver it; the payload is the message. IP itself is best effort, not a guarantee of delivery.",
     "sections": [
-      { "title": "01 / Packets and routing", "body": "A router uses the destination IP to choose a next hop. Each router decrements IPv4’s time-to-live (TTL); a packet is dropped when TTL expires, so it cannot loop forever." },
-      { "title": "02 / Read an address", "body": "IPv4 has 32 bits (four octets). In 192.168.15.1/24, the first 24 bits identify the network and 8 bits remain for hosts. Historical address classes appear in the notes; use the actual CIDR prefix for modern subnet calculations." },
-      { "title": "03 / Private addresses and NAT", "body": "Private IPv4 ranges include 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. NAT changes address mappings at a gateway. Port Address Translation (PAT) can use port mappings to let many internal connections share one public address." }
+      {"title": "01 / Packets and routing", "body": "A router uses the destination IP to choose a next hop. Each router decrements IPv4’s time-to-live (TTL); a packet is dropped when TTL expires, so it cannot loop forever."},
+      {"title": "02 / Read an address", "body": "IPv4 has 32 bits (four octets). In 192.168.15.1/24, the first 24 bits identify the network and 8 bits remain for hosts. Historical address classes appear in the notes; use the actual CIDR prefix for modern subnet calculations."},
+      {"title": "Binary octets · p. 6", "body": "From left to right, the bit weights are 128, 64, 32, 16, 8, 4, 2, 1. Add only the weights with bit 1: 10100110 = 128 + 32 + 4 + 2 = 166. The slide converts 192.168.15.1 into 11000000.10101000.00001111.00000001.", "search": ["binary", "convert decimal to binary", "octet weights", "binary conversion"]},
+      {"title": "03 / Private addresses and NAT", "body": "Private IPv4 ranges include 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. NAT changes address mappings at a gateway. Port Address Translation (PAT) can use port mappings to let many internal connections share one public address."}
     ],
-    "exercise": "Draw a phone, router and web server. Label which address is private, which is public, and where translation happens on the way out and back."
+    "exercise": "Draw a phone, router and web server. Label which address is private, which is public, and where translation happens on the way out and back.",
+    "quizSource": "ip-unit-i",
+    "search": ["ipv4", "ip", "ip fundamentals", "unit i"]
   },
   "subnet": {
-    "title": "Unit II — Subnetting", "source": "UNIT II.pdf · pp. 2–12 · Course code not confirmed", "intro": "Subnetting splits a network into smaller address blocks. Borrow bits from the host part to create more subnets, leaving fewer addresses per subnet.",
+    "title": "Unit II — Subnetting",
+    "source": "UNIT II.pdf · pp. 2–12 · Course code not confirmed",
+    "intro": "Subnetting splits a network into smaller address blocks. Borrow bits from the host part to create more subnets, leaving fewer addresses per subnet.",
     "sections": [
-      { "title": "01 / Work from the prefix", "body": "Split 192.168.1.0/24 into four equal blocks: borrow 2 bits since 2² = 4. The new prefix is /26, leaving 6 host bits. The mask is 255.255.255.192 and each block has 64 addresses (62 ordinary usable host addresses)." },
-      { "title": "02 / Find the boundaries", "body": "The four network IDs end in .0, .64, .128 and .192. For 192.168.1.64/26 the network address is .64 and broadcast is .127, so normal hosts run from .65 to .126." },
-      { "title": "03 / FLSM vs. VLSM", "body": "FLSM uses the same prefix length for every subnet. VLSM uses different prefix lengths to fit different needs. Try placing the largest block first and check alignment before assigning the smaller blocks." }
+      {"title": "01 / Work from the prefix", "body": "Split 192.168.1.0/24 into four equal blocks: borrow 2 bits since 2² = 4. The new prefix is /26, leaving 6 host bits. The mask is 255.255.255.192 and each block has 64 addresses (62 ordinary usable host addresses).", "search": ["subnet mask", "cidr 26", "/26", "borrow bits", "usable hosts"]},
+      {"title": "02 / Find the boundaries", "body": "The four network IDs end in .0, .64, .128 and .192. For 192.168.1.64/26 the network address is .64 and broadcast is .127, so normal hosts run from .65 to .126."},
+      {"title": "Network ID: IP AND mask · using pp. 4–5, 10–12", "body": "Bitwise AND gives 1 only where both bits are 1. For IP 192.168.1.70/26, the mask is 255.255.255.192. The first three octets stay the same. Last octets: 01000110 AND 11000000 = 01000000 = 64. Network: 192.168.1.64; broadcast: 192.168.1.127; hosts: .65–.126.", "search": ["bitwise and", "ip and mask", "network address", "network id", "broadcast address", "host range"]},
+      {"title": "03 / FLSM vs. VLSM", "body": "FLSM uses the same prefix length for every subnet. VLSM uses different prefix lengths to fit different needs. Try placing the largest block first and check alignment before assigning the smaller blocks."}
     ],
-    "exercise": "List the host range and broadcast for 192.168.1.128/26, then explain the difference between having 64 addresses and 62 usable hosts."
+    "exercise": "List the host range and broadcast for 192.168.1.128/26, then explain the difference between having 64 addresses and 62 usable hosts.",
+    "quizSource": "ip-unit-ii",
+    "search": ["subnetting", "cidr", "subnet", "unit ii"]
   },
   "finance-function": {
     "title": "The finance function",
     "source": "THE FINANCE FUNCTION.pdf · PDF pp. 2–21, 23–39",
     "intro": "Finance is about how money is raised, used and controlled. A profitable business can still be short of cash when bills fall due.",
     "sections": [
-      {
-        "title": "01 / Profit, liquidity and value · pp. 5–8",
-        "body": "Profit compares revenue with expenses. Liquidity asks whether short-term obligations can be paid when they fall due. Wealth maximisation is about the long-term value of the owners’ investment, not just this month’s profit."
-      },
-      {
-        "title": "02 / Three decisions · pp. 12–15",
-        "body": "Choosing to buy a machine is an investment decision; deciding whether to borrow or use retained profits to pay for it is a financing decision. A dividend decision determines what profit to distribute to shareholders rather than keep in the business."
-      },
-      {
-        "title": "03 / Keep operations funded · pp. 16–21",
-        "body": "Monitor incoming and outgoing cash. Manage stock, money customers owe and short-term supplier bills together. Compare actual spending to the budget, then investigate gaps instead of assuming the plan was met."
-      },
-      {
-        "title": "04 / Owners and managers · pp. 23–32",
-        "body": "Shareholders are principals who delegate to managers as agents. Their incentives can differ, and managers may know more about operations. The resulting information gap makes oversight important."
-      },
-      {
-        "title": "05 / Reducing agency problems · pp. 34–39",
-        "body": "Oversight such as an independent audit is a monitoring cost. Commitments managers make can create bonding costs. Residual loss is the value still lost after controls. A capable board, transparent reporting and well-designed incentives can reduce the conflict."
-      }
+      {"title": "01 / Profit, liquidity and value · pp. 5–8", "body": "Profit compares revenue with expenses. Liquidity asks whether short-term obligations can be paid when they fall due. Wealth maximisation is about the long-term value of the owners’ investment, not just this month’s profit."},
+      {"title": "02 / Three decisions · pp. 12–15", "body": "Choosing to buy a machine is an investment decision; deciding whether to borrow or use retained profits to pay for it is a financing decision. A dividend decision determines what profit to distribute to shareholders rather than keep in the business."},
+      {"title": "03 / Keep operations funded · pp. 16–21", "body": "Monitor incoming and outgoing cash. Manage stock, money customers owe and short-term supplier bills together. Compare actual spending to the budget, then investigate gaps instead of assuming the plan was met."},
+      {"title": "04 / Owners and managers · pp. 23–32", "body": "Shareholders are principals who delegate to managers as agents. Their incentives can differ, and managers may know more about operations. The resulting information gap makes oversight important."},
+      {"title": "05 / Reducing agency problems · pp. 34–39", "body": "Oversight such as an independent audit is a monitoring cost. Commitments managers make can create bonding costs. Residual loss is the value still lost after controls. A capable board, transparent reporting and well-designed incentives can reduce the conflict."}
     ],
-    "exercise": "A shop makes a profit on credit sales, but its supplier needs payment today. Explain the liquidity issue, one short-term response and how you would monitor it."
+    "exercise": "A shop makes a profit on credit sales, but its supplier needs payment today. Explain the liquidity issue, one short-term response and how you would monitor it.",
+    "quizSource": "function",
+    "search": ["finance function", "investment financing dividend", "liquidity", "agency"]
   },
   "finance-instruments": {
     "title": "Financial instruments",
     "source": "AN OVERVIEW OF FINANCE INSTRUMENTS.pdf · PDF pp. 2–8",
     "intro": "Start with the contract, then identify whose perspective you are using. One party’s financial asset can correspond to another party’s liability or equity instrument.",
     "sections": [
-      {
-        "title": "01 / A contract has two sides · pp. 2–5",
-        "body": "Businesses can raise funds with a loan, bonds or shares. Ask who receives a right and who takes on an obligation or issues an ownership interest; then classify the instrument for each party."
-      },
-      {
-        "title": "02 / Right versus obligation · pp. 6–7",
-        "body": "A bank’s contractual right to collect loan payments is a financial asset for the bank. For the borrower, the contractual obligation to pay is a financial liability. Cash itself is also a financial asset."
-      },
-      {
-        "title": "03 / Residual interest · p. 8",
-        "body": "Ordinary shares represent an ownership claim on what remains after the company’s liabilities. The terms matter: the handout says certain qualifying non-redeemable preference shares, not every preference share, are equity."
-      }
+      {"title": "01 / A contract has two sides · pp. 2–5", "body": "Businesses can raise funds with a loan, bonds or shares. Ask who receives a right and who takes on an obligation or issues an ownership interest; then classify the instrument for each party."},
+      {"title": "02 / Right versus obligation · pp. 6–7", "body": "A bank’s contractual right to collect loan payments is a financial asset for the bank. For the borrower, the contractual obligation to pay is a financial liability. Cash itself is also a financial asset."},
+      {"title": "03 / Residual interest · p. 8", "body": "Ordinary shares represent an ownership claim on what remains after the company’s liabilities. The terms matter: the handout says certain qualifying non-redeemable preference shares, not every preference share, are equity."}
     ],
-    "exercise": "Draw two columns, investor and issuer. Compare a bond’s repayment right and obligation with the ownership interest in ordinary shares."
+    "exercise": "Draw two columns, investor and issuer. Compare a bond’s repayment right and obligation with the ownership interest in ordinary shares.",
+    "quizSource": "instruments",
+    "search": ["financial instruments", "asset vs liability", "financial liability", "equity instrument"]
   },
   "finance-risk-return": {
     "title": "Risk and return analysis",
     "source": "Risk and Return Analysis.pdf · PDF pp. 2–30",
     "intro": "Return is what an investment earns or loses over a period. Risk is the possibility that the outcome differs from what you expected. Compare the possible outcomes and their uncertainty, not just the headline return.",
     "sections": [
-      {
-        "title": "01 / Measure the uncertainty · pp. 6–11",
-        "body": "Range compares the two extremes: highest minus lowest return (20% − 5% = 15 percentage points). Variance and standard deviation compare dispersion around the mean. Probability gives the chance of an outcome; it is not a measure of how large a loss would be."
-      },
-      {
-        "title": "02 / Identify what changed · pp. 12–19",
-        "body": "A share-price drop is market risk; an unpaid customer balance is credit risk; an asset that cannot be sold fast enough to pay bills is liquidity risk. Higher rates can reduce the value of existing fixed-rate bonds. Inflation changes purchasing power, and exchange rates change the shilling cost of foreign-currency obligations."
-      },
-      {
-        "title": "03 / Operations vs. borrowing · pp. 18–23",
-        "body": "Business risk can affect a debt-free firm: weak sales or rising costs can reduce operating profit and cash inflow. In the handout’s narrower comparison, financial risk comes mainly from borrowing and having to meet interest and principal payments even when cash inflows disappoint."
-      },
-      {
-        "title": "04 / Expected return is a weighted average · pp. 26–30",
-        "body": "Multiply each possible return by its probability, keep any negative sign, then add the products. On PDF page 30: 0.50 × 20% + 0.30 × 10% + 0.20 × (−5%) = 12%. This average is not a promise that the actual return will be 12%."
-      }
+      {"title": "01 / Measure the uncertainty · pp. 6–11", "body": "Range compares the two extremes: highest minus lowest return (20% − 5% = 15 percentage points). Variance and standard deviation compare dispersion around the mean. Probability gives the chance of an outcome; it is not a measure of how large a loss would be."},
+      {"title": "02 / Identify what changed · pp. 12–19", "body": "A share-price drop is market risk; an unpaid customer balance is credit risk; an asset that cannot be sold fast enough to pay bills is liquidity risk. Higher rates can reduce the value of existing fixed-rate bonds. Inflation changes purchasing power, and exchange rates change the shilling cost of foreign-currency obligations."},
+      {"title": "03 / Operations vs. borrowing · pp. 18–23", "body": "Business risk can affect a debt-free firm: weak sales or rising costs can reduce operating profit and cash inflow. In the handout’s narrower comparison, financial risk comes mainly from borrowing and having to meet interest and principal payments even when cash inflows disappoint."},
+      {"title": "04 / Expected return is a weighted average · pp. 26–30", "body": "Multiply each possible return by its probability, keep any negative sign, then add the products. On PDF page 30: 0.50 × 20% + 0.30 × 10% + 0.20 × (−5%) = 12%. This average is not a promise that the actual return will be 12%.", "search": ["expected return", "expected return formula", "weighted average", "james", "expected return calculation"]},
+      {"title": "Variance, SD and CV · practice using p. 30", "body": "For the handout’s 50% / 30% / 20% chances of 20% / 10% / −5% returns, the expected return is 12%. Use decimals: variance = 0.5 × (0.20 − 0.12)^2 + 0.3 × (0.10 − 0.12)^2 + 0.2 × (−0.05 − 0.12)^2 = 0.0091. SD = √0.0091 ≈ 9.54 percentage points. CV ≈ 9.54 ÷ 12 = 0.795 (risk per unit of positive expected return). SD is spread, not the chance of loss; loss occurs in the 20% bad state.", "search": ["variance", "standard deviation", "sd", "cv", "coefficient of variation", "variance sd cv", "spread around mean"]}
     ],
-    "exercise": "Try 25% chance of a 16% return, 50% chance of 8%, and 25% chance of −4%. Calculate the expected return and the range, then explain why neither number tells you what you will actually earn. Check: expected return 7%; range 20 percentage points."
+    "exercise": "Try 25% chance of a 16% return, 50% chance of 8%, and 25% chance of −4%. Calculate the expected return and the range, then explain why neither number tells you what you will actually earn. Check: expected return 7%; range 20 percentage points.",
+    "quizSource": "risk-return",
+    "search": ["risk and return", "risk return analysis", "risk"]
+  },
+  "ooad-myths": {
+    "title": "Software myths and the software crisis",
+    "source": "Introduction-OOAD.pdf · IS274 · PDF pp. 10–20",
+    "intro": "A software myth is a misleading belief about building or maintaining software. In the lecturer’s notes, the groups are management, customer and developer. It is not a bug; it is a belief that can lead to a bad decision.",
+    "sections": [
+      {"title": "Management myths · p. 10", "body": "1. Adding staff automatically saves a late project → onboarding and coordination can push it further behind (Brooks’ Law).\n2. A working program means the project is over → it still needs support and maintenance.\n3. A broad goal is enough to start coding → confirm specific requirements for the feature first.", "search": ["management myth", "brooks law", "late project", "vague requirements"]},
+      {"title": "Customer myths · p. 11", "body": "1. Requirements can change for free at any time → a late change can mean redoing design, code and tests.\n2. A working app needs no documentation → new maintainers may not know how to set it up or why a rule exists.\n3. Fast computers make software easy to build → the team still needs analysis, design and correct logic.", "search": ["customer myth", "documentation", "changing requirements", "late changes"]},
+      {"title": "Developer myths · p. 11", "body": "1. The job ends when coding ends → testing, deployment and maintenance follow.\n2. Quality belongs only to testers → developers and the rest of the team share responsibility.\n3. Tools solve everything → good tools support, but do not replace, design and judgement.", "search": ["developer myth", "quality assurance", "qa", "frameworks"]},
+      {"title": "Software crisis: causes and symptoms · pp. 12–14", "body": "A cause is what went wrong in the process. A symptom is the visible result. A team never checks how a full class should be handled (cause); its app registers 55 students for a class with 40 seats (symptom). Other symptoms: delays, budget overruns and software that is hard to maintain.", "search": ["software crisis", "software crisis causes symptoms", "cause vs symptom", "code and fix"]},
+      {"title": "From myth to a better process · pp. 15–20", "body": "For a course registration system, talk to the registrar about seat limits and prerequisites, write an example use case, and test a full-class scenario. The slides recommend clear requirements, design, testing and realistic planning; a modern framework alone will not prevent the crisis.", "search": ["prevent software crisis", "course registration example", "requirements engineering"]}
+    ],
+    "exercise": "Lecturer quiz (p. 20): Which software myth do you think is most harmful in real-world projects? Name it, explain the risk, give an example, and suggest what the team should do instead.",
+    "search": ["software myths", "software myth", "myths"],
+    "quizSource": "ooad-myths"
+  },
+  "finance-tvm": {
+    "title": "Time value of money",
+    "source": "TIME VALUE OF MONEY.pdf · FN200 · PDF pp. 2–22",
+    "intro": "Money received today can start earning a return. PV is value today; FV is value at a future date. Compounding moves forward in time; discounting moves back to today.",
+    "sections": [
+      {"title": "Draw the timeline first · pp. 2–6", "body": "Compare TSh 500,000 today with TSh 500,000 in three years. If you can invest today’s payment at 10% per year, it already becomes TSh 550,000 after one year. Even with no inflation, the two options are not equivalent.", "search": ["why money today", "tvm timeline", "earning potential", "opportunity cost"]},
+      {"title": "Future value and compound interest · pp. 7–12", "body": "Question: Invest TSh 1,000,000 for 3 years at 10% compounded annually. What is the final balance?\n\nFV = PV × (1 + r)^n\nr = 0.10 per year; n = 3 years.\nYear 1: +100,000 → 1,100,000\nYear 2: +110,000 → 1,210,000\nYear 3: +121,000 → 1,331,000\n\nSimple interest would add TSh 100,000 each year to the original principal, ending at TSh 1,300,000.", "search": ["fv", "future value", "compound interest", "compounding", "simple interest", "interest on interest", "fv formula"]},
+      {"title": "Compounding monthly · pp. 13–14", "body": "Question: Invest TSh 1,000,000 at a nominal 12% annual rate, compounded monthly for 2 years.\n\nMonthly rate = 0.12 ÷ 12 = 0.01.\nPeriods = 2 × 12 = 24.\nFV = 1,000,000 × (1.01)^24 ≈ TSh 1,269,735 to the nearest shilling.\n\nThe rate and the number of periods must use the same time unit.", "search": ["monthly compounding", "monthly interest", "nominal rate", "compounding frequency", "12 percent monthly"]},
+      {"title": "Discounting to present value · pp. 15–18", "body": "Question: Receive TSh 1,331,000 after 3 years. What is it worth today at a 10% annual discount rate?\n\nPV = FV ÷ (1 + r)^n\nPV = 1,331,000 ÷ (1.10)^3 = TSh 1,000,000.\n\nThat is the amount you would need to invest today at 10% to reach the future payment. A higher discount rate reduces the PV of the same future payment.", "search": ["pv", "present value", "pv formula", "discounting", "discount rate", "future cash flow"]},
+      {"title": "Why businesses invest · pp. 19–22", "body": "An investment uses resources now for expected benefits later. Shares are ownership and dividends are not guaranteed. Bonds are debt under stated payment terms. Equipment can help a business produce or sell more; benefits and risk both matter.", "search": ["investment types", "shares bonds property", "why invest"]}
+    ],
+    "exercise": "Supplier offers TSh 800,000 today or TSh 968,000 in two years. At 10% per year with the same payment risk, compare both at today’s date. Check: 968,000 ÷ 1.21 = TSh 800,000, so their present values match.",
+    "search": ["time value of money", "tvm", "thamni ya pesa"],
+    "quizSource": "tvm"
+  },
+  "lan-basics": {
+    "title": "LAN basics: hub, switch and router",
+    "source": "StudyDesk companion notes · before UNIT I IP fundamentals",
+    "intro": "A LAN connects devices in a local area. Three PCs can exchange files on a LAN without a connection to the internet.",
+    "sections": [
+      {"title": "Hub vs. switch", "body": "B sends an Ethernet frame to C. A hub repeats the incoming signal to its other ports, so A also sees it on its link. A switch that already knows C’s MAC address forwards the frame only to C’s port. If C’s address is unknown, the switch floods within the same LAN/VLAN (except the incoming port).", "search": ["hub", "switch", "hub vs switch", "hub and switch difference", "known mac", "ethernet frame"]},
+      {"title": "MAC addresses vs. IP routing", "body": "A switch learns source MAC addresses and uses the destination MAC for local forwarding. A router uses the destination IP address to pick a route between networks. MAC is for the local link; IP can be routed across links.", "search": ["router", "mac address", "switch vs router", "mac vs ip", "routing"]}
+    ],
+    "exercise": "PC B sends to PC C. Does A see the signal with a hub? With a switch that knows C? Explain both cases.",
+    "search": ["lan", "local area network"]
+  },
+  "simplex": {
+    "title": "Simplex: the lecturer’s Cj − Zj method",
+    "source": "StudyDesk Simplex Workbook · Lecturer Method · method pp. 2–3, Bakery pp. 8–9",
+    "intro": "For a maximization tableau, keep Cj fixed above the columns. Put Cb and BV at the left and RHS and Ratio at the right. Calculate Zj and then Cj − Zj beneath the constraint rows.",
+    "sections": [
+      {"title": "How to choose and perform a pivot · pp. 2–3", "body": "Zj = sum of Cb × entries in that column. Enter the variable with the largest positive Cj − Zj. In its column, test RHS ÷ entry only where entry > 0; a zero ratio is allowed. The smallest valid ratio gives the leaving row. Divide that whole row by the pivot, then clear the other entries in that column.", "search": ["simplex pivot", "entering variable", "leaving variable", "ratio test", "cj zj", "reduced cost"]},
+      {"title": "Cj stays; Cb follows BV · pp. 2–3", "body": "When a variable enters, replace the BV and use its objective coefficient as that row’s Cb, not the pivot entry. Rebuild each Zj and Cj − Zj after changing the basis. At a feasible table with no positive Cj − Zj, read the basics from RHS, set nonbasics to zero, and compute Z = sum of Cb × RHS.", "search": ["cb", "cb bv", "basis", "change cb", "compute zj", "optimal tableau", "maximize"]},
+      {"title": "Bakery: full question and both pivots · pp. 8–9", "body": "Cakes x₁ use 2 flour and 1 sugar and earn TSh 50. Loaves x₂ use 1 flour and 2 sugar and earn TSh 30. Available: 20 flour and 16 sugar units. Find maximum profit with nonnegative quantities.\n\nMax Z = 50x₁ + 30x₂.\nFlour: 2x₁ + x₂ ≤ 20. Sugar: x₁ + 2x₂ ≤ 16.\n\n1. x₁ enters (+50); ratios 20 ÷ 2 = 10 and 16 ÷ 1 = 16. Flour slack leaves. New Cb = 50; Z = 500.\n2. x₂ score = 30 − 50 × 0.5 = +5. Ratios 10 ÷ 0.5 = 20 and 6 ÷ 1.5 = 4. Sugar slack leaves.\n3. All basic scores are zero and both slack scores are negative. Optimum: 8 cakes, 4 loaves; both supplies fully used; Z = TSh 520.", "search": ["bakery", "bakery pivot", "cakes loaves", "flour sugar", "simplex example"]}
+    ],
+    "exercise": "At 6 cakes and 4 loaves, find leftover flour, leftover sugar and profit. Check: 4 flour, 2 sugar, TSh 420.",
+    "search": ["simplex", "linear programming", "tableau", "lecturer method"],
+    "quizSource": "simplex"
   }
 }

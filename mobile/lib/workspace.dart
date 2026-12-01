@@ -1,10 +1,11 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'coach/assistant_preferences.dart';
 import 'coach/study_journal.dart';
+import 'notes/class_notes.dart';
 import 'study_data.dart';
 
 /// Personal settings, checklist and a local study log never change the bundled
@@ -12,9 +13,15 @@ import 'study_data.dart';
 class Workspace extends ChangeNotifier {
   Workspace(this._preferences)
     : studyJournal = StudyJournal(_preferences),
-      assistant = AssistantPreferences(_preferences) {
+      assistant = AssistantPreferences(_preferences),
+      classNotes = ClassNotes(_preferences) {
     final settings = _read(_settingsKey);
     use24Hour = settings['use24Hour'] != false;
+    _themeMode = switch (settings['appearance']) {
+      'dark' => ThemeMode.dark,
+      'system' => ThemeMode.system,
+      _ => ThemeMode.light,
+    };
     defaultView = settings['view'] == 'week'
         ? ScheduleView.week
         : ScheduleView.day;
@@ -31,9 +38,12 @@ class Workspace extends ChangeNotifier {
   final SharedPreferences? _preferences;
   final StudyJournal studyJournal;
   final AssistantPreferences assistant;
+  final ClassNotes classNotes;
   bool _disposed = false;
   bool canSave = false;
   bool use24Hour = true;
+  late ThemeMode _themeMode;
+  ThemeMode get themeMode => _themeMode;
   ScheduleView defaultView = ScheduleView.day;
   ScheduleView? _viewOverride;
   String? _weekKey;
@@ -68,8 +78,18 @@ class Workspace extends ChangeNotifier {
     }
   }
 
-  Future<void> _saveSettings() =>
-      _save(_settingsKey, {'use24Hour': use24Hour, 'view': defaultView.name});
+  Future<void> _saveSettings() => _save(_settingsKey, {
+    'use24Hour': use24Hour,
+    'view': defaultView.name,
+    'appearance': _themeMode.name,
+  });
+
+  Future<void> setThemeMode(ThemeMode mode) {
+    if (mode == _themeMode) return Future.value();
+    _themeMode = mode;
+    notifyListeners();
+    return _saveSettings();
+  }
 
   void setView(ScheduleView next) {
     _viewOverride = next;
@@ -116,6 +136,7 @@ class Workspace extends ChangeNotifier {
     _disposed = true;
     studyJournal.dispose();
     assistant.dispose();
+    classNotes.dispose();
     super.dispose();
   }
 }

@@ -1,0 +1,33 @@
+name: StudyDesk backend checks
+
+on:
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'firebase.json'
+      - 'firestore.rules'
+      - 'src/data/worked-practice.json'
+      - '.github/workflows/backend-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --prefix backend
+      - run: npm run test:backend
+      - name: Load Functions exports without cloud credentials
+        run: |
+          node --input-type=module -e "import * as exports from './backend/index.mjs'; if (!exports.studyDeskFiles || !exports.studyDeskTutor) process.exit(1);"

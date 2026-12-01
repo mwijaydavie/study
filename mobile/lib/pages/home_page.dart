@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../app/theme/personal_yellow_theme.dart';
+import '../app/theme/personal_blue_theme.dart';
 import '../coach/assistant_preferences.dart';
 import '../design.dart';
 import '../study_data.dart';
@@ -17,6 +17,8 @@ class HomePage extends StatelessWidget {
     required this.openTimetable,
     required this.openPlan,
     required this.openFinance,
+    required this.openClassNotes,
+    required this.newClassNote,
   });
 
   final StudyData data;
@@ -24,12 +26,15 @@ class HomePage extends StatelessWidget {
   final Workspace workspace;
   final ValueChanged<String> openAssistant;
   final VoidCallback openTimetable, openPlan, openFinance;
+  final VoidCallback openClassNotes, newClassNote;
 
   @override
   Widget build(BuildContext context) => DeskPage(
     clock: clock,
     children: [
       _DayHero(clock: clock),
+      const SizedBox(height: 12),
+      _ClassNotesShortcut(open: openClassNotes, create: newClassNote),
       const SizedBox(height: 12),
       _QuickCapture(open: openAssistant),
       const SizedBox(height: 18),
@@ -51,8 +56,7 @@ class HomePage extends StatelessWidget {
             openPlan: openPlan,
           );
           final finance = _FinancePreview(
-            title:
-                data.guides['finance-risk-return']?.title ?? 'FN200 revision',
+            title: data.guides['finance-tvm']?.title ?? 'FN200 revision',
             open: openFinance,
           );
           if (sideBySide) {
@@ -79,6 +83,52 @@ class HomePage extends StatelessWidget {
   );
 }
 
+class _ClassNotesShortcut extends StatelessWidget {
+  const _ClassNotesShortcut({required this.open, required this.create});
+  final VoidCallback open, create;
+
+  @override
+  Widget build(BuildContext context) => DeskCard(
+    color: blue.surface,
+    border: blue.surface,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const DeskGlyph(Icons.edit_note_outlined, tones: blue),
+            const SizedBox(width: 10),
+            const Expanded(
+              child: SectionTitle(
+                'Class notes',
+                'Your notebook on this device.',
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 7),
+        Wrap(
+          spacing: 5,
+          runSpacing: 4,
+          children: [
+            FilledButton.tonalIcon(
+              key: const Key('new-class-note'),
+              onPressed: create,
+              icon: const Icon(Icons.add_rounded, size: 17),
+              label: const Text('New note'),
+            ),
+            TextButton(
+              key: const Key('open-class-notes'),
+              onPressed: open,
+              child: const Text('My notes'),
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+}
+
 class _DayHero extends StatelessWidget {
   const _DayHero({required this.clock});
   final CampusClock clock;
@@ -98,18 +148,31 @@ class _DayHero extends StatelessWidget {
           : 'Habari za jioni';
       final inset = wide ? 26.0 : 16.0;
       return DecoratedBox(
+        key: const Key('home-blue-hero'),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xfffffcf1), Color(0xffffe491), Color(0xffffd658)],
-            stops: [0, .62, 1],
+            colors: context.deskDark
+                ? const [
+                    Color(0xff152a4c),
+                    Color(0xff1c3d6b),
+                    Color(0xff244c85),
+                  ]
+                : const [
+                    Color(0xfff0f7ff),
+                    Color(0xffc9dfff),
+                    Color(0xff9bbdff),
+                  ],
+            stops: const [0, .62, 1],
           ),
-          border: Border.all(color: const Color(0xfff3dd9d)),
+          border: Border.all(
+            color: context.deskColor(DeskColors.highlightEdge),
+          ),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x17c89b1e),
+              color: Color(0x17264f91),
               blurRadius: 22,
               offset: Offset(0, 8),
             ),
@@ -127,7 +190,7 @@ class _DayHero extends StatelessWidget {
                   width: wide ? 166 : 104,
                   child: const IgnorePointer(
                     child: RepaintBoundary(
-                      child: CustomPaint(painter: _SunSeal()),
+                      child: CustomPaint(painter: _BlueSeal()),
                     ),
                   ),
                 ),
@@ -143,17 +206,20 @@ class _DayHero extends StatelessWidget {
                   children: [
                     Pill(
                       '${clock.dateLabel.toUpperCase()} · EAT',
-                      icon: Icons.wb_sunny_outlined,
-                      background: const Color(0xbdffffff),
-                      color: const Color(0xff62490d),
+                      icon: Icons.today_outlined,
+                      background: context.deskDark
+                          ? cobalt.surface
+                          : const Color(0xbdffffff),
+                      color: cobalt.ink,
                     ),
                     const SizedBox(height: 11),
                     Text(
                       greeting,
                       style: deskType(
+                        context,
                         12,
                         weight: FontWeight.w700,
-                        color: const Color(0xff6a5019),
+                        color: cobalt.ink,
                       ),
                     ),
                     const SizedBox(height: 1),
@@ -162,6 +228,7 @@ class _DayHero extends StatelessWidget {
                       child: Text(
                         'Mwijay.',
                         style: deskType(
+                          context,
                           wide ? 54 : 41,
                           height: 1.13,
                           weight: FontWeight.w800,
@@ -172,7 +239,7 @@ class _DayHero extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       'Your study day in Dar es Salaam.',
-                      style: deskType(12, height: 1.4),
+                      style: deskType(context, 12, height: 1.4),
                     ),
                   ],
                 ),
@@ -185,8 +252,8 @@ class _DayHero extends StatelessWidget {
   );
 }
 
-class _SunSeal extends CustomPainter {
-  const _SunSeal();
+class _BlueSeal extends CustomPainter {
+  const _BlueSeal();
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -200,7 +267,7 @@ class _SunSeal extends CustomPainter {
         ..shader = const RadialGradient(
           center: Alignment(-.27, -.33),
           radius: 1.05,
-          colors: [Color(0xfffffcdd), Color(0xffffde75), Color(0xffffbf31)],
+          colors: [Color(0xfff3f9ff), Color(0xffb8d4ff), Color(0xff6a9ff5)],
         ).createShader(rect),
     );
     final rim = Paint()
@@ -209,18 +276,18 @@ class _SunSeal extends CustomPainter {
     canvas.drawCircle(
       center,
       radius * 1.20,
-      rim..color = const Color(0x55916312),
+      rim..color = const Color(0x556199d5),
     );
     canvas.drawCircle(
       center,
       radius * 1.38,
-      rim..color = const Color(0x33916312),
+      rim..color = const Color(0x336199d5),
     );
-    canvas.drawCircle(center, radius - 1, rim..color = const Color(0xf5ffffeb));
+    canvas.drawCircle(center, radius - 1, rim..color = const Color(0xf5eff8ff));
     canvas.drawCircle(
       center + Offset(radius * .88, -radius * .80),
       3.8,
-      Paint()..color = const Color(0xff806016),
+      Paint()..color = const Color(0xff2e5a9d),
     );
     canvas.drawCircle(
       center + Offset(-radius * 1.17, radius * .73),
@@ -230,7 +297,7 @@ class _SunSeal extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _SunSeal oldDelegate) => false;
+  bool shouldRepaint(covariant _BlueSeal oldDelegate) => false;
 }
 
 class _QuickCapture extends StatefulWidget {
@@ -258,7 +325,7 @@ class _QuickCaptureState extends State<_QuickCapture> {
   }
 
   @override
-  Widget build(BuildContext context) => SolarGlass(
+  Widget build(BuildContext context) => BlueGlass(
     radius: 18,
     blur: 14,
     padding: const EdgeInsets.all(13),
@@ -274,19 +341,19 @@ class _QuickCaptureState extends State<_QuickCapture> {
             MetaLabel(
               Icons.auto_awesome_rounded,
               'QUICK CAPTURE',
-              color: gold.ink,
+              color: cobalt.ink,
             ),
-            const Pill(
+            Pill(
               'ON DEVICE',
               icon: Icons.lock_outline_rounded,
-              background: Color(0xfffff3d2),
+              background: cobalt.surface,
             ),
           ],
         ),
         const SizedBox(height: 6),
         Text(
-          'Ask about today, or capture a note.',
-          style: deskType(15, weight: FontWeight.w800),
+          'Look up a class or study topic, or capture a note.',
+          style: deskType(context, 15, weight: FontWeight.w800),
         ),
         const SizedBox(height: 9),
         TextField(
@@ -297,20 +364,20 @@ class _QuickCaptureState extends State<_QuickCapture> {
             LengthLimitingTextInputFormatter(AssistantPreferences.noteLimit),
           ],
           onSubmitted: (_) => _send(),
-          style: deskType(13),
+          style: deskType(context, 13),
           decoration: InputDecoration(
-            hintText: 'Try “Leo” or “FN200”…',
+            hintText: 'Try “Leo” or “software myths”…',
             labelText: 'Ask or write a note',
             floatingLabelBehavior: FloatingLabelBehavior.never,
             filled: true,
-            fillColor: DeskColors.white,
+            fillColor: context.deskColor(DeskColors.white),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(13),
-              borderSide: const BorderSide(color: DeskColors.line),
+              borderSide: BorderSide(color: context.deskColor(DeskColors.line)),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(13),
-              borderSide: const BorderSide(color: DeskColors.line),
+              borderSide: BorderSide(color: context.deskColor(DeskColors.line)),
             ),
             suffixIcon: IconButton(
               key: const Key('home-send'),
@@ -346,40 +413,46 @@ class _PlanPreview extends StatelessWidget {
         .length;
     final next = data.upcoming(clock);
     return DeskCard(
-      color: const Color(0xfffffcf3),
+      color: DeskColors.softPaper,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const DeskGlyph(Icons.event_note_outlined, tones: gold),
+          const DeskGlyph(Icons.event_note_outlined, tones: cobalt),
           const SizedBox(height: 8),
           Text(
             'Today’s plan',
-            style: deskType(17, weight: FontWeight.w800, spacing: -.4),
+            style: deskType(context, 17, weight: FontWeight.w800, spacing: -.4),
           ),
           const SizedBox(height: 4),
           Text(
             '${today.length} campus ${today.length == 1 ? 'activity' : 'activities'} · $planned suggested ${planned == 1 ? 'block' : 'blocks'}',
-            style: deskType(12, height: 1.45, color: DeskColors.muted),
+            style: deskType(context, 12, height: 1.45, color: DeskColors.muted),
           ),
           if (next != null) ...[
             const SizedBox(height: 10),
             Text(
               next.inProgress ? 'IN PROGRESS' : 'UP NEXT',
               style: deskType(
+                context,
                 9,
                 weight: FontWeight.w800,
                 spacing: .9,
-                color: gold.ink,
+                color: cobalt.ink,
               ),
             ),
             const SizedBox(height: 3),
             Text(
               '${next.dayLabel} · ${formatTime(next.session.start, use24Hour: workspace.use24Hour)} EAT',
-              style: deskType(11.5, weight: FontWeight.w800),
+              style: deskType(context, 11.5, weight: FontWeight.w800),
             ),
             Text(
               '${next.session.code ?? data.titleFor(next.session)} · ${next.session.venue}',
-              style: deskType(12, height: 1.4, color: DeskColors.muted),
+              style: deskType(
+                context,
+                12,
+                height: 1.4,
+                color: DeskColors.muted,
+              ),
             ),
           ],
           const SizedBox(height: 5),
@@ -409,24 +482,27 @@ class _FinancePreview extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const DeskGlyph(Icons.folder_copy_outlined, tones: gold),
+        const DeskGlyph(Icons.folder_copy_outlined, tones: cobalt),
         const SizedBox(height: 8),
         Text(
           'Materials',
-          style: deskType(17, weight: FontWeight.w800, spacing: -.4),
+          style: deskType(context, 17, weight: FontWeight.w800, spacing: -.4),
         ),
         const SizedBox(height: 4),
-        const Pill(
+        Pill(
           'FN200',
           icon: Icons.bookmark_outline_rounded,
-          background: Color(0xfffff3d2),
+          background: cobalt.surface,
         ),
         const SizedBox(height: 7),
-        Text(title, style: deskType(14, weight: FontWeight.w800, height: 1.3)),
+        Text(
+          title,
+          style: deskType(context, 14, weight: FontWeight.w800, height: 1.3),
+        ),
         const SizedBox(height: 4),
         Text(
           'Read a guide, work through an example, then test yourself offline.',
-          style: deskType(12, color: DeskColors.muted, height: 1.45),
+          style: deskType(context, 12, color: DeskColors.muted, height: 1.45),
         ),
         const SizedBox(height: 5),
         TextButton(
@@ -475,7 +551,10 @@ class _PinnedNotes extends StatelessWidget {
                     const Icon(Icons.push_pin_outlined, size: 18),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(note, style: deskType(13, height: 1.4)),
+                      child: Text(
+                        note,
+                        style: deskType(context, 13, height: 1.4),
+                      ),
                     ),
                     IconButton(
                       tooltip: 'Unpin note',

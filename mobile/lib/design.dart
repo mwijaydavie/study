@@ -1,34 +1,82 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'app/theme/personal_yellow_theme.dart';
+import 'app/theme/personal_blue_theme.dart';
 import 'study_data.dart';
 import 'ui/desk_motion.dart';
 
 abstract final class DeskColors {
-  static const ink = PersonalAppColors.inkObsidian;
+  static const ink = PersonalAppColors.inkNavy;
   static const muted = PersonalAppColors.inkMuted;
-  static const paper = PersonalAppColors.canvasWhite;
+  static const paper = PersonalAppColors.lightCanvas;
   // Match Android's studydesk_launch_surface for a continuous first frame.
-  static const launchSurface = Color(0xfffbf4e1);
-  static const line = Color(0xffeee6d6);
-  static const gold = Color(0xffffe7a6);
-  static const goldEdge = Color(0xffecc66b);
-  static const midnight = Color(0xff242438);
+  static const launchSurface = Color(0xff12264d);
+  static const launchTile = Color(0xffdceaff);
+  static const launchBook = Color(0xff243d6b);
+  static const launchInk = Color(0xffeff6ff);
+  static const launchLabel = Color(0xffc7dcff);
+  static const brand = Color(0xff2051af);
+  static const softPaper = Color(0xffeff5ff);
+  static const line = Color(0xffd9e5f5);
+  static const highlight = Color(0xffdceaff);
+  static const highlightEdge = Color(0xffaac7f4);
+  static const midnight = Color(0xff132c55);
   static const white = PersonalAppColors.pureWhite;
 }
 
-final deskSystemBars = SystemUiOverlayStyle.dark.copyWith(
-  statusBarColor: Colors.transparent,
-);
+SystemUiOverlayStyle _systemBars(Brightness brightness) =>
+    (brightness == Brightness.dark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark)
+        .copyWith(
+          statusBarColor: Colors.transparent,
+          systemNavigationBarColor: Colors.transparent,
+          systemNavigationBarIconBrightness: brightness == Brightness.dark
+              ? Brightness.light
+              : Brightness.dark,
+        );
 
-const violet = (surface: Color(0xffeee7ff), ink: Color(0xff594199));
-const green = (surface: Color(0xffe3f2ea), ink: Color(0xff2f664b));
-const blue = (surface: Color(0xffe4effe), ink: Color(0xff2f528a));
-const peach = (surface: Color(0xffffecda), ink: Color(0xff8d4d23));
-const gold = (surface: Color(0xffffefd0), ink: Color(0xff745015));
+SystemUiOverlayStyle deskSystemBars(BuildContext context) =>
+    _systemBars(Theme.of(context).brightness);
+
+const cobalt = (surface: Color(0xffe0ebff), ink: Color(0xff234da4));
+const sky = (surface: Color(0xffe4f4ff), ink: Color(0xff225b82));
+const blue = (surface: Color(0xffe6effd), ink: Color(0xff2e548b));
+const mist = (surface: Color(0xffe9f1fb), ink: Color(0xff375a82));
+const danger = (surface: Color(0xffffeaf0), ink: Color(0xff8f2947));
+
+// Course tags and UI states use cool tonal variations. Red is reserved for
+// errors and incorrect answers. Saved content is independent of the palette.
+final _nightPalette = <Color, Color>{
+  DeskColors.ink: PersonalAppColors.nightInk,
+  DeskColors.muted: PersonalAppColors.nightMuted,
+  DeskColors.paper: PersonalAppColors.nightCanvas,
+  DeskColors.white: PersonalAppColors.nightSurface,
+  DeskColors.line: PersonalAppColors.nightLine,
+  DeskColors.brand: const Color(0xffa8c9ff),
+  DeskColors.softPaper: const Color(0xff172c4a),
+  DeskColors.highlight: const Color(0xff223f69),
+  DeskColors.highlightEdge: const Color(0xff597eac),
+  cobalt.surface: const Color(0xff213d6c),
+  cobalt.ink: const Color(0xffbfdaff),
+  sky.surface: const Color(0xff1b3b56),
+  sky.ink: const Color(0xffb9e1ff),
+  blue.surface: const Color(0xff203856),
+  blue.ink: const Color(0xffb7d6ff),
+  mist.surface: const Color(0xff263b56),
+  mist.ink: const Color(0xffc0d7f3),
+  danger.surface: const Color(0xff41243a),
+  danger.ink: const Color(0xffffbfd1),
+};
+
+extension DeskPalette on BuildContext {
+  bool get deskDark => Theme.of(this).brightness == Brightness.dark;
+  Color deskColor(Color swatch) =>
+      deskDark ? _nightPalette[swatch] ?? swatch : swatch;
+}
 
 TextStyle deskType(
+  BuildContext context,
   double size, {
   FontWeight weight = FontWeight.w600,
   Color color = DeskColors.ink,
@@ -38,32 +86,43 @@ TextStyle deskType(
   fontSize: size,
   fontWeight: weight,
   fontVariations: [FontVariation.weight(weight.value.toDouble())],
-  color: color,
+  color: context.deskColor(color),
   height: height,
   letterSpacing: spacing,
 );
 
-ThemeData deskTheme() {
+ThemeData deskTheme({Brightness brightness = Brightness.light}) {
+  final dark = brightness == Brightness.dark;
+  Color pick(Color swatch) => dark ? _nightPalette[swatch] ?? swatch : swatch;
   final scheme =
       ColorScheme.fromSeed(
-        seedColor: DeskColors.goldEdge,
-        brightness: Brightness.light,
+        seedColor: DeskColors.brand,
+        brightness: brightness,
       ).copyWith(
-        surface: DeskColors.white,
-        primary: DeskColors.midnight,
-        onSurface: DeskColors.ink,
-        outline: DeskColors.muted,
-        outlineVariant: DeskColors.line,
-        secondaryContainer: gold.surface,
+        surface: pick(DeskColors.white),
+        primary: pick(DeskColors.brand),
+        onPrimary: dark ? const Color(0xff142c53) : Colors.white,
+        onSurface: pick(DeskColors.ink),
+        onSurfaceVariant: pick(DeskColors.muted),
+        outline: pick(DeskColors.muted),
+        outlineVariant: pick(DeskColors.line),
+        secondaryContainer: pick(cobalt.surface),
+        onSecondaryContainer: pick(cobalt.ink),
       );
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
     fontFamily: 'PlusJakartaSans',
-    scaffoldBackgroundColor: DeskColors.paper,
-    dividerColor: DeskColors.line,
-    snackBarTheme: const SnackBarThemeData(
-      backgroundColor: DeskColors.midnight,
+    scaffoldBackgroundColor: pick(DeskColors.paper),
+    dividerColor: pick(DeskColors.line),
+    appBarTheme: AppBarTheme(
+      backgroundColor: pick(DeskColors.paper),
+      foregroundColor: scheme.onSurface,
+      systemOverlayStyle: _systemBars(brightness),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: dark ? const Color(0xffdeebff) : DeskColors.midnight,
+      contentTextStyle: TextStyle(color: dark ? DeskColors.ink : Colors.white),
       behavior: SnackBarBehavior.floating,
     ),
   );
@@ -101,11 +160,11 @@ class DeskPage extends StatelessWidget {
                 children: [
                   Text(
                     'StudyDesk · Mwijay’s workspace',
-                    style: deskType(10, color: DeskColors.muted),
+                    style: deskType(context, 10, color: DeskColors.muted),
                   ),
                   Text(
                     '${clock.dateLabel} · EAT (UTC+3)',
-                    style: deskType(10, color: DeskColors.muted),
+                    style: deskType(context, 10, color: DeskColors.muted),
                   ),
                 ],
               ),
@@ -126,8 +185,8 @@ class DeskHero extends StatelessWidget {
     required this.meta,
     required this.icon,
     this.art = false,
-    this.background = DeskColors.gold,
-    this.accent = const Color(0xff865b10),
+    this.background = DeskColors.highlight,
+    this.accent = DeskColors.brand,
   });
   final String title;
   final String caption;
@@ -154,13 +213,15 @@ class DeskHero extends StatelessWidget {
           : (box.maxWidth * .093).clamp(26.5, 38.0).toDouble();
       return DecoratedBox(
         decoration: BoxDecoration(
-          color: background,
-          gradient: art
+          color: context.deskColor(background),
+          gradient: art && !context.deskDark
               ? const LinearGradient(
-                  colors: [Color(0xffffedb8), Color(0xffffdf93)],
+                  colors: [Color(0xffe8f3ff), Color(0xffc5dcff)],
                 )
               : null,
-          border: Border.all(color: accent.withValues(alpha: .19)),
+          border: Border.all(
+            color: context.deskColor(accent).withValues(alpha: .19),
+          ),
           borderRadius: BorderRadius.circular(22),
         ),
         child: ClipRRect(
@@ -185,15 +246,21 @@ class DeskHero extends StatelessWidget {
                               height: artWidth * .74,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: accent.withValues(alpha: .08),
+                                color: context
+                                    .deskColor(accent)
+                                    .withValues(alpha: .08),
                                 border: Border.all(
-                                  color: accent.withValues(alpha: .19),
+                                  color: context
+                                      .deskColor(accent)
+                                      .withValues(alpha: .19),
                                 ),
                               ),
                               child: Icon(
                                 icon,
                                 size: artWidth * .48,
-                                color: accent.withValues(alpha: .78),
+                                color: context
+                                    .deskColor(accent)
+                                    .withValues(alpha: .78),
                               ),
                             ),
                     ),
@@ -225,7 +292,9 @@ class DeskHero extends StatelessWidget {
                     Pill(
                       caption,
                       icon: icon,
-                      background: Colors.white.withValues(alpha: .58),
+                      background: context.deskDark
+                          ? DeskColors.white
+                          : Colors.white.withValues(alpha: .58),
                       color: DeskColors.ink,
                     ),
                     const SizedBox(height: 8),
@@ -235,6 +304,7 @@ class DeskHero extends StatelessWidget {
                         TextSpan(
                           text: title,
                           style: deskType(
+                            context,
                             titleSize,
                             weight: FontWeight.w800,
                             height: 1.11,
@@ -243,7 +313,9 @@ class DeskHero extends StatelessWidget {
                           children: [
                             TextSpan(
                               text: '.',
-                              style: TextStyle(color: accent),
+                              style: TextStyle(
+                                color: context.deskColor(accent),
+                              ),
                             ),
                           ],
                         ),
@@ -252,7 +324,12 @@ class DeskHero extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       subtitle,
-                      style: deskType(12, color: DeskColors.ink, height: 1.40),
+                      style: deskType(
+                        context,
+                        12,
+                        color: DeskColors.ink,
+                        height: 1.40,
+                      ),
                     ),
                     const SizedBox(height: 12),
                     MetaLabel(
@@ -289,10 +366,10 @@ class DeskCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: color,
+    color: context.deskColor(color),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(16),
-      side: BorderSide(color: border),
+      side: BorderSide(color: context.deskColor(border)),
     ),
     clipBehavior: Clip.antiAlias,
     child: InkWell(
@@ -315,13 +392,13 @@ class SectionTitle extends StatelessWidget {
         header: true,
         child: Text(
           title,
-          style: deskType(22, weight: FontWeight.w800, spacing: -.7),
+          style: deskType(context, 22, weight: FontWeight.w800, spacing: -.7),
         ),
       ),
       const SizedBox(height: 3),
       Text(
         subtitle,
-        style: deskType(11.5, color: DeskColors.muted, height: 1.35),
+        style: deskType(context, 11.5, color: DeskColors.muted, height: 1.35),
       ),
     ],
   );
@@ -332,7 +409,7 @@ class Pill extends StatelessWidget {
     this.text, {
     super.key,
     this.icon,
-    this.background = DeskColors.gold,
+    this.background = DeskColors.highlight,
     this.color = DeskColors.ink,
   });
   final String text;
@@ -343,7 +420,7 @@ class Pill extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: background,
+      color: context.deskColor(background),
       borderRadius: BorderRadius.circular(25),
     ),
     child: Padding(
@@ -352,13 +429,14 @@ class Pill extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 13, color: color),
+            Icon(icon, size: 13, color: context.deskColor(color)),
             const SizedBox(width: 5),
           ],
           Flexible(
             child: Text(
               text,
               style: deskType(
+                context,
                 9.5,
                 color: color,
                 weight: FontWeight.w800,
@@ -389,17 +467,17 @@ class MetaLabel extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Icon(icon, size: 14, color: color),
+      Icon(icon, size: 14, color: context.deskColor(color)),
       const SizedBox(width: 5),
       Flexible(
-        child: Text(text, style: deskType(size, color: color)),
+        child: Text(text, style: deskType(context, size, color: color)),
       ),
     ],
   );
 }
 
 class DeskGlyph extends StatelessWidget {
-  const DeskGlyph(this.icon, {super.key, this.tones = violet, this.size = 36});
+  const DeskGlyph(this.icon, {super.key, this.tones = cobalt, this.size = 36});
   final IconData icon;
   final ({Color ink, Color surface}) tones;
   final double size;
@@ -409,19 +487,19 @@ class DeskGlyph extends StatelessWidget {
     width: size,
     height: size,
     decoration: BoxDecoration(
-      color: tones.surface,
+      color: context.deskColor(tones.surface),
       borderRadius: BorderRadius.circular(11),
     ),
     alignment: Alignment.center,
-    child: Icon(icon, size: size * .53, color: tones.ink),
+    child: Icon(icon, size: size * .53, color: context.deskColor(tones.ink)),
   );
 }
 
 ({Color ink, Color surface}) courseTone(String? tone) => switch (tone) {
   'blue' => blue,
-  'green' => green,
-  'violet' => violet,
-  _ => peach,
+  'green' => sky,
+  'violet' => cobalt,
+  _ => mist,
 };
 
 IconData courseIcon(String? code) => switch (code) {
@@ -432,6 +510,7 @@ IconData courseIcon(String? code) => switch (code) {
   'IS237' || 'networking' => Icons.hub_outlined,
   'FN200' => Icons.account_balance_outlined,
   'tools' => Icons.folder_outlined,
+  'simplex' => Icons.calculate_outlined,
   _ => Icons.church_outlined,
 };
 
@@ -446,7 +525,7 @@ Future<void> deskSheet(
   isScrollControlled: true,
   showDragHandle: true,
   sheetAnimationStyle: DeskMotion.sheetOf(context),
-  backgroundColor: DeskColors.white,
+  backgroundColor: context.deskColor(DeskColors.white),
   builder: (sheet) => SafeArea(
     top: false,
     child: ConstrainedBox(
@@ -464,8 +543,9 @@ Future<void> deskSheet(
                   child: Text(
                     label.toUpperCase(),
                     style: deskType(
+                      context,
                       10,
-                      color: violet.ink,
+                      color: cobalt.ink,
                       spacing: 1.1,
                       weight: FontWeight.w800,
                     ),
@@ -480,7 +560,12 @@ Future<void> deskSheet(
             ),
             Text(
               title,
-              style: deskType(24, weight: FontWeight.w800, spacing: -.7),
+              style: deskType(
+                context,
+                24,
+                weight: FontWeight.w800,
+                spacing: -.7,
+              ),
             ),
             const SizedBox(height: 13),
             ...children,

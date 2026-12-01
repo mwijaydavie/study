@@ -29,9 +29,17 @@ class DeskLaunchStage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
-    value: deskSystemBars,
+    value: ready != null
+        ? deskSystemBars(context)
+        : SystemUiOverlayStyle.light.copyWith(
+            statusBarColor: Colors.transparent,
+            systemNavigationBarColor: Colors.transparent,
+            systemNavigationBarIconBrightness: Brightness.light,
+          ),
     child: ColoredBox(
-      color: DeskColors.launchSurface,
+      color: ready == null
+          ? DeskColors.launchSurface
+          : context.deskColor(DeskColors.paper),
       child: AnimatedSwitcher(
         duration: DeskMotion.durationOf(context, DeskMotion.launch),
         switchInCurve: Curves.easeOutCubic,
@@ -65,7 +73,41 @@ class _DeskSplash extends StatelessWidget {
   final bool failed;
 
   @override
-  Widget build(BuildContext context) => SafeArea(
+  Widget build(BuildContext context) => Material(
+    type: MaterialType.transparency,
+    // Without a Material/default style, the launch route inherits Flutter's
+    // fallback TextStyle (double yellow underline and a monospace font).
+    textStyle: const TextStyle(
+      inherit: false,
+      fontFamily: 'PlusJakartaSans',
+      color: DeskColors.launchInk,
+      decoration: TextDecoration.none,
+    ),
+    child: Stack(
+      fit: StackFit.expand,
+      children: [
+        const DecoratedBox(
+          key: Key('blue-launch-backdrop'),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                DeskColors.launchSurface,
+                Color(0xff1c4284),
+                Color(0xff10274e),
+              ],
+              stops: [0, .46, 1],
+            ),
+          ),
+        ),
+        const _LaunchHorizon(),
+        _lockup(context),
+      ],
+    ),
+  );
+
+  Widget _lockup(BuildContext context) => SafeArea(
     child: Center(
       child: SingleChildScrollView(
         primary: false,
@@ -75,19 +117,18 @@ class _DeskSplash extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(22),
-                child: Image.asset(
-                  'assets/art/app-mark.png',
-                  width: 96,
-                  height: 96,
-                  excludeFromSemantics: true,
-                  errorBuilder: (_, _, _) => const ColoredBox(
-                    color: DeskColors.gold,
-                    child: SizedBox.square(
-                      dimension: 96,
-                      child: Icon(Icons.menu_book_outlined, size: 44),
-                    ),
+              ExcludeSemantics(
+                child: Container(
+                  width: 80,
+                  height: 80,
+                  decoration: BoxDecoration(
+                    color: DeskColors.launchTile,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: const Icon(
+                    Icons.menu_book_rounded,
+                    size: 36,
+                    color: DeskColors.launchBook,
                   ),
                 ),
               ),
@@ -99,36 +140,32 @@ class _DeskSplash extends StatelessWidget {
                   children: [
                     Semantics(
                       header: true,
-                      child: Text.rich(
-                        TextSpan(
-                          text: 'StudyDesk',
-                          style: deskType(
-                            34,
-                            weight: FontWeight.w800,
-                            spacing: -1.5,
-                            height: 1.12,
-                          ),
-                          children: const [
-                            TextSpan(
-                              text: '.',
-                              style: TextStyle(color: Color(0xff865b10)),
-                            ),
-                          ],
+                      child: Text(
+                        'StudyDesk',
+                        style: deskType(
+                          context,
+                          35,
+                          weight: FontWeight.w800,
+                          color: DeskColors.launchInk,
+                          spacing: -1.5,
+                          height: 1.12,
                         ),
                         textAlign: TextAlign.center,
                       ),
                     ),
                     const SizedBox(height: 8),
                     Semantics(
+                      key: const Key('opening-workspace'),
                       liveRegion: true,
                       child: Text(
                         failed
                             ? 'Couldn’t load the bundled StudyDesk files. Rebuild with the matching offline assets.'
-                            : 'Opening your offline workspace…',
+                            : 'Karibu, Mwijay',
                         textAlign: TextAlign.center,
                         style: deskType(
+                          context,
                           13,
-                          color: DeskColors.muted,
+                          color: DeskColors.launchLabel,
                           height: 1.5,
                         ),
                       ),
@@ -137,6 +174,39 @@ class _DeskSplash extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _LaunchHorizon extends StatelessWidget {
+  const _LaunchHorizon();
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Align(
+      alignment: Alignment.topCenter,
+      child: FractionallySizedBox(
+        heightFactor: .64,
+        widthFactor: 1,
+        child: ShaderMask(
+          blendMode: BlendMode.dstIn,
+          shaderCallback: (bounds) => const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.transparent, Colors.white, Colors.transparent],
+            stops: [0, .28, 1],
+          ).createShader(bounds),
+          child: Opacity(
+            opacity: .46,
+            child: Image.asset(
+              'assets/art/launch-horizon.webp',
+              fit: BoxFit.cover,
+              alignment: Alignment.topCenter,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
           ),
         ),
       ),

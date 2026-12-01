@@ -1,0 +1,2552 @@
+{
+  "tvm-questions": {
+    "code": "FN200",
+    "title": "TVM calculation practice",
+    "source": "TVM_QUESTIONS[1].pdf",
+    "intro": "35 questions: simple interest, compounding, discounting and annuities. Try the question first. Keep intermediate values unrounded and round money at the end.",
+    "questions": [
+      {
+        "number": 1,
+        "pages": [
+          1
+        ],
+        "topic": "Simple interest",
+        "title": "Interest and maturity value",
+        "prompt": "An investment of TZS 5,000,000 runs for 3 years at 8% simple interest per year. Find the interest and the total at maturity.",
+        "steps": [
+          {
+            "title": "Write the data",
+            "text": "P = 5,000,000\nr = 8/100 = 0.08 per year\nt = 3 years"
+          },
+          {
+            "title": "Interest stays on the original principal",
+            "text": "I = P × r × t\nI = 5,000,000 × 0.08 × 3\nI = TZS 1,200,000.00"
+          },
+          {
+            "title": "Add the principal back",
+            "text": "A = P + I\nA = 5,000,000 + 1,200,000\nA = TZS 6,200,000.00. This is the total, not just interest."
+          }
+        ],
+        "answer": "Interest: TZS 1,200,000.00\nTotal: TZS 6,200,000.00"
+      },
+      {
+        "number": 2,
+        "pages": [
+          1
+        ],
+        "topic": "Simple interest",
+        "title": "Interest on a loan",
+        "prompt": "A loan of TZS 2,500,000 runs for 4 years at 10% simple interest per year. Find the interest and the total at maturity.",
+        "steps": [
+          {
+            "title": "Write the data",
+            "text": "P = 2,500,000\nr = 10/100 = 0.1 per year\nt = 4 years"
+          },
+          {
+            "title": "Interest stays on the original principal",
+            "text": "I = P × r × t\nI = 2,500,000 × 0.1 × 4\nI = TZS 1,000,000.00"
+          },
+          {
+            "title": "Add the principal back",
+            "text": "A = P + I\nA = 2,500,000 + 1,000,000\nA = TZS 3,500,000.00. This is the total, not just interest."
+          }
+        ],
+        "answer": "Interest: TZS 1,000,000.00\nTotal: TZS 3,500,000.00"
+      },
+      {
+        "number": 3,
+        "pages": [
+          1
+        ],
+        "topic": "Simple interest",
+        "title": "Find the annual rate",
+        "prompt": "An investment starts at TZS 6,000,000 and reaches TZS 7,440,000 in 3 years using simple interest. Find the annual rate.",
+        "steps": [
+          {
+            "title": "Separate interest from the total",
+            "text": "I = A − P\nI = 7,440,000 − 6,000,000 = TZS 1,440,000.00"
+          },
+          {
+            "title": "Make r the subject",
+            "text": "I = P × r × t\nr = I ÷ (P × t)\nr = 1,440,000 ÷ (6,000,000 × 3)\nr = 0.08"
+          },
+          {
+            "title": "Convert the decimal to percent",
+            "text": "0.08 × 100 = 8% per year. The rate applies to the original principal each year."
+          }
+        ],
+        "answer": "8% per year"
+      },
+      {
+        "number": 4,
+        "pages": [
+          1
+        ],
+        "topic": "Simple interest",
+        "title": "Find the time",
+        "prompt": "TZS 4,000,000 earns 12% simple interest per year. How many years are needed to earn TZS 1,920,000 in interest?",
+        "steps": [
+          {
+            "title": "Identify the target",
+            "text": "P = 4,000,000; r = 12/100 = 0.12.\n1,920,000 is the interest, not the maturity amount."
+          },
+          {
+            "title": "Find interest per year",
+            "text": "P × r = 4,000,000 × 0.12 = TZS 480,000.00 per year."
+          },
+          {
+            "title": "Solve for t",
+            "text": "t = I ÷ (P × r)\nt = 1,920,000 ÷ 480,000 = 4 years."
+          }
+        ],
+        "answer": "4 years"
+      },
+      {
+        "number": 5,
+        "pages": [
+          1
+        ],
+        "topic": "Simple interest",
+        "title": "Find the annual rate",
+        "prompt": "A loan starts at TZS 7,500,000 and reaches TZS 9,750,000 in 5 years using simple interest. Find the annual rate.",
+        "steps": [
+          {
+            "title": "Separate interest from the total",
+            "text": "I = A − P\nI = 9,750,000 − 7,500,000 = TZS 2,250,000.00"
+          },
+          {
+            "title": "Make r the subject",
+            "text": "I = P × r × t\nr = I ÷ (P × t)\nr = 2,250,000 ÷ (7,500,000 × 5)\nr = 0.06"
+          },
+          {
+            "title": "Convert the decimal to percent",
+            "text": "0.06 × 100 = 6% per year. The rate applies to the original principal each year."
+          }
+        ],
+        "answer": "6% per year"
+      },
+      {
+        "number": 6,
+        "pages": [
+          1,
+          2
+        ],
+        "topic": "Compound interest",
+        "title": "Future value and compound interest",
+        "prompt": "An investment starts at TZS 10,000,000 at 8% interest per year, compounded annually for 5 years. Find the future value and compound interest earned.",
+        "steps": [
+          {
+            "title": "Match the rate and the periods",
+            "text": "Annual rate = 8/100 = 0.08.\nPeriods per year, m = 1.\ni = 0.08 ÷ 1 = 0.08 per period.\nn = 5 × 1 = 5 periods."
+          },
+          {
+            "title": "Grow the lump sum",
+            "text": "FV = P × (1 + i)^n\nFV = 10,000,000 × (1.08)^5\nGrowth factor ≈ 1.4693280768.\nFV ≈ TZS 14,693,280.77."
+          },
+          {
+            "title": "Find interest only",
+            "text": "CI = FV − P\nCI ≈ TZS 14,693,280.77 − TZS 10,000,000.00\nCI ≈ TZS 4,693,280.77."
+          }
+        ],
+        "answer": "Future value: TZS 14,693,280.77\nCompound interest: TZS 4,693,280.77"
+      },
+      {
+        "number": 7,
+        "pages": [
+          2
+        ],
+        "topic": "Compound interest",
+        "title": "Annual compounding",
+        "prompt": "A deposit starts at TZS 3,000,000 at 12% interest per year, compounded annually for 4 years. Find the balance at the end.",
+        "steps": [
+          {
+            "title": "Match the rate and the periods",
+            "text": "Annual rate = 12/100 = 0.12.\nPeriods per year, m = 1.\ni = 0.12 ÷ 1 = 0.12 per period.\nn = 4 × 1 = 4 periods."
+          },
+          {
+            "title": "Grow the lump sum",
+            "text": "FV = P × (1 + i)^n\nFV = 3,000,000 × (1.12)^4\nGrowth factor ≈ 1.57351936.\nFV ≈ TZS 4,720,558.08."
+          }
+        ],
+        "answer": "Future value: TZS 4,720,558.08"
+      },
+      {
+        "number": 8,
+        "pages": [
+          2
+        ],
+        "topic": "Compound interest",
+        "title": "Six years of compounding",
+        "prompt": "An investment starts at TZS 15,000,000 at 10% interest per year, compounded annually for 6 years. Find the balance at the end.",
+        "steps": [
+          {
+            "title": "Match the rate and the periods",
+            "text": "Annual rate = 10/100 = 0.1.\nPeriods per year, m = 1.\ni = 0.1 ÷ 1 = 0.1 per period.\nn = 6 × 1 = 6 periods."
+          },
+          {
+            "title": "Grow the lump sum",
+            "text": "FV = P × (1 + i)^n\nFV = 15,000,000 × (1.1)^6\nGrowth factor ≈ 1.771561.\nFV ≈ TZS 26,573,415.00."
+          }
+        ],
+        "answer": "Future value: TZS 26,573,415.00"
+      },
+      {
+        "number": 9,
+        "pages": [
+          2
+        ],
+        "topic": "Compound interest",
+        "title": "Eight-year account balance",
+        "prompt": "An account starts at TZS 20,000,000 at 9% interest per year, compounded annually for 8 years. Find the balance at the end.",
+        "steps": [
+          {
+            "title": "Match the rate and the periods",
+            "text": "Annual rate = 9/100 = 0.09.\nPeriods per year, m = 1.\ni = 0.09 ÷ 1 = 0.09 per period.\nn = 8 × 1 = 8 periods."
+          },
+          {
+            "title": "Grow the lump sum",
+            "text": "FV = P × (1 + i)^n\nFV = 20,000,000 × (1.09)^8\nGrowth factor ≈ 1.9925626417.\nFV ≈ TZS 39,851,252.83."
+          }
+        ],
+        "answer": "Future value: TZS 39,851,252.83"
+      },
+      {
+        "number": 10,
+        "pages": [
+          2
+        ],
+        "topic": "Compound interest",
+        "title": "Rate that doubles an investment",
+        "prompt": "A principal doubles after 9 years with compound interest. Find the annual compound rate.",
+        "steps": [
+          {
+            "title": "Use the ratio FV/P",
+            "text": "(1 + r)^9 = FV/P\nThe principal cancels: FV/P = 2."
+          },
+          {
+            "title": "Undo the ninth power",
+            "text": "1 + r = 2^(1/9)\nr = 2^(1/9) − 1\nr ≈ 0.0800597389"
+          },
+          {
+            "title": "Write the annual rate",
+            "text": "r ≈ 8.0060% per year. Dividing 100% by 9 would use simple interest instead."
+          }
+        ],
+        "answer": "Approximately 8.0060% per year"
+      },
+      {
+        "number": 11,
+        "pages": [
+          2
+        ],
+        "topic": "Compound interest",
+        "title": "Semi-annual compounding",
+        "prompt": "An investment starts at TZS 5,000,000 at 12% interest per year, compounded semi-annually for 4 years. Find the balance at the end.",
+        "steps": [
+          {
+            "title": "Match the rate and the periods",
+            "text": "Annual rate = 12/100 = 0.12.\nPeriods per year, m = 2.\ni = 0.12 ÷ 2 = 0.06 per period.\nn = 4 × 2 = 8 periods."
+          },
+          {
+            "title": "Grow the lump sum",
+            "text": "FV = P × (1 + i)^n\nFV = 5,000,000 × (1.06)^8\nGrowth factor ≈ 1.5938480745.\nFV ≈ TZS 7,969,240.37."
+          }
+        ],
+        "answer": "Future value: TZS 7,969,240.37"
+      },
+      {
+        "number": 12,
+        "pages": [
+          2
+        ],
+        "topic": "Compound interest",
+        "title": "Quarterly savings",
+        "prompt": "A savings deposit starts at TZS 8,000,000 at 10% interest per year, compounded quarterly for 3 years. Find the balance at the end.",
+        "steps": [
+          {
+            "title": "Match the rate and the periods",
+            "text": "Annual rate = 10/100 = 0.1.\nPeriods per year, m = 4.\ni = 0.1 ÷ 4 = 0.025 per period.\nn = 3 × 4 = 12 periods."
+          },
+          {
+            "title": "Grow the lump sum",
+            "text": "FV = P × (1 + i)^n\nFV = 8,000,000 × (1.025)^12\nGrowth factor ≈ 1.3448888242.\nFV ≈ TZS 10,759,110.59."
+          }
+        ],
+        "answer": "Future value: TZS 10,759,110.59"
+      },
+      {
+        "number": 13,
+        "pages": [
+          2
+        ],
+        "topic": "Compound interest",
+        "title": "Monthly maturity value",
+        "prompt": "An investment starts at TZS 12,000,000 at 15% interest per year, compounded monthly for 2 years. Find the balance at the end.",
+        "steps": [
+          {
+            "title": "Match the rate and the periods",
+            "text": "Annual rate = 15/100 = 0.15.\nPeriods per year, m = 12.\ni = 0.15 ÷ 12 = 0.0125 per period.\nn = 2 × 12 = 24 periods."
+          },
+          {
+            "title": "Grow the lump sum",
+            "text": "FV = P × (1 + i)^n\nFV = 12,000,000 × (1.0125)^24\nGrowth factor ≈ 1.3473510504.\nFV ≈ TZS 16,168,212.60."
+          }
+        ],
+        "answer": "Future value: TZS 16,168,212.60"
+      },
+      {
+        "number": 14,
+        "pages": [
+          2
+        ],
+        "topic": "Compound interest",
+        "title": "Twenty quarterly periods",
+        "prompt": "A bank deposit starts at TZS 7,000,000 at 14% interest per year, compounded quarterly for 5 years. Find the balance at the end.",
+        "steps": [
+          {
+            "title": "Match the rate and the periods",
+            "text": "Annual rate = 14/100 = 0.14.\nPeriods per year, m = 4.\ni = 0.14 ÷ 4 = 0.035 per period.\nn = 5 × 4 = 20 periods."
+          },
+          {
+            "title": "Grow the lump sum",
+            "text": "FV = P × (1 + i)^n\nFV = 7,000,000 × (1.035)^20\nGrowth factor ≈ 1.9897888635.\nFV ≈ TZS 13,928,522.04."
+          }
+        ],
+        "answer": "Future value: TZS 13,928,522.04"
+      },
+      {
+        "number": 15,
+        "pages": [
+          3
+        ],
+        "topic": "Compound interest",
+        "title": "Monthly value and interest earned",
+        "prompt": "An investment starts at TZS 25,000,000 at 18% interest per year, compounded monthly for 3 years. Find the future value and compound interest earned.",
+        "steps": [
+          {
+            "title": "Match the rate and the periods",
+            "text": "Annual rate = 18/100 = 0.18.\nPeriods per year, m = 12.\ni = 0.18 ÷ 12 = 0.015 per period.\nn = 3 × 12 = 36 periods."
+          },
+          {
+            "title": "Grow the lump sum",
+            "text": "FV = P × (1 + i)^n\nFV = 25,000,000 × (1.015)^36\nGrowth factor ≈ 1.7091395381.\nFV ≈ TZS 42,728,488.45."
+          },
+          {
+            "title": "Find interest only",
+            "text": "CI = FV − P\nCI ≈ TZS 42,728,488.45 − TZS 25,000,000.00\nCI ≈ TZS 17,728,488.45."
+          }
+        ],
+        "answer": "Future value: TZS 42,728,488.45\nCompound interest: TZS 17,728,488.45"
+      },
+      {
+        "number": 16,
+        "pages": [
+          3
+        ],
+        "topic": "Present value",
+        "title": "Discount a future receipt",
+        "prompt": "A single cash flow of TZS 15,000,000 occurs in 4 years. Use a 10% annual discount rate to find its present value.",
+        "steps": [
+          {
+            "title": "Draw the timeline",
+            "text": "Now: PV = ?\nYear 4: FV = TZS 15,000,000.\nMove backward, so divide instead of multiplying."
+          },
+          {
+            "title": "Substitute the annual rate",
+            "text": "r = 10/100 = 0.1\nPV = FV ÷ (1 + r)^n\nPV = 15,000,000 ÷ (1.1)^4\nPV = 15,000,000 ÷ 1.4641 (shown rounded)."
+          },
+          {
+            "title": "Read the result in today’s money",
+            "text": "PV ≈ TZS 10,245,201.83. With a positive discount rate, it must be smaller than the future amount."
+          }
+        ],
+        "answer": "Present value: TZS 10,245,201.83"
+      },
+      {
+        "number": 17,
+        "pages": [
+          3
+        ],
+        "topic": "Present value",
+        "title": "Present value for a company",
+        "prompt": "A single cash flow of TZS 50,000,000 occurs in 6 years. Use a 12% annual discount rate to find its present value.",
+        "steps": [
+          {
+            "title": "Draw the timeline",
+            "text": "Now: PV = ?\nYear 6: FV = TZS 50,000,000.\nMove backward, so divide instead of multiplying."
+          },
+          {
+            "title": "Substitute the annual rate",
+            "text": "r = 12/100 = 0.12\nPV = FV ÷ (1 + r)^n\nPV = 50,000,000 ÷ (1.12)^6\nPV = 50,000,000 ÷ 1.9738226852 (shown rounded)."
+          },
+          {
+            "title": "Read the result in today’s money",
+            "text": "PV ≈ TZS 25,331,556.06. With a positive discount rate, it must be smaller than the future amount."
+          }
+        ],
+        "answer": "Present value: TZS 25,331,556.06"
+      },
+      {
+        "number": 18,
+        "pages": [
+          3
+        ],
+        "topic": "Present value",
+        "title": "Amount to invest today",
+        "prompt": "The target is TZS 30,000,000 in 5 years. At 9% compounded annually, how much should be invested now?",
+        "steps": [
+          {
+            "title": "Draw the timeline",
+            "text": "Now: PV = ?\nYear 5: FV = TZS 30,000,000.\nMove backward, so divide instead of multiplying."
+          },
+          {
+            "title": "Substitute the annual rate",
+            "text": "r = 9/100 = 0.09\nPV = FV ÷ (1 + r)^n\nPV = 30,000,000 ÷ (1.09)^5\nPV = 30,000,000 ÷ 1.5386239549 (shown rounded)."
+          },
+          {
+            "title": "Read the result in today’s money",
+            "text": "PV ≈ TZS 19,497,941.59. With a positive discount rate, it must be smaller than the future amount."
+          }
+        ],
+        "answer": "Present value: TZS 19,497,941.59"
+      },
+      {
+        "number": 19,
+        "pages": [
+          3
+        ],
+        "topic": "Present value",
+        "title": "Present value of a machine receipt",
+        "prompt": "A single machine receipt of TZS 80,000,000 occurs in 8 years. Use a 11% annual discount rate to find its present value.",
+        "steps": [
+          {
+            "title": "Draw the timeline",
+            "text": "Now: PV = ?\nYear 8: FV = TZS 80,000,000.\nMove backward, so divide instead of multiplying."
+          },
+          {
+            "title": "Substitute the annual rate",
+            "text": "r = 11/100 = 0.11\nPV = FV ÷ (1 + r)^n\nPV = 80,000,000 ÷ (1.11)^8\nPV = 80,000,000 ÷ 2.3045377697 (shown rounded)."
+          },
+          {
+            "title": "Read the result in today’s money",
+            "text": "PV ≈ TZS 34,714,119.70. With a positive discount rate, it must be smaller than the future amount."
+          }
+        ],
+        "answer": "Present value: TZS 34,714,119.70"
+      },
+      {
+        "number": 20,
+        "pages": [
+          3
+        ],
+        "topic": "Present value",
+        "title": "Discount a future payment",
+        "prompt": "A single cash flow of TZS 100,000,000 occurs in 7 years. Use a 15% annual discount rate to find its present value.",
+        "steps": [
+          {
+            "title": "Draw the timeline",
+            "text": "Now: PV = ?\nYear 7: FV = TZS 100,000,000.\nMove backward, so divide instead of multiplying."
+          },
+          {
+            "title": "Substitute the annual rate",
+            "text": "r = 15/100 = 0.15\nPV = FV ÷ (1 + r)^n\nPV = 100,000,000 ÷ (1.15)^7\nPV = 100,000,000 ÷ 2.6600198805 (shown rounded)."
+          },
+          {
+            "title": "Read the result in today’s money",
+            "text": "PV ≈ TZS 37,593,703.99. With a positive discount rate, it must be smaller than the future amount."
+          }
+        ],
+        "answer": "Present value: TZS 37,593,703.99"
+      },
+      {
+        "number": 21,
+        "pages": [
+          3
+        ],
+        "topic": "Annuities",
+        "title": "Retirement deposits",
+        "prompt": "A saver deposits TZS 2,000,000 at the end of each year for 5 years. The annual interest rate is 10%. Find the accumulated future value.",
+        "steps": [
+          {
+            "title": "Put payments on the timeline",
+            "text": "The question gives end-of-year deposits, so payments are at t = 1 through n."
+          },
+          {
+            "title": "Pick the ordinary annuity formula",
+            "text": "FV = PMT × [((1+r)^n − 1)/r]\nPMT = 2,000,000; r = 0.1; n = 5.\nFV = 2,000,000 × [((1.1)^5 − 1) ÷ 0.1]."
+          },
+          {
+            "title": "Multiply by the annuity factor",
+            "text": "Factor ≈ 6.1051.\nFV ≈ TZS 12,210,200.00. The last deposit earns no interest by the end of the final year."
+          }
+        ],
+        "answer": "Future value: TZS 12,210,200.00"
+      },
+      {
+        "number": 22,
+        "pages": [
+          3,
+          4
+        ],
+        "topic": "Annuities",
+        "title": "Equipment replacement fund",
+        "prompt": "A company sets aside TZS 5,000,000 each year for 6 years. The annual interest rate is 8%. Find the accumulated future value.",
+        "steps": [
+          {
+            "title": "Put payments on the timeline",
+            "text": "Assume end-of-year payments (ordinary annuity), consistent with the formula sheet on p. 6. Beginning-of-year timing would give a different answer."
+          },
+          {
+            "title": "Pick the ordinary annuity formula",
+            "text": "FV = PMT × [((1+r)^n − 1)/r]\nPMT = 5,000,000; r = 0.08; n = 6.\nFV = 5,000,000 × [((1.08)^6 − 1) ÷ 0.08]."
+          },
+          {
+            "title": "Multiply by the annuity factor",
+            "text": "Factor ≈ 7.3359290368.\nFV ≈ TZS 36,679,645.18. The last deposit earns no interest by the end of the final year."
+          }
+        ],
+        "answer": "Future value: TZS 36,679,645.18"
+      },
+      {
+        "number": 23,
+        "pages": [
+          4
+        ],
+        "topic": "Annuities",
+        "title": "Annual contributions",
+        "prompt": "An investor contributes TZS 1,500,000 each year for 8 years. The annual interest rate is 12%. Find the accumulated future value.",
+        "steps": [
+          {
+            "title": "Put payments on the timeline",
+            "text": "Assume end-of-year payments (ordinary annuity), consistent with the formula sheet on p. 6. Beginning-of-year timing would give a different answer."
+          },
+          {
+            "title": "Pick the ordinary annuity formula",
+            "text": "FV = PMT × [((1+r)^n − 1)/r]\nPMT = 1,500,000; r = 0.12; n = 8.\nFV = 1,500,000 × [((1.12)^8 − 1) ÷ 0.12]."
+          },
+          {
+            "title": "Multiply by the annuity factor",
+            "text": "Factor ≈ 12.2996931358.\nFV ≈ TZS 18,449,539.70. The last deposit earns no interest by the end of the final year."
+          }
+        ],
+        "answer": "Future value: TZS 18,449,539.70"
+      },
+      {
+        "number": 24,
+        "pages": [
+          4
+        ],
+        "topic": "Annuities",
+        "title": "Ten-year savings plan",
+        "prompt": "A savings scheme takes deposits of TZS 3,000,000 each year for 10 years. The annual interest rate is 9%. Find the accumulated future value.",
+        "steps": [
+          {
+            "title": "Put payments on the timeline",
+            "text": "Assume end-of-year payments (ordinary annuity), consistent with the formula sheet on p. 6. Beginning-of-year timing would give a different answer."
+          },
+          {
+            "title": "Pick the ordinary annuity formula",
+            "text": "FV = PMT × [((1+r)^n − 1)/r]\nPMT = 3,000,000; r = 0.09; n = 10.\nFV = 3,000,000 × [((1.09)^10 − 1) ÷ 0.09]."
+          },
+          {
+            "title": "Multiply by the annuity factor",
+            "text": "Factor ≈ 15.1929297177.\nFV ≈ TZS 45,578,789.15. The last deposit earns no interest by the end of the final year."
+          }
+        ],
+        "answer": "Future value: TZS 45,578,789.15"
+      },
+      {
+        "number": 25,
+        "pages": [
+          4
+        ],
+        "topic": "Annuities",
+        "title": "Savings for a farmer",
+        "prompt": "A farmer deposits TZS 2,500,000 at the end of each year for 7 years. The annual interest rate is 11%. Find the accumulated future value.",
+        "steps": [
+          {
+            "title": "Put payments on the timeline",
+            "text": "The question gives end-of-year deposits, so payments are at t = 1 through n."
+          },
+          {
+            "title": "Pick the ordinary annuity formula",
+            "text": "FV = PMT × [((1+r)^n − 1)/r]\nPMT = 2,500,000; r = 0.11; n = 7.\nFV = 2,500,000 × [((1.11)^7 − 1) ÷ 0.11]."
+          },
+          {
+            "title": "Multiply by the annuity factor",
+            "text": "Factor ≈ 9.7832741173.\nFV ≈ TZS 24,458,185.29. The last deposit earns no interest by the end of the final year."
+          }
+        ],
+        "answer": "Future value: TZS 24,458,185.29"
+      },
+      {
+        "number": 26,
+        "pages": [
+          4
+        ],
+        "topic": "Annuities",
+        "title": "Value of retirement income",
+        "prompt": "A retiree expects to receive TZS 4,000,000 each year for 10 years. The annual discount rate is 8%. Find the present value of all payments.",
+        "steps": [
+          {
+            "title": "Put payments on the timeline",
+            "text": "Assume end-of-year payments (ordinary annuity), consistent with the formula sheet on p. 6. Beginning-of-year timing would give a different answer."
+          },
+          {
+            "title": "Pick the ordinary annuity formula",
+            "text": "PV = PMT × [(1 − (1+r)^−n)/r]\nPMT = 4,000,000; r = 0.08; n = 10.\nPV = 4,000,000 × [(1 − (1.08)^−10) ÷ 0.08]."
+          },
+          {
+            "title": "Multiply by the annuity factor",
+            "text": "Factor ≈ 6.7100813989.\nPV ≈ TZS 26,840,325.60. The first payment is discounted one year, not zero."
+          }
+        ],
+        "answer": "Present value: TZS 26,840,325.60"
+      },
+      {
+        "number": 27,
+        "pages": [
+          4
+        ],
+        "topic": "Annuities",
+        "title": "Value of business receipts",
+        "prompt": "A business receives TZS 10,000,000 each year for 6 years. The annual discount rate is 12%. Find the present value of all payments.",
+        "steps": [
+          {
+            "title": "Put payments on the timeline",
+            "text": "Assume end-of-year payments (ordinary annuity), consistent with the formula sheet on p. 6. Beginning-of-year timing would give a different answer."
+          },
+          {
+            "title": "Pick the ordinary annuity formula",
+            "text": "PV = PMT × [(1 − (1+r)^−n)/r]\nPMT = 10,000,000; r = 0.12; n = 6.\nPV = 10,000,000 × [(1 − (1.12)^−6) ÷ 0.12]."
+          },
+          {
+            "title": "Multiply by the annuity factor",
+            "text": "Factor ≈ 4.1114073235.\nPV ≈ TZS 41,114,073.24. The first payment is discounted one year, not zero."
+          }
+        ],
+        "answer": "Present value: TZS 41,114,073.24"
+      },
+      {
+        "number": 28,
+        "pages": [
+          4
+        ],
+        "topic": "Annuities",
+        "title": "Value of investment cash flows",
+        "prompt": "An investment generates TZS 3,500,000 each year for 8 years. The annual discount rate is 10%. Find the present value of all payments.",
+        "steps": [
+          {
+            "title": "Put payments on the timeline",
+            "text": "Assume end-of-year payments (ordinary annuity), consistent with the formula sheet on p. 6. Beginning-of-year timing would give a different answer."
+          },
+          {
+            "title": "Pick the ordinary annuity formula",
+            "text": "PV = PMT × [(1 − (1+r)^−n)/r]\nPMT = 3,500,000; r = 0.1; n = 8.\nPV = 3,500,000 × [(1 − (1.1)^−8) ÷ 0.1]."
+          },
+          {
+            "title": "Multiply by the annuity factor",
+            "text": "Factor ≈ 5.3349261979.\nPV ≈ TZS 18,672,241.69. The first payment is discounted one year, not zero."
+          }
+        ],
+        "answer": "Present value: TZS 18,672,241.69"
+      },
+      {
+        "number": 29,
+        "pages": [
+          4
+        ],
+        "topic": "Annuities",
+        "title": "Project receipts at a required return",
+        "prompt": "A project generates TZS 15,000,000 each year for 5 years. The annual discount rate is 14%. Find the present value of all payments.",
+        "steps": [
+          {
+            "title": "Put payments on the timeline",
+            "text": "Assume end-of-year payments (ordinary annuity), consistent with the formula sheet on p. 6. Beginning-of-year timing would give a different answer."
+          },
+          {
+            "title": "Pick the ordinary annuity formula",
+            "text": "PV = PMT × [(1 − (1+r)^−n)/r]\nPMT = 15,000,000; r = 0.14; n = 5.\nPV = 15,000,000 × [(1 − (1.14)^−5) ÷ 0.14]."
+          },
+          {
+            "title": "Multiply by the annuity factor",
+            "text": "Factor ≈ 3.4330809689.\nPV ≈ TZS 51,496,214.53. The first payment is discounted one year, not zero."
+          }
+        ],
+        "answer": "Present value: TZS 51,496,214.53"
+      },
+      {
+        "number": 30,
+        "pages": [
+          4
+        ],
+        "topic": "Annuities",
+        "title": "Value of lease payments",
+        "prompt": "A lease calls for TZS 6,000,000 each year for 7 years. The annual discount rate is 9%. Find the present value of all payments.",
+        "steps": [
+          {
+            "title": "Put payments on the timeline",
+            "text": "Assume end-of-year payments (ordinary annuity), consistent with the formula sheet on p. 6. Beginning-of-year timing would give a different answer."
+          },
+          {
+            "title": "Pick the ordinary annuity formula",
+            "text": "PV = PMT × [(1 − (1+r)^−n)/r]\nPMT = 6,000,000; r = 0.09; n = 7.\nPV = 6,000,000 × [(1 − (1.09)^−7) ÷ 0.09]."
+          },
+          {
+            "title": "Multiply by the annuity factor",
+            "text": "Factor ≈ 5.0329528351.\nPV ≈ TZS 30,197,717.01. The first payment is discounted one year, not zero."
+          }
+        ],
+        "answer": "Present value: TZS 30,197,717.01"
+      },
+      {
+        "number": 31,
+        "pages": [
+          4,
+          5
+        ],
+        "topic": "Compound interest",
+        "title": "Mixed practice: future value",
+        "prompt": "An investment starts at TZS 25,000,000 at 10% interest per year, compounded annually for 5 years. Find the future value and compound interest earned.",
+        "steps": [
+          {
+            "title": "Match the rate and the periods",
+            "text": "Annual rate = 10/100 = 0.1.\nPeriods per year, m = 1.\ni = 0.1 ÷ 1 = 0.1 per period.\nn = 5 × 1 = 5 periods."
+          },
+          {
+            "title": "Grow the lump sum",
+            "text": "FV = P × (1 + i)^n\nFV = 25,000,000 × (1.1)^5\nGrowth factor ≈ 1.61051.\nFV ≈ TZS 40,262,750.00."
+          },
+          {
+            "title": "Find interest only",
+            "text": "CI = FV − P\nCI ≈ TZS 40,262,750.00 − TZS 25,000,000.00\nCI ≈ TZS 15,262,750.00."
+          }
+        ],
+        "answer": "Future value: TZS 40,262,750.00\nCompound interest: TZS 15,262,750.00"
+      },
+      {
+        "number": 32,
+        "pages": [
+          5
+        ],
+        "topic": "Present value",
+        "title": "Mixed practice: target future amount",
+        "prompt": "The target is TZS 100,000,000 in 8 years. At 12% compounded annually, how much should be invested now?",
+        "steps": [
+          {
+            "title": "Draw the timeline",
+            "text": "Now: PV = ?\nYear 8: FV = TZS 100,000,000.\nMove backward, so divide instead of multiplying."
+          },
+          {
+            "title": "Substitute the annual rate",
+            "text": "r = 12/100 = 0.12\nPV = FV ÷ (1 + r)^n\nPV = 100,000,000 ÷ (1.12)^8\nPV = 100,000,000 ÷ 2.4759631763 (shown rounded)."
+          },
+          {
+            "title": "Read the result in today’s money",
+            "text": "PV ≈ TZS 40,388,322.80. With a positive discount rate, it must be smaller than the future amount."
+          }
+        ],
+        "answer": "Present value: TZS 40,388,322.80"
+      },
+      {
+        "number": 33,
+        "pages": [
+          5
+        ],
+        "topic": "Annuities",
+        "title": "Mixed practice: annuity FV",
+        "prompt": "An investor deposits TZS 2,000,000 at the end of each year for 10 years. The annual interest rate is 10%. Find the accumulated future value.",
+        "steps": [
+          {
+            "title": "Put payments on the timeline",
+            "text": "The question gives end-of-year deposits, so payments are at t = 1 through n."
+          },
+          {
+            "title": "Pick the ordinary annuity formula",
+            "text": "FV = PMT × [((1+r)^n − 1)/r]\nPMT = 2,000,000; r = 0.1; n = 10.\nFV = 2,000,000 × [((1.1)^10 − 1) ÷ 0.1]."
+          },
+          {
+            "title": "Multiply by the annuity factor",
+            "text": "Factor ≈ 15.937424601.\nFV ≈ TZS 31,874,849.20. The last deposit earns no interest by the end of the final year."
+          }
+        ],
+        "answer": "Future value: TZS 31,874,849.20"
+      },
+      {
+        "number": 34,
+        "pages": [
+          5
+        ],
+        "topic": "Annuities",
+        "title": "Mixed practice: annuity PV",
+        "prompt": "A machine generates TZS 12,000,000 each year for 6 years. The annual discount rate is 13%. Find the present value of all payments.",
+        "steps": [
+          {
+            "title": "Put payments on the timeline",
+            "text": "Assume end-of-year payments (ordinary annuity), consistent with the formula sheet on p. 6. Beginning-of-year timing would give a different answer."
+          },
+          {
+            "title": "Pick the ordinary annuity formula",
+            "text": "PV = PMT × [(1 − (1+r)^−n)/r]\nPMT = 12,000,000; r = 0.13; n = 6.\nPV = 12,000,000 × [(1 − (1.13)^−6) ÷ 0.13]."
+          },
+          {
+            "title": "Multiply by the annuity factor",
+            "text": "Factor ≈ 3.997549789.\nPV ≈ TZS 47,970,597.47. The first payment is discounted one year, not zero."
+          }
+        ],
+        "answer": "Present value: TZS 47,970,597.47"
+      },
+      {
+        "number": 35,
+        "pages": [
+          5
+        ],
+        "topic": "Compound interest",
+        "title": "Mixed practice: loan balance",
+        "prompt": "A borrower takes TZS 50,000,000 at 15% compound interest and makes no repayments for 4 years. Find the balance at the end.",
+        "steps": [
+          {
+            "title": "State the assumption",
+            "text": "The question does not specify the compounding frequency. Assume annual compounding; a different frequency would change the balance."
+          },
+          {
+            "title": "Match the rate and the periods",
+            "text": "Annual rate = 15/100 = 0.15.\nPeriods per year, m = 1.\ni = 0.15 ÷ 1 = 0.15 per period.\nn = 4 × 1 = 4 periods."
+          },
+          {
+            "title": "Grow the lump sum",
+            "text": "FV = P × (1 + i)^n\nFV = 50,000,000 × (1.15)^4\nGrowth factor ≈ 1.74900625.\nFV ≈ TZS 87,450,312.50."
+          },
+          {
+            "title": "Read it as a debt",
+            "text": "The future value is what is owed, not what the borrower earns."
+          }
+        ],
+        "answer": "Loan balance: TZS 87,450,312.50"
+      }
+    ]
+  },
+  "simplex-activities": {
+    "code": "ST119",
+    "title": "Simplex student activities",
+    "source": "STUDENT ACTIVITIES-BBIT2.pdf",
+    "intro": "Six production problems, from writing the model and adding each slack to every pivot. Cj stays on top; Cb and BV stay on the left.",
+    "questions": [
+      {
+        "number": 1,
+        "pages": [
+          1
+        ],
+        "topic": "Simplex",
+        "title": "Bakery",
+        "prompt": "Bakery · 15 marks\n\nx₁ = quantity of cakes.\nx₂ = quantity of bread loaves.\n\nProfit per unit: x₁ earns Sh 50; x₂ earns Sh 30.\n\nFlour: 2x₁ + x₂ ≤ 20 kg\nSugar: x₁ + 2x₂ ≤ 16 kg\n\n(a) Formulate the maximization model. [3]\n(b) Convert to standard form. [2]\n(c) Solve by Simplex and show each tableau. [8]\n(d) State the best plan and profit. [2]",
+        "steps": [
+          {
+            "title": "1. Define the variables and objective",
+            "text": "x₁ = quantity of cakes.\nx₂ = quantity of bread loaves.\n\nMax Z = 50x₁ + 30x₂.\nFlour: 2x₁ + x₂ ≤ 20 kg\nSugar: x₁ + 2x₂ ≤ 16 kg\nx₁, x₂ ≥ 0. Resource coefficients show use per unit of production."
+          },
+          {
+            "title": "2. Add one slack to each constraint",
+            "text": "Slack = limit − amount used. A separate nonnegative slack makes each ≤ an =.\n\n2x₁ + x₂ + s₁ = 20\nx₁ + 2x₂ + s₂ = 16\n\nMax Z = 50x₁ + 30x₂ + 0s₁ + 0s₂.\nx₁, x₂, s₁, s₂ ≥ 0.\n\nStart with all x values at 0. Each slack starts at its own RHS; their Cb entries are 0."
+          },
+          {
+            "title": "Tableau 0 · Choose the pivot",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\nFor x₁: Zj = 0 × (2) + 0 × (1) = 0.\nCj − Zj = 50 − (0) = 50.\n\nx₁ enters: score 50 is the largest positive Cj−Zj (take the first column on a tie).\ns₁ row: 20 ÷ 2 = 10\ns₂ row: 16 ÷ 1 = 16\ns₁ leaves: smallest valid ratio is 10. Pivot = 2.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "50",
+                "30",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "s₁",
+                "s₂",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "0",
+                "s₁",
+                "2",
+                "1",
+                "1",
+                "0",
+                "20",
+                "10"
+              ],
+              [
+                "0",
+                "s₂",
+                "1",
+                "2",
+                "0",
+                "1",
+                "16",
+                "16"
+              ],
+              [
+                "",
+                "Zj",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "50",
+                "30",
+                "0",
+                "0",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Pivot 1 · Divide, then clear the column",
+            "text": "The bracketed entries run from x₁ through RHS. Apply every operation to the whole row.\n\nR1 = R1 ÷ 2: [1, 1/2, 1/2, 0, 10].\nR2 = R2 − (1) × new R1: [0, 3/2, -1/2, 1, 6].\n\nChange BV to x₁ and Cb to 50 in the pivot row."
+          },
+          {
+            "title": "Tableau 1 · Choose the pivot",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\nFor x₂: Zj = 50 × (1/2) + 0 × (3/2) = 25.\nCj − Zj = 30 − (25) = 5.\n\nx₂ enters: score 5 is the largest positive Cj−Zj (take the first column on a tie).\nx₁ row: 10 ÷ 1/2 = 20\ns₂ row: 6 ÷ 3/2 = 4\ns₂ leaves: smallest valid ratio is 4. Pivot = 3/2.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "50",
+                "30",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "s₁",
+                "s₂",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "50",
+                "x₁",
+                "1",
+                "1/2",
+                "1/2",
+                "0",
+                "10",
+                "20"
+              ],
+              [
+                "0",
+                "s₂",
+                "0",
+                "3/2",
+                "-1/2",
+                "1",
+                "6",
+                "4"
+              ],
+              [
+                "",
+                "Zj",
+                "50",
+                "25",
+                "25",
+                "0",
+                "500",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "0",
+                "5",
+                "-25",
+                "0",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Pivot 2 · Divide, then clear the column",
+            "text": "The bracketed entries run from x₁ through RHS. Apply every operation to the whole row.\n\nR2 = R2 ÷ 3/2: [0, 1, -1/3, 2/3, 4].\nR1 = R1 − (1/2) × new R2: [1, 0, 2/3, -1/3, 8].\n\nChange BV to x₂ and Cb to 30 in the pivot row."
+          },
+          {
+            "title": "Tableau 2 · Optimal",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\n\nThere is no positive Cj−Zj and all RHS values are nonnegative. Stop: this basis is optimal.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "50",
+                "30",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "s₁",
+                "s₂",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "50",
+                "x₁",
+                "1",
+                "0",
+                "2/3",
+                "-1/3",
+                "8",
+                "—"
+              ],
+              [
+                "30",
+                "x₂",
+                "0",
+                "1",
+                "-1/3",
+                "2/3",
+                "4",
+                "—"
+              ],
+              [
+                "",
+                "Zj",
+                "50",
+                "30",
+                "70/3",
+                "10/3",
+                "520",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "0",
+                "0",
+                "-70/3",
+                "-10/3",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Read and check the production plan",
+            "text": "x₁ = 8, x₂ = 4. Set all nonbasic variables to 0, and read the basic variables from RHS.\n\nZ = 50 × (8) + 30 × (4) = Sh 520.\n\nFlour: 0 kg unused.\nSugar: 0 kg unused."
+          }
+        ],
+        "answer": "x₁ = 8, x₂ = 4\nMaximum profit: Sh 520"
+      },
+      {
+        "number": 2,
+        "pages": [
+          2
+        ],
+        "topic": "Simplex",
+        "title": "Phones and tablets",
+        "prompt": "Phones and tablets · 15 marks\n\nx₁ = quantity of phones.\nx₂ = quantity of tablets.\n\nProfit per unit: x₁ earns Sh 120; x₂ earns Sh 80.\n\nAssembly: 3x₁ + 2x₂ ≤ 36 hours\nTesting: x₁ + 2x₂ ≤ 20 hours\n\n(a) Formulate the maximization model. [3]\n(b) Convert to standard form. [2]\n(c) Solve by Simplex and show each tableau. [8]\n(d) State the best plan and profit. [2]",
+        "steps": [
+          {
+            "title": "1. Define the variables and objective",
+            "text": "x₁ = quantity of phones.\nx₂ = quantity of tablets.\n\nMax Z = 120x₁ + 80x₂.\nAssembly: 3x₁ + 2x₂ ≤ 36 hours\nTesting: x₁ + 2x₂ ≤ 20 hours\nx₁, x₂ ≥ 0. Resource coefficients show use per unit of production."
+          },
+          {
+            "title": "2. Add one slack to each constraint",
+            "text": "Slack = limit − amount used. A separate nonnegative slack makes each ≤ an =.\n\n3x₁ + 2x₂ + s₁ = 36\nx₁ + 2x₂ + s₂ = 20\n\nMax Z = 120x₁ + 80x₂ + 0s₁ + 0s₂.\nx₁, x₂, s₁, s₂ ≥ 0.\n\nStart with all x values at 0. Each slack starts at its own RHS; their Cb entries are 0."
+          },
+          {
+            "title": "Tableau 0 · Choose the pivot",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\nFor x₁: Zj = 0 × (3) + 0 × (1) = 0.\nCj − Zj = 120 − (0) = 120.\n\nx₁ enters: score 120 is the largest positive Cj−Zj (take the first column on a tie).\ns₁ row: 36 ÷ 3 = 12\ns₂ row: 20 ÷ 1 = 20\ns₁ leaves: smallest valid ratio is 12. Pivot = 3.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "120",
+                "80",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "s₁",
+                "s₂",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "0",
+                "s₁",
+                "3",
+                "2",
+                "1",
+                "0",
+                "36",
+                "12"
+              ],
+              [
+                "0",
+                "s₂",
+                "1",
+                "2",
+                "0",
+                "1",
+                "20",
+                "20"
+              ],
+              [
+                "",
+                "Zj",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "120",
+                "80",
+                "0",
+                "0",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Pivot 1 · Divide, then clear the column",
+            "text": "The bracketed entries run from x₁ through RHS. Apply every operation to the whole row.\n\nR1 = R1 ÷ 3: [1, 2/3, 1/3, 0, 12].\nR2 = R2 − (1) × new R1: [0, 4/3, -1/3, 1, 8].\n\nChange BV to x₁ and Cb to 120 in the pivot row."
+          },
+          {
+            "title": "Tableau 1 · Optimal",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\n\nThere is no positive Cj−Zj and all RHS values are nonnegative. Stop: this basis is optimal.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "120",
+                "80",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "s₁",
+                "s₂",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "120",
+                "x₁",
+                "1",
+                "2/3",
+                "1/3",
+                "0",
+                "12",
+                "—"
+              ],
+              [
+                "0",
+                "s₂",
+                "0",
+                "4/3",
+                "-1/3",
+                "1",
+                "8",
+                "—"
+              ],
+              [
+                "",
+                "Zj",
+                "120",
+                "80",
+                "40",
+                "0",
+                "1440",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "0",
+                "0",
+                "-40",
+                "0",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Read and check the production plan",
+            "text": "x₁ = 12, x₂ = 0. Set all nonbasic variables to 0, and read the basic variables from RHS.\n\nZ = 120 × (12) + 80 × (0) = Sh 1440.\n\nAssembly: 0 hours unused.\nTesting: 8 hours unused.\n\nAlternate optimum: x₁ = 8, x₂ = 6. Both points satisfy the limits and yield the same Z; so does every point between them.\n\nWhy? x₂ is nonbasic with a zero Cj−Zj. Let x₂ enter: the ratios are 12 ÷ (2/3) = 18 and 8 ÷ (4/3) = 6. The second row limits x₂ to 6; x₁ then equals 12 − (2/3) × 6 = 8. Check profit: 120 × 8 + 80 × 6 = Sh 1440."
+          }
+        ],
+        "answer": "x₁ = 12, x₂ = 0\nMaximum profit: Sh 1440"
+      },
+      {
+        "number": 3,
+        "pages": [
+          2
+        ],
+        "topic": "Simplex",
+        "title": "Maize and beans",
+        "prompt": "Maize and beans · 15 marks\n\nx₁ = quantity of maize bags.\nx₂ = quantity of bean bags.\n\nProfit per unit: x₁ earns Sh 40; x₂ earns Sh 30.\n\nLand: x₁ + x₂ ≤ 12 acres\nLabour: 2x₁ + x₂ ≤ 18 hours\n\n(a) Formulate the maximization model. [3]\n(b) Convert to standard form. [2]\n(c) Solve by Simplex and show each tableau. [8]\n(d) State the best plan and profit. [2]",
+        "steps": [
+          {
+            "title": "1. Define the variables and objective",
+            "text": "x₁ = quantity of maize bags.\nx₂ = quantity of bean bags.\n\nMax Z = 40x₁ + 30x₂.\nLand: x₁ + x₂ ≤ 12 acres\nLabour: 2x₁ + x₂ ≤ 18 hours\nx₁, x₂ ≥ 0. Resource coefficients show use per unit of production."
+          },
+          {
+            "title": "2. Add one slack to each constraint",
+            "text": "Slack = limit − amount used. A separate nonnegative slack makes each ≤ an =.\n\nx₁ + x₂ + s₁ = 12\n2x₁ + x₂ + s₂ = 18\n\nMax Z = 40x₁ + 30x₂ + 0s₁ + 0s₂.\nx₁, x₂, s₁, s₂ ≥ 0.\n\nStart with all x values at 0. Each slack starts at its own RHS; their Cb entries are 0."
+          },
+          {
+            "title": "Tableau 0 · Choose the pivot",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\nFor x₁: Zj = 0 × (1) + 0 × (2) = 0.\nCj − Zj = 40 − (0) = 40.\n\nx₁ enters: score 40 is the largest positive Cj−Zj (take the first column on a tie).\ns₁ row: 12 ÷ 1 = 12\ns₂ row: 18 ÷ 2 = 9\ns₂ leaves: smallest valid ratio is 9. Pivot = 2.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "40",
+                "30",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "s₁",
+                "s₂",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "0",
+                "s₁",
+                "1",
+                "1",
+                "1",
+                "0",
+                "12",
+                "12"
+              ],
+              [
+                "0",
+                "s₂",
+                "2",
+                "1",
+                "0",
+                "1",
+                "18",
+                "9"
+              ],
+              [
+                "",
+                "Zj",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "40",
+                "30",
+                "0",
+                "0",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Pivot 1 · Divide, then clear the column",
+            "text": "The bracketed entries run from x₁ through RHS. Apply every operation to the whole row.\n\nR2 = R2 ÷ 2: [1, 1/2, 0, 1/2, 9].\nR1 = R1 − (1) × new R2: [0, 1/2, 1, -1/2, 3].\n\nChange BV to x₁ and Cb to 40 in the pivot row."
+          },
+          {
+            "title": "Tableau 1 · Choose the pivot",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\nFor x₂: Zj = 0 × (1/2) + 40 × (1/2) = 20.\nCj − Zj = 30 − (20) = 10.\n\nx₂ enters: score 10 is the largest positive Cj−Zj (take the first column on a tie).\ns₁ row: 3 ÷ 1/2 = 6\nx₁ row: 9 ÷ 1/2 = 18\ns₁ leaves: smallest valid ratio is 6. Pivot = 1/2.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "40",
+                "30",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "s₁",
+                "s₂",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "0",
+                "s₁",
+                "0",
+                "1/2",
+                "1",
+                "-1/2",
+                "3",
+                "6"
+              ],
+              [
+                "40",
+                "x₁",
+                "1",
+                "1/2",
+                "0",
+                "1/2",
+                "9",
+                "18"
+              ],
+              [
+                "",
+                "Zj",
+                "40",
+                "20",
+                "0",
+                "20",
+                "360",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "0",
+                "10",
+                "0",
+                "-20",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Pivot 2 · Divide, then clear the column",
+            "text": "The bracketed entries run from x₁ through RHS. Apply every operation to the whole row.\n\nR1 = R1 ÷ 1/2: [0, 1, 2, -1, 6].\nR2 = R2 − (1/2) × new R1: [1, 0, -1, 1, 6].\n\nChange BV to x₂ and Cb to 30 in the pivot row."
+          },
+          {
+            "title": "Tableau 2 · Optimal",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\n\nThere is no positive Cj−Zj and all RHS values are nonnegative. Stop: this basis is optimal.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "40",
+                "30",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "s₁",
+                "s₂",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "30",
+                "x₂",
+                "0",
+                "1",
+                "2",
+                "-1",
+                "6",
+                "—"
+              ],
+              [
+                "40",
+                "x₁",
+                "1",
+                "0",
+                "-1",
+                "1",
+                "6",
+                "—"
+              ],
+              [
+                "",
+                "Zj",
+                "40",
+                "30",
+                "20",
+                "10",
+                "420",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "0",
+                "0",
+                "-20",
+                "-10",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Read and check the production plan",
+            "text": "x₁ = 6, x₂ = 6. Set all nonbasic variables to 0, and read the basic variables from RHS.\n\nZ = 40 × (6) + 30 × (6) = Sh 420.\n\nLand: 0 acres unused.\nLabour: 0 hours unused."
+          }
+        ],
+        "answer": "x₁ = 6, x₂ = 6\nMaximum profit: Sh 420"
+      },
+      {
+        "number": 4,
+        "pages": [
+          3
+        ],
+        "topic": "Simplex",
+        "title": "Factory products",
+        "prompt": "Factory products · 20 marks\n\nx₁ = quantity of units of A.\nx₂ = quantity of units of B.\nx₃ = quantity of units of C.\n\nProfit per unit: x₁ earns Sh 5; x₂ earns Sh 4; x₃ earns Sh 3.\n\nCutting: 2x₁ + x₂ + x₃ ≤ 20 hours\nAssembly: x₁ + 3x₂ + 2x₃ ≤ 30 hours\nFinishing: x₁ + x₂ + 2x₃ ≤ 16 hours\n\n(a) Formulate the maximization model. [4]\n(b) Convert to standard form. [3]\n(c) Solve by Simplex and show each tableau. [11]\n(d) State the best plan and profit. [2]",
+        "steps": [
+          {
+            "title": "1. Define the variables and objective",
+            "text": "x₁ = quantity of units of A.\nx₂ = quantity of units of B.\nx₃ = quantity of units of C.\n\nMax Z = 5x₁ + 4x₂ + 3x₃.\nCutting: 2x₁ + x₂ + x₃ ≤ 20 hours\nAssembly: x₁ + 3x₂ + 2x₃ ≤ 30 hours\nFinishing: x₁ + x₂ + 2x₃ ≤ 16 hours\nx₁, x₂, x₃ ≥ 0. Resource coefficients show use per unit of production."
+          },
+          {
+            "title": "2. Add one slack to each constraint",
+            "text": "Slack = limit − amount used. A separate nonnegative slack makes each ≤ an =.\n\n2x₁ + x₂ + x₃ + s₁ = 20\nx₁ + 3x₂ + 2x₃ + s₂ = 30\nx₁ + x₂ + 2x₃ + s₃ = 16\n\nMax Z = 5x₁ + 4x₂ + 3x₃ + 0s₁ + 0s₂ + 0s₃.\nx₁, x₂, x₃, s₁, s₂, s₃ ≥ 0.\n\nStart with all x values at 0. Each slack starts at its own RHS; their Cb entries are 0."
+          },
+          {
+            "title": "Tableau 0 · Choose the pivot",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\nFor x₁: Zj = 0 × (2) + 0 × (1) + 0 × (1) = 0.\nCj − Zj = 5 − (0) = 5.\n\nx₁ enters: score 5 is the largest positive Cj−Zj (take the first column on a tie).\ns₁ row: 20 ÷ 2 = 10\ns₂ row: 30 ÷ 1 = 30\ns₃ row: 16 ÷ 1 = 16\ns₁ leaves: smallest valid ratio is 10. Pivot = 2.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "5",
+                "4",
+                "3",
+                "0",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "x₃",
+                "s₁",
+                "s₂",
+                "s₃",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "0",
+                "s₁",
+                "2",
+                "1",
+                "1",
+                "1",
+                "0",
+                "0",
+                "20",
+                "10"
+              ],
+              [
+                "0",
+                "s₂",
+                "1",
+                "3",
+                "2",
+                "0",
+                "1",
+                "0",
+                "30",
+                "30"
+              ],
+              [
+                "0",
+                "s₃",
+                "1",
+                "1",
+                "2",
+                "0",
+                "0",
+                "1",
+                "16",
+                "16"
+              ],
+              [
+                "",
+                "Zj",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "5",
+                "4",
+                "3",
+                "0",
+                "0",
+                "0",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Pivot 1 · Divide, then clear the column",
+            "text": "The bracketed entries run from x₁ through RHS. Apply every operation to the whole row.\n\nR1 = R1 ÷ 2: [1, 1/2, 1/2, 1/2, 0, 0, 10].\nR2 = R2 − (1) × new R1: [0, 5/2, 3/2, -1/2, 1, 0, 20].\nR3 = R3 − (1) × new R1: [0, 1/2, 3/2, -1/2, 0, 1, 6].\n\nChange BV to x₁ and Cb to 5 in the pivot row."
+          },
+          {
+            "title": "Tableau 1 · Choose the pivot",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\nFor x₂: Zj = 5 × (1/2) + 0 × (5/2) + 0 × (1/2) = 5/2.\nCj − Zj = 4 − (5/2) = 3/2.\n\nx₂ enters: score 3/2 is the largest positive Cj−Zj (take the first column on a tie).\nx₁ row: 10 ÷ 1/2 = 20\ns₂ row: 20 ÷ 5/2 = 8\ns₃ row: 6 ÷ 1/2 = 12\ns₂ leaves: smallest valid ratio is 8. Pivot = 5/2.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "5",
+                "4",
+                "3",
+                "0",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "x₃",
+                "s₁",
+                "s₂",
+                "s₃",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "5",
+                "x₁",
+                "1",
+                "1/2",
+                "1/2",
+                "1/2",
+                "0",
+                "0",
+                "10",
+                "20"
+              ],
+              [
+                "0",
+                "s₂",
+                "0",
+                "5/2",
+                "3/2",
+                "-1/2",
+                "1",
+                "0",
+                "20",
+                "8"
+              ],
+              [
+                "0",
+                "s₃",
+                "0",
+                "1/2",
+                "3/2",
+                "-1/2",
+                "0",
+                "1",
+                "6",
+                "12"
+              ],
+              [
+                "",
+                "Zj",
+                "5",
+                "5/2",
+                "5/2",
+                "5/2",
+                "0",
+                "0",
+                "50",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "0",
+                "3/2",
+                "1/2",
+                "-5/2",
+                "0",
+                "0",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Pivot 2 · Divide, then clear the column",
+            "text": "The bracketed entries run from x₁ through RHS. Apply every operation to the whole row.\n\nR2 = R2 ÷ 5/2: [0, 1, 3/5, -1/5, 2/5, 0, 8].\nR1 = R1 − (1/2) × new R2: [1, 0, 1/5, 3/5, -1/5, 0, 6].\nR3 = R3 − (1/2) × new R2: [0, 0, 6/5, -2/5, -1/5, 1, 2].\n\nChange BV to x₂ and Cb to 4 in the pivot row."
+          },
+          {
+            "title": "Tableau 2 · Optimal",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\n\nThere is no positive Cj−Zj and all RHS values are nonnegative. Stop: this basis is optimal.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "5",
+                "4",
+                "3",
+                "0",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "x₃",
+                "s₁",
+                "s₂",
+                "s₃",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "5",
+                "x₁",
+                "1",
+                "0",
+                "1/5",
+                "3/5",
+                "-1/5",
+                "0",
+                "6",
+                "—"
+              ],
+              [
+                "4",
+                "x₂",
+                "0",
+                "1",
+                "3/5",
+                "-1/5",
+                "2/5",
+                "0",
+                "8",
+                "—"
+              ],
+              [
+                "0",
+                "s₃",
+                "0",
+                "0",
+                "6/5",
+                "-2/5",
+                "-1/5",
+                "1",
+                "2",
+                "—"
+              ],
+              [
+                "",
+                "Zj",
+                "5",
+                "4",
+                "17/5",
+                "11/5",
+                "3/5",
+                "0",
+                "62",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "0",
+                "0",
+                "-2/5",
+                "-11/5",
+                "-3/5",
+                "0",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Read and check the production plan",
+            "text": "x₁ = 6, x₂ = 8, x₃ = 0. Set all nonbasic variables to 0, and read the basic variables from RHS.\n\nZ = 5 × (6) + 4 × (8) + 3 × (0) = Sh 62.\n\nCutting: 0 hours unused.\nAssembly: 0 hours unused.\nFinishing: 2 hours unused."
+          }
+        ],
+        "answer": "x₁ = 6, x₂ = 8, x₃ = 0\nMaximum profit: Sh 62"
+      },
+      {
+        "number": 5,
+        "pages": [
+          3,
+          4
+        ],
+        "topic": "Simplex",
+        "title": "Chairs, tables and desks",
+        "prompt": "Chairs, tables and desks · 20 marks\n\nx₁ = quantity of chairs.\nx₂ = quantity of tables.\nx₃ = quantity of desks.\n\nProfit per unit: x₁ earns Sh 30; x₂ earns Sh 50; x₃ earns Sh 40.\n\nWood: x₁ + 2x₂ + x₃ ≤ 100 units\nLabour: 2x₁ + x₂ + 2x₃ ≤ 120 hours\nMachine time: x₁ + x₂ + 3x₃ ≤ 90 hours\n\n(a) Formulate the maximization model. [4]\n(b) Convert to standard form. [3]\n(c) Solve by Simplex and show each tableau. [11]\n(d) State the best plan and profit. [2]",
+        "steps": [
+          {
+            "title": "1. Define the variables and objective",
+            "text": "x₁ = quantity of chairs.\nx₂ = quantity of tables.\nx₃ = quantity of desks.\n\nMax Z = 30x₁ + 50x₂ + 40x₃.\nWood: x₁ + 2x₂ + x₃ ≤ 100 units\nLabour: 2x₁ + x₂ + 2x₃ ≤ 120 hours\nMachine time: x₁ + x₂ + 3x₃ ≤ 90 hours\nx₁, x₂, x₃ ≥ 0. Resource coefficients show use per unit of production."
+          },
+          {
+            "title": "2. Add one slack to each constraint",
+            "text": "Slack = limit − amount used. A separate nonnegative slack makes each ≤ an =.\n\nx₁ + 2x₂ + x₃ + s₁ = 100\n2x₁ + x₂ + 2x₃ + s₂ = 120\nx₁ + x₂ + 3x₃ + s₃ = 90\n\nMax Z = 30x₁ + 50x₂ + 40x₃ + 0s₁ + 0s₂ + 0s₃.\nx₁, x₂, x₃, s₁, s₂, s₃ ≥ 0.\n\nStart with all x values at 0. Each slack starts at its own RHS; their Cb entries are 0."
+          },
+          {
+            "title": "Tableau 0 · Choose the pivot",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\nFor x₂: Zj = 0 × (2) + 0 × (1) + 0 × (1) = 0.\nCj − Zj = 50 − (0) = 50.\n\nx₂ enters: score 50 is the largest positive Cj−Zj (take the first column on a tie).\ns₁ row: 100 ÷ 2 = 50\ns₂ row: 120 ÷ 1 = 120\ns₃ row: 90 ÷ 1 = 90\ns₁ leaves: smallest valid ratio is 50. Pivot = 2.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "30",
+                "50",
+                "40",
+                "0",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "x₃",
+                "s₁",
+                "s₂",
+                "s₃",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "0",
+                "s₁",
+                "1",
+                "2",
+                "1",
+                "1",
+                "0",
+                "0",
+                "100",
+                "50"
+              ],
+              [
+                "0",
+                "s₂",
+                "2",
+                "1",
+                "2",
+                "0",
+                "1",
+                "0",
+                "120",
+                "120"
+              ],
+              [
+                "0",
+                "s₃",
+                "1",
+                "1",
+                "3",
+                "0",
+                "0",
+                "1",
+                "90",
+                "90"
+              ],
+              [
+                "",
+                "Zj",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "30",
+                "50",
+                "40",
+                "0",
+                "0",
+                "0",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Pivot 1 · Divide, then clear the column",
+            "text": "The bracketed entries run from x₁ through RHS. Apply every operation to the whole row.\n\nR1 = R1 ÷ 2: [1/2, 1, 1/2, 1/2, 0, 0, 50].\nR2 = R2 − (1) × new R1: [3/2, 0, 3/2, -1/2, 1, 0, 70].\nR3 = R3 − (1) × new R1: [1/2, 0, 5/2, -1/2, 0, 1, 40].\n\nChange BV to x₂ and Cb to 50 in the pivot row."
+          },
+          {
+            "title": "Tableau 1 · Choose the pivot",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\nFor x₃: Zj = 50 × (1/2) + 0 × (3/2) + 0 × (5/2) = 25.\nCj − Zj = 40 − (25) = 15.\n\nx₃ enters: score 15 is the largest positive Cj−Zj (take the first column on a tie).\nx₂ row: 50 ÷ 1/2 = 100\ns₂ row: 70 ÷ 3/2 = 140/3\ns₃ row: 40 ÷ 5/2 = 16\ns₃ leaves: smallest valid ratio is 16. Pivot = 5/2.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "30",
+                "50",
+                "40",
+                "0",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "x₃",
+                "s₁",
+                "s₂",
+                "s₃",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "50",
+                "x₂",
+                "1/2",
+                "1",
+                "1/2",
+                "1/2",
+                "0",
+                "0",
+                "50",
+                "100"
+              ],
+              [
+                "0",
+                "s₂",
+                "3/2",
+                "0",
+                "3/2",
+                "-1/2",
+                "1",
+                "0",
+                "70",
+                "140/3"
+              ],
+              [
+                "0",
+                "s₃",
+                "1/2",
+                "0",
+                "5/2",
+                "-1/2",
+                "0",
+                "1",
+                "40",
+                "16"
+              ],
+              [
+                "",
+                "Zj",
+                "25",
+                "50",
+                "25",
+                "25",
+                "0",
+                "0",
+                "2500",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "5",
+                "0",
+                "15",
+                "-25",
+                "0",
+                "0",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Pivot 2 · Divide, then clear the column",
+            "text": "The bracketed entries run from x₁ through RHS. Apply every operation to the whole row.\n\nR3 = R3 ÷ 5/2: [1/5, 0, 1, -1/5, 0, 2/5, 16].\nR1 = R1 − (1/2) × new R3: [2/5, 1, 0, 3/5, 0, -1/5, 42].\nR2 = R2 − (3/2) × new R3: [6/5, 0, 0, -1/5, 1, -3/5, 46].\n\nChange BV to x₃ and Cb to 40 in the pivot row."
+          },
+          {
+            "title": "Tableau 2 · Choose the pivot",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\nFor x₁: Zj = 50 × (2/5) + 0 × (6/5) + 40 × (1/5) = 28.\nCj − Zj = 30 − (28) = 2.\n\nx₁ enters: score 2 is the largest positive Cj−Zj (take the first column on a tie).\nx₂ row: 42 ÷ 2/5 = 105\ns₂ row: 46 ÷ 6/5 = 115/3\nx₃ row: 16 ÷ 1/5 = 80\ns₂ leaves: smallest valid ratio is 115/3. Pivot = 6/5.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "30",
+                "50",
+                "40",
+                "0",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "x₃",
+                "s₁",
+                "s₂",
+                "s₃",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "50",
+                "x₂",
+                "2/5",
+                "1",
+                "0",
+                "3/5",
+                "0",
+                "-1/5",
+                "42",
+                "105"
+              ],
+              [
+                "0",
+                "s₂",
+                "6/5",
+                "0",
+                "0",
+                "-1/5",
+                "1",
+                "-3/5",
+                "46",
+                "115/3"
+              ],
+              [
+                "40",
+                "x₃",
+                "1/5",
+                "0",
+                "1",
+                "-1/5",
+                "0",
+                "2/5",
+                "16",
+                "80"
+              ],
+              [
+                "",
+                "Zj",
+                "28",
+                "50",
+                "40",
+                "22",
+                "0",
+                "6",
+                "2740",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "2",
+                "0",
+                "0",
+                "-22",
+                "0",
+                "-6",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Pivot 3 · Divide, then clear the column",
+            "text": "The bracketed entries run from x₁ through RHS. Apply every operation to the whole row.\n\nR2 = R2 ÷ 6/5: [1, 0, 0, -1/6, 5/6, -1/2, 115/3].\nR1 = R1 − (2/5) × new R2: [0, 1, 0, 2/3, -1/3, 0, 80/3].\nR3 = R3 − (1/5) × new R2: [0, 0, 1, -1/6, -1/6, 1/2, 25/3].\n\nChange BV to x₁ and Cb to 30 in the pivot row."
+          },
+          {
+            "title": "Tableau 3 · Optimal",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\n\nThere is no positive Cj−Zj and all RHS values are nonnegative. Stop: this basis is optimal.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "30",
+                "50",
+                "40",
+                "0",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "x₃",
+                "s₁",
+                "s₂",
+                "s₃",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "50",
+                "x₂",
+                "0",
+                "1",
+                "0",
+                "2/3",
+                "-1/3",
+                "0",
+                "80/3",
+                "—"
+              ],
+              [
+                "30",
+                "x₁",
+                "1",
+                "0",
+                "0",
+                "-1/6",
+                "5/6",
+                "-1/2",
+                "115/3",
+                "—"
+              ],
+              [
+                "40",
+                "x₃",
+                "0",
+                "0",
+                "1",
+                "-1/6",
+                "-1/6",
+                "1/2",
+                "25/3",
+                "—"
+              ],
+              [
+                "",
+                "Zj",
+                "30",
+                "50",
+                "40",
+                "65/3",
+                "5/3",
+                "5",
+                "8450/3",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "0",
+                "0",
+                "0",
+                "-65/3",
+                "-5/3",
+                "-5",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Read and check the production plan",
+            "text": "x₁ = 115/3, x₂ = 80/3, x₃ = 25/3. Set all nonbasic variables to 0, and read the basic variables from RHS.\n\nZ = 30 × (115/3) + 50 × (80/3) + 40 × (25/3) = Sh 8450/3.\n\nWood: 0 units unused.\nLabour: 0 hours unused.\nMachine time: 0 hours unused.\n\nThis is a continuous LP answer. Do not round the quantities and assume the result is feasible or optimal; whole items would require an integer model."
+          }
+        ],
+        "answer": "x₁ = 115/3, x₂ = 80/3, x₃ = 25/3\nMaximum profit: Sh 8450/3"
+      },
+      {
+        "number": 6,
+        "pages": [
+          4
+        ],
+        "topic": "Simplex",
+        "title": "Juice production",
+        "prompt": "Juice production · 20 marks\n\nx₁ = quantity of litres of orange juice.\nx₂ = quantity of litres of mango juice.\nx₃ = quantity of litres of apple juice.\n\nProfit per unit: x₁ earns Sh 60; x₂ earns Sh 50; x₃ earns Sh 40.\n\nFruits: 2x₁ + x₂ + x₃ ≤ 80 kg\nSugar: x₁ + 2x₂ + x₃ ≤ 70 kg\nBottles: x₁ + x₂ + 2x₃ ≤ 60 units\n\n(a) Formulate the maximization model. [4]\n(b) Convert to standard form. [3]\n(c) Solve by Simplex and show each tableau. [11]\n(d) State the best plan and profit. [2]",
+        "steps": [
+          {
+            "title": "1. Define the variables and objective",
+            "text": "x₁ = quantity of litres of orange juice.\nx₂ = quantity of litres of mango juice.\nx₃ = quantity of litres of apple juice.\n\nMax Z = 60x₁ + 50x₂ + 40x₃.\nFruits: 2x₁ + x₂ + x₃ ≤ 80 kg\nSugar: x₁ + 2x₂ + x₃ ≤ 70 kg\nBottles: x₁ + x₂ + 2x₃ ≤ 60 units\nx₁, x₂, x₃ ≥ 0. Resource coefficients show use per unit of production."
+          },
+          {
+            "title": "2. Add one slack to each constraint",
+            "text": "Slack = limit − amount used. A separate nonnegative slack makes each ≤ an =.\n\n2x₁ + x₂ + x₃ + s₁ = 80\nx₁ + 2x₂ + x₃ + s₂ = 70\nx₁ + x₂ + 2x₃ + s₃ = 60\n\nMax Z = 60x₁ + 50x₂ + 40x₃ + 0s₁ + 0s₂ + 0s₃.\nx₁, x₂, x₃, s₁, s₂, s₃ ≥ 0.\n\nStart with all x values at 0. Each slack starts at its own RHS; their Cb entries are 0."
+          },
+          {
+            "title": "Tableau 0 · Choose the pivot",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\nFor x₁: Zj = 0 × (2) + 0 × (1) + 0 × (1) = 0.\nCj − Zj = 60 − (0) = 60.\n\nx₁ enters: score 60 is the largest positive Cj−Zj (take the first column on a tie).\ns₁ row: 80 ÷ 2 = 40\ns₂ row: 70 ÷ 1 = 70\ns₃ row: 60 ÷ 1 = 60\ns₁ leaves: smallest valid ratio is 40. Pivot = 2.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "60",
+                "50",
+                "40",
+                "0",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "x₃",
+                "s₁",
+                "s₂",
+                "s₃",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "0",
+                "s₁",
+                "2",
+                "1",
+                "1",
+                "1",
+                "0",
+                "0",
+                "80",
+                "40"
+              ],
+              [
+                "0",
+                "s₂",
+                "1",
+                "2",
+                "1",
+                "0",
+                "1",
+                "0",
+                "70",
+                "70"
+              ],
+              [
+                "0",
+                "s₃",
+                "1",
+                "1",
+                "2",
+                "0",
+                "0",
+                "1",
+                "60",
+                "60"
+              ],
+              [
+                "",
+                "Zj",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "60",
+                "50",
+                "40",
+                "0",
+                "0",
+                "0",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Pivot 1 · Divide, then clear the column",
+            "text": "The bracketed entries run from x₁ through RHS. Apply every operation to the whole row.\n\nR1 = R1 ÷ 2: [1, 1/2, 1/2, 1/2, 0, 0, 40].\nR2 = R2 − (1) × new R1: [0, 3/2, 1/2, -1/2, 1, 0, 30].\nR3 = R3 − (1) × new R1: [0, 1/2, 3/2, -1/2, 0, 1, 20].\n\nChange BV to x₁ and Cb to 60 in the pivot row."
+          },
+          {
+            "title": "Tableau 1 · Choose the pivot",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\nFor x₂: Zj = 60 × (1/2) + 0 × (3/2) + 0 × (1/2) = 30.\nCj − Zj = 50 − (30) = 20.\n\nx₂ enters: score 20 is the largest positive Cj−Zj (take the first column on a tie).\nx₁ row: 40 ÷ 1/2 = 80\ns₂ row: 30 ÷ 3/2 = 20\ns₃ row: 20 ÷ 1/2 = 40\ns₂ leaves: smallest valid ratio is 20. Pivot = 3/2.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "60",
+                "50",
+                "40",
+                "0",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "x₃",
+                "s₁",
+                "s₂",
+                "s₃",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "60",
+                "x₁",
+                "1",
+                "1/2",
+                "1/2",
+                "1/2",
+                "0",
+                "0",
+                "40",
+                "80"
+              ],
+              [
+                "0",
+                "s₂",
+                "0",
+                "3/2",
+                "1/2",
+                "-1/2",
+                "1",
+                "0",
+                "30",
+                "20"
+              ],
+              [
+                "0",
+                "s₃",
+                "0",
+                "1/2",
+                "3/2",
+                "-1/2",
+                "0",
+                "1",
+                "20",
+                "40"
+              ],
+              [
+                "",
+                "Zj",
+                "60",
+                "30",
+                "30",
+                "30",
+                "0",
+                "0",
+                "2400",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "0",
+                "20",
+                "10",
+                "-30",
+                "0",
+                "0",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Pivot 2 · Divide, then clear the column",
+            "text": "The bracketed entries run from x₁ through RHS. Apply every operation to the whole row.\n\nR2 = R2 ÷ 3/2: [0, 1, 1/3, -1/3, 2/3, 0, 20].\nR1 = R1 − (1/2) × new R2: [1, 0, 1/3, 2/3, -1/3, 0, 30].\nR3 = R3 − (1/2) × new R2: [0, 0, 4/3, -1/3, -1/3, 1, 10].\n\nChange BV to x₂ and Cb to 50 in the pivot row."
+          },
+          {
+            "title": "Tableau 2 · Choose the pivot",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\nFor x₃: Zj = 60 × (1/3) + 50 × (1/3) + 0 × (4/3) = 110/3.\nCj − Zj = 40 − (110/3) = 10/3.\n\nx₃ enters: score 10/3 is the largest positive Cj−Zj (take the first column on a tie).\nx₁ row: 30 ÷ 1/3 = 90\nx₂ row: 20 ÷ 1/3 = 60\ns₃ row: 10 ÷ 4/3 = 15/2\ns₃ leaves: smallest valid ratio is 15/2. Pivot = 4/3.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "60",
+                "50",
+                "40",
+                "0",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "x₃",
+                "s₁",
+                "s₂",
+                "s₃",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "60",
+                "x₁",
+                "1",
+                "0",
+                "1/3",
+                "2/3",
+                "-1/3",
+                "0",
+                "30",
+                "90"
+              ],
+              [
+                "50",
+                "x₂",
+                "0",
+                "1",
+                "1/3",
+                "-1/3",
+                "2/3",
+                "0",
+                "20",
+                "60"
+              ],
+              [
+                "0",
+                "s₃",
+                "0",
+                "0",
+                "4/3",
+                "-1/3",
+                "-1/3",
+                "1",
+                "10",
+                "15/2"
+              ],
+              [
+                "",
+                "Zj",
+                "60",
+                "50",
+                "110/3",
+                "70/3",
+                "40/3",
+                "0",
+                "2800",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "0",
+                "0",
+                "10/3",
+                "-70/3",
+                "-40/3",
+                "0",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Pivot 3 · Divide, then clear the column",
+            "text": "The bracketed entries run from x₁ through RHS. Apply every operation to the whole row.\n\nR3 = R3 ÷ 4/3: [0, 0, 1, -1/4, -1/4, 3/4, 15/2].\nR1 = R1 − (1/3) × new R3: [1, 0, 0, 3/4, -1/4, -1/4, 55/2].\nR2 = R2 − (1/3) × new R3: [0, 1, 0, -1/4, 3/4, -1/4, 35/2].\n\nChange BV to x₃ and Cb to 40 in the pivot row."
+          },
+          {
+            "title": "Tableau 3 · Optimal",
+            "text": "Zj = sum of Cb × entries in its column. The Zj value under RHS is the current Z. Cj stays fixed.\n\nThere is no positive Cj−Zj and all RHS values are nonnegative. Stop: this basis is optimal.",
+            "table": [
+              [
+                "",
+                "Cj",
+                "60",
+                "50",
+                "40",
+                "0",
+                "0",
+                "0",
+                "",
+                ""
+              ],
+              [
+                "Cb",
+                "BV",
+                "x₁",
+                "x₂",
+                "x₃",
+                "s₁",
+                "s₂",
+                "s₃",
+                "RHS",
+                "Ratio"
+              ],
+              [
+                "60",
+                "x₁",
+                "1",
+                "0",
+                "0",
+                "3/4",
+                "-1/4",
+                "-1/4",
+                "55/2",
+                "—"
+              ],
+              [
+                "50",
+                "x₂",
+                "0",
+                "1",
+                "0",
+                "-1/4",
+                "3/4",
+                "-1/4",
+                "35/2",
+                "—"
+              ],
+              [
+                "40",
+                "x₃",
+                "0",
+                "0",
+                "1",
+                "-1/4",
+                "-1/4",
+                "3/4",
+                "15/2",
+                "—"
+              ],
+              [
+                "",
+                "Zj",
+                "60",
+                "50",
+                "40",
+                "45/2",
+                "25/2",
+                "5/2",
+                "2825",
+                ""
+              ],
+              [
+                "",
+                "Cj−Zj",
+                "0",
+                "0",
+                "0",
+                "-45/2",
+                "-25/2",
+                "-5/2",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "title": "Read and check the production plan",
+            "text": "x₁ = 55/2, x₂ = 35/2, x₃ = 15/2. Set all nonbasic variables to 0, and read the basic variables from RHS.\n\nZ = 60 × (55/2) + 50 × (35/2) + 40 × (15/2) = Sh 2825.\n\nFruits: 0 kg unused.\nSugar: 0 kg unused.\nBottles: 0 units unused.\n\nThis is a continuous LP answer. Do not round the quantities and assume the result is feasible or optimal; whole items would require an integer model."
+          }
+        ],
+        "answer": "x₁ = 55/2, x₂ = 35/2, x₃ = 15/2\nMaximum profit: Sh 2825"
+      }
+    ]
+  }
+}

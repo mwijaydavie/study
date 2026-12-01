@@ -7,7 +7,7 @@ import 'package:flutter/services.dart';
 abstract final class DeskMotion {
   static const quick = Duration(milliseconds: 160);
   static const section = Duration(milliseconds: 280);
-  static const solar = Cubic(.16, 1, .3, 1);
+  static const easeOut = Cubic(.16, 1, .3, 1);
   static const launch = Duration(milliseconds: 260);
 
   static Duration durationOf(BuildContext context, Duration duration) =>
@@ -41,7 +41,7 @@ class DeskReveal extends StatelessWidget {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0.0, end: 1.0),
       duration: reduceMotion ? Duration.zero : duration,
-      curve: DeskMotion.solar,
+      curve: DeskMotion.easeOut,
       child: child,
       builder: (context, value, child) {
         final remaining = reduceMotion ? 0.0 : 1 - value;

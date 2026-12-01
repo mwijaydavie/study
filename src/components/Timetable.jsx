@@ -90,7 +90,7 @@ export default function Timetable({ clock }) {
         <p>Habari, Mwijay! <span className="greeting-detail">Here’s your class week at a glance.</span></p>
         <div className="hero-meta"><CalendarDays size={16} aria-hidden="true" /> Semester 1 <span className="inline-dot" /> 2026/27</div>
       </div>
-      <img className="hero-art" src="/art/planner.webp" alt="" width="645" height="609" fetchPriority="high" />
+      <div className="hero-emblem" aria-hidden="true"><CalendarDays size={139} strokeWidth={1.12} /></div>
     </section>
 
     <div className="timetable-grid">

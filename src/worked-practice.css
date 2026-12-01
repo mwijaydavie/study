@@ -1,0 +1,28 @@
+.workbook-modal { --workbook-pad: 23px; }
+.workbook-modal .modal-inner { padding: 0 var(--workbook-pad) var(--workbook-pad); }
+.workbook-modal .modal-heading { position: sticky; z-index: 1; top: 0; padding: 17px var(--workbook-pad) 7px; margin-inline: calc(-1 * var(--workbook-pad)); background: var(--surface); border-bottom: 1px solid var(--line); }
+.workbook-modal .guide-source { margin-top: 9px; }
+.workbook-solution:not([open]) .workbook-hide, .workbook-solution[open] .workbook-show { display: none; }
+@media (max-width: 690px) { .workbook-modal { --workbook-pad: 17px; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.workbook-nav { display: flex; align-items: center; gap: 7px; margin: 13px 0; }
+.workbook-nav button { flex: none; min-width: 40px; height: 42px; }
+.workbook-nav button:disabled { opacity: .45; cursor: default; }
+.workbook-picker { flex: 1; min-width: 0; }
+.workbook-picker select { width: 100%; min-height: 42px; color: var(--ink); background: var(--surface-inset); border: 1px solid var(--line-strong); border-radius: 10px; padding: 7px; font: inherit; font-size: 12px; }
+.workbook-problem { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-inset); }
+.workbook-problem > h3 { margin: 5px 0 9px; font-size: 17px; }
+.workbook-text { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.62; font-size: 13px; }
+.workbook-solution { margin-top: 13px; }
+.workbook-solution summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 7px; padding: 9px 11px; background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 10px; color: var(--accent-ink); font-size: 13px; font-weight: 800; list-style: none; cursor: pointer; }
+.workbook-solution summary::-webkit-details-marker { display: none; }
+.workbook-solution[open] summary svg { rotate: 180deg; }
+.workbook-step { margin: 13px 0; border-top: 1px solid var(--line); padding-top: 11px; }
+.workbook-step h4 { font-size: 13px; color: var(--accent-ink); margin-bottom: 5px; }
+.workbook-table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; margin: 7px 0; background: var(--surface); }
+.workbook-table { width: 100%; border-collapse: collapse; text-align: right; white-space: nowrap; font: 11px/1.45 ui-monospace, monospace; }
+.workbook-table td, .workbook-table th { padding: 5px 4px; border-bottom: 1px solid var(--line); }
+.workbook-table th { font-weight: 700; }
+.workbook-table th[scope='row'], .workbook-cj td:nth-child(2) { text-align: left; }
+.workbook-table thead, .workbook-table tbody tr:last-child { background: var(--accent-soft); color: var(--accent-ink); }
+.workbook-answer { border-radius: 9px; background: var(--status-soft); color: var(--status-ink); padding: 10px; font-size: 13px; }

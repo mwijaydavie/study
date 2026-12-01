@@ -7,12 +7,14 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build && node scripts/build-service-worker.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node --test",
+    "test": "node --test tests/*.test.js",
+    "test:backend": "npm --prefix backend test",
     "flutter:sync": "node scripts/sync-flutter-assets.mjs",
     "flutter:check": "node scripts/sync-flutter-assets.mjs --check"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@fontsource-variable/space-grotesk": "5.3.0",
     "lucide-react": "^0.468.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

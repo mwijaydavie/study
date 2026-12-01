@@ -3,14 +3,20 @@ import 'dart:math';
 
 import 'package:flutter/services.dart';
 
-class FinanceSource {
-  const FinanceSource._(this.id, this.title, this.file, this.pageCount);
-  final String id, title, file;
+class PracticeSource {
+  const PracticeSource._(
+    this.id,
+    this.title,
+    this.file,
+    this.pageCount,
+    this.subject,
+  );
+  final String id, title, file, subject;
   final int pageCount;
 }
 
-class FinanceQuestion {
-  const FinanceQuestion._({
+class PracticeQuestion {
+  const PracticeQuestion._({
     required this.id,
     required this.source,
     required this.pages,
@@ -21,7 +27,7 @@ class FinanceQuestion {
   });
 
   final String id, prompt, explanation;
-  final FinanceSource source;
+  final PracticeSource source;
   final List<int> pages;
   final List<String> choices;
   final int answer;
@@ -31,37 +37,38 @@ class FinanceQuestion {
 }
 
 /// Authored practice, not model output. Each answer is tied to its PDF pages.
-class FinanceQuizBank {
-  const FinanceQuizBank._(this.sources, this.questions);
+class PracticeQuizBank {
+  const PracticeQuizBank._(this.sources, this.questions);
 
-  final Map<String, FinanceSource> sources;
-  final List<FinanceQuestion> questions;
+  final Map<String, PracticeSource> sources;
+  final List<PracticeQuestion> questions;
 
-  static Future<FinanceQuizBank> load(AssetBundle bundle) async =>
-      FinanceQuizBank.decode(
-        await bundle.loadString('assets/data/finance-quiz.json'),
+  static Future<PracticeQuizBank> load(AssetBundle bundle) async =>
+      PracticeQuizBank.decode(
+        await bundle.loadString('assets/data/study-quiz.json'),
       );
 
-  factory FinanceQuizBank.decode(String raw) {
+  factory PracticeQuizBank.decode(String raw) {
     final data = jsonDecode(raw) as Map<String, dynamic>;
     if (data['version'] != 1)
       throw const FormatException('Unsupported quiz data');
-    final sources = <String, FinanceSource>{};
+    final sources = <String, PracticeSource>{};
     for (final item in data['sources'] as List<dynamic>) {
       final id = item['id'] as String;
       final count = item['pageCount'] as int;
       if (sources.containsKey(id) || count < 1) {
         throw const FormatException('Invalid quiz source');
       }
-      sources[id] = FinanceSource._(
+      sources[id] = PracticeSource._(
         id,
         item['title'] as String,
         item['file'] as String,
         count,
+        item['subject'] as String,
       );
     }
     final seen = <String>{};
-    final questions = <FinanceQuestion>[];
+    final questions = <PracticeQuestion>[];
     for (final item in data['questions'] as List<dynamic>) {
       final id = item['id'] as String;
       final source = sources[item['source']];
@@ -79,7 +86,7 @@ class FinanceQuizBank {
         throw const FormatException('Invalid question or PDF reference');
       }
       questions.add(
-        FinanceQuestion._(
+        PracticeQuestion._(
           id: id,
           source: source,
           pages: List.unmodifiable(pages),
@@ -91,26 +98,39 @@ class FinanceQuizBank {
       );
     }
     if (questions.isEmpty) throw const FormatException('Empty quiz');
-    return FinanceQuizBank._(
+    return PracticeQuizBank._(
       Map.unmodifiable(sources),
       List.unmodifiable(questions),
     );
   }
 
-  List<FinanceQuestion> practice({String? sourceId, Random? random}) {
+  Set<String> get subjects => {
+    for (final source in sources.values) source.subject,
+  };
+
+  List<PracticeQuestion> practice({
+    String? subject,
+    String? sourceId,
+    Random? random,
+  }) {
     final picker = random ?? Random();
     final buckets = [
-      for (final id in sources.keys)
-        if (sourceId == null || sourceId == id)
-          questions.where((question) => question.source.id == id).toList()
+      for (final source in sources.values)
+        if ((subject == null || source.subject == subject) &&
+            (sourceId == null || source.id == sourceId))
+          questions
+              .where((question) => question.source.id == source.id)
+              .toList()
             ..shuffle(picker),
     ]..shuffle(picker);
-    final selected = <FinanceQuestion>[];
-    // Take turns across selected sources so the mixed quiz covers both PDFs.
+    final selected = <PracticeQuestion>[];
+    // Take turns across matching sources so a mixed round is not monopolized
+    // by the source with the largest question count.
     while (selected.length < 5 && buckets.any((bucket) => bucket.isNotEmpty)) {
       for (final bucket in buckets) {
-        if (bucket.isNotEmpty && selected.length < 5)
+        if (bucket.isNotEmpty && selected.length < 5) {
           selected.add(bucket.removeLast());
+        }
       }
     }
     return List.unmodifiable(selected);

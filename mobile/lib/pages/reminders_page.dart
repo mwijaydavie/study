@@ -95,7 +95,7 @@ class _ReminderEditorState extends State<_ReminderEditor> {
         children: [
           Text(
             '${session.code} · ${widget.reminders.plan.data.titleFor(session)}',
-            style: deskType(14, weight: FontWeight.w800),
+            style: deskType(context, 14, weight: FontWeight.w800),
           ),
           const SizedBox(height: 5),
           Text('${session.kindLabel} · $start EAT · ${session.venue}'),
@@ -137,7 +137,12 @@ class _ReminderEditorState extends State<_ReminderEditor> {
           const SizedBox(height: 10),
           Text(
             'Target: ${campusStamp(_choice.target(_lead), use24Hour: widget.use24Hour)}',
-            style: deskType(12, color: blue.ink, weight: FontWeight.w800),
+            style: deskType(
+              context,
+              12,
+              color: blue.ink,
+              weight: FontWeight.w800,
+            ),
           ),
           const SizedBox(height: 10),
           const Text(
@@ -192,7 +197,7 @@ class ClassRemindersPage extends StatelessWidget {
                 ),
                 child: Text(
                   'Pick a class',
-                  style: deskType(20, weight: FontWeight.w800),
+                  style: deskType(context, 20, weight: FontWeight.w800),
                 ),
               ),
               Expanded(
@@ -289,8 +294,8 @@ class ClassRemindersPage extends StatelessWidget {
               subtitle: 'Pick a class date and when to be notified.',
               meta: 'East Africa Time',
               icon: Icons.notifications_outlined,
-              background: violet.surface,
-              accent: violet.ink,
+              background: cobalt.surface,
+              accent: cobalt.ink,
             ),
             const SizedBox(height: 12),
             DeskCard(
@@ -299,7 +304,7 @@ class ClassRemindersPage extends StatelessWidget {
                 children: [
                   Text(
                     reminders.statusLabel,
-                    style: deskType(14, weight: FontWeight.w800),
+                    style: deskType(context, 14, weight: FontWeight.w800),
                   ),
                   const SizedBox(height: 5),
                   Text(
@@ -308,7 +313,12 @@ class ClassRemindersPage extends StatelessWidget {
                         : unavailable
                         ? 'Refresh to reconnect to the Android reminder service.'
                         : 'No reminders are added automatically. Confirm a class date from the current draft within the next 14 days.',
-                    style: deskType(12, color: DeskColors.muted, height: 1.45),
+                    style: deskType(
+                      context,
+                      12,
+                      color: DeskColors.muted,
+                      height: 1.45,
+                    ),
                   ),
                   if (reminders.busy)
                     const Padding(
@@ -396,7 +406,7 @@ class ClassRemindersPage extends StatelessWidget {
                 children: [
                   Text(
                     'Test on this phone',
-                    style: deskType(14, weight: FontWeight.w800),
+                    style: deskType(context, 14, weight: FontWeight.w800),
                   ),
                   const SizedBox(height: 5),
                   const Text(
@@ -430,11 +440,11 @@ class ClassRemindersPage extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             DeskCard(
-              color: gold.surface,
-              border: gold.surface,
+              color: cobalt.surface,
+              border: cobalt.surface,
               child: Text(
                 'These are ordinary notifications, not exact alarms. Battery settings, Do Not Disturb, force stop or reboot can affect delivery. A class notification is dropped if its start time has passed.',
-                style: deskType(11.5, color: gold.ink, height: 1.45),
+                style: deskType(context, 11.5, color: cobalt.ink, height: 1.45),
               ),
             ),
           ],
@@ -465,16 +475,16 @@ class _PendingCard extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(item.title, style: deskType(14, weight: FontWeight.w800)),
+        Text(item.title, style: deskType(context, 14, weight: FontWeight.w800)),
         const SizedBox(height: 4),
         if (!item.isTest)
           Text(
             'Class: ${campusStamp(item.expires, use24Hour: use24Hour)}',
-            style: deskType(12),
+            style: deskType(context, 12),
           ),
         Text(
           'Target: ${campusStamp(item.target, use24Hour: use24Hour)}${item.lead == null ? '' : ' · ${item.lead} min before'}',
-          style: deskType(11.5, color: DeskColors.muted),
+          style: deskType(context, 11.5, color: DeskColors.muted),
         ),
         if (waitingForPermission || !item.target.isAfter(now))
           Padding(
@@ -483,7 +493,7 @@ class _PendingCard extends StatelessWidget {
               waitingForPermission
                   ? 'Not armed · waiting for permission'
                   : 'Target passed · delivery not confirmed',
-              style: deskType(11, color: gold.ink),
+              style: deskType(context, 11, color: cobalt.ink),
             ),
           ),
         Wrap(

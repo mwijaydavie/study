@@ -1,16 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDownToLine, ArrowUpRight, CalendarDays, Check, ChevronRight, CircleCheck, CloudDownload, FolderOpen, Globe2, GraduationCap, Info, ListChecks, RefreshCw, Share, Smartphone, WifiOff } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpRight, BookOpen, CalendarDays, Check, ChevronRight, CircleCheck, CloudDownload, FolderOpen, Globe2, GraduationCap, House, Info, ListChecks, Moon, RefreshCw, Share, Smartphone, Sun, WifiOff } from 'lucide-react';
 import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '@fontsource-variable/space-grotesk/wght.css';
 import './styles.css';
+import './studio.css';
+import './worked-practice.css';
 import { courses, eatClock } from './schedule.js';
 import { useOffline } from './hooks/useOffline.js';
+import { useAppearance, useMedia } from './hooks/useAppearance.js';
 import { Modal } from './components/ui.jsx';
 import Timetable from './components/Timetable.jsx';
 import StudyPlan from './components/StudyPlan.jsx';
 import Materials from './components/Materials.jsx';
+import Home from './components/Home.jsx';
+import { AppearanceDialog, Welcome, shouldPlayWelcome } from './components/Welcome.jsx';
 
 const navigation = [
+  { id: 'home', title: 'Home', icon: House },
   { id: 'timetable', title: 'Timetable', icon: CalendarDays },
   { id: 'plan', title: 'Study plan', icon: ListChecks },
   { id: 'materials', title: 'Materials', icon: FolderOpen },
@@ -19,16 +26,16 @@ const standalone = () => matchMedia('(display-mode: standalone)').matches || win
 const insideFrame = window.top !== window.self;
 
 function readRoute() {
-  const [page, folder] = location.hash.slice(1).split('/');
+  const [page, folder, guide] = location.hash.slice(1).split('/');
   const current = navigation.find((item) => item.id === page) ?? navigation[0];
-  const selected = current.id === 'materials' && [...Object.keys(courses), 'networking', 'tools'].includes(folder) ? folder : '';
-  return { current, selected };
+  const selected = current.id === 'materials' && [...Object.keys(courses), 'networking', 'simplex', 'tools'].includes(folder) ? folder : '';
+  return { current, selected, guide: selected ? guide : undefined };
 }
 
 function Brand({ offlineReady = false }) {
-  return <a className="brand" href="#timetable" aria-label={offlineReady ? 'StudyDesk home · Offline ready' : 'StudyDesk home'}>
-    <img src="/icons/favicon.svg" width="40" height="40" alt="" />
-    <span><strong>StudyDesk<span>.</span></strong><small className={offlineReady ? 'brand-ready' : undefined}>{offlineReady ? <><CircleCheck size={11} aria-hidden="true" /> OFFLINE READY</> : 'STUDENT WORKSPACE'}</small></span>
+  return <a className="brand" href="#home" aria-label={offlineReady ? 'StudyDesk home · Offline ready' : 'StudyDesk home'}>
+    <span className="brand-icon" aria-hidden="true"><BookOpen size={22} strokeWidth={1.65} /></span>
+    <span><strong>StudyDesk<span>.</span></strong><small className={offlineReady ? 'brand-ready' : undefined}>{offlineReady ? <><CircleCheck size={11} aria-hidden="true" /> OFFLINE READY</> : 'STUDY WORKSPACE'}</small></span>
   </a>;
 }
 
@@ -63,7 +70,7 @@ function InstallDialog({ installed, offlineStatus, onClose }) {
   const { icon: OfflineIcon, title, description } = offlineCopy[offlineStatus];
   return <Modal title={installed ? 'StudyDesk is installed' : 'Add StudyDesk to your home screen'} label="Install app" onClose={onClose}>
     {installed ? <p className="guide-intro">You can open StudyDesk from your app icon without going through your browser.</p> : <>
-      <p className="guide-intro">Open the timetable in one tap. There’s nothing to download from an app store.</p>
+      <p className="guide-intro">Open your study space in one tap. There’s nothing to download from an app store.</p>
       {insideFrame && <a className="button primary open-direct" target="_blank" rel="noopener noreferrer" href={window.location.href}>Open StudyDesk in your browser <ArrowUpRight size={16} /></a>}
       <div className="install-steps">
         <div><span className="square-icon tone-violet"><Smartphone size={20} /></span><div><h3>Android · Chrome</h3><p>Open Chrome’s ⋮ menu, choose <strong>Install app</strong> or <strong>Add to Home screen</strong>, then confirm.</p></div></div>
@@ -86,7 +93,15 @@ function UpdateNotice({ state, onUpdate }) {
 }
 
 function App() {
-  const [{ current, selected }, setRoute] = useState(readRoute);
+  const [{ current, selected, guide }, setRoute] = useState(readRoute);
+  const { appearance, theme, choose } = useAppearance();
+  const reduceMotion = useMedia('(prefers-reduced-motion: reduce)');
+  const [showAppearance, setShowAppearance] = useState(false);
+  const [welcome, setWelcome] = useState(() => shouldPlayWelcome(current.id, reduceMotion));
+  const finishWelcome = useCallback(() => setWelcome(false), []);
+  useEffect(() => {
+    if (reduceMotion || current.id !== 'home') finishWelcome();
+  }, [current.id, finishWelcome, reduceMotion]);
   const [clock, setClock] = useState(eatClock);
   const [online, setOnline] = useState(navigator.onLine);
   const [showInstall, setShowInstall] = useState(false);
@@ -140,7 +155,17 @@ function App() {
     } catch { setShowInstall(true); }
   }
 
+  function replayWelcome() {
+    setShowAppearance(false);
+    if (page !== 'home') {
+      window.location.hash = 'home';
+      setRoute(readRoute());
+    }
+    setWelcome(true);
+  }
+
   const page = current.id;
+  const ThemeIcon = theme === 'dark' ? Moon : Sun;
   return <div className="app-shell">
     <a href="#main-content" className="skip-link" onClick={(event) => { event.preventDefault(); document.getElementById('main-content').focus(); }}>Skip to main content</a>
     <Sidebar active={page} />
@@ -152,22 +177,28 @@ function App() {
           <div className="topbar-actions">
             <span className="timezone-label" title="East Africa Time, UTC+3"><Globe2 size={16} /> Dar es Salaam <span className="inline-dot" /> EAT</span>
             {offlineReady && <span className="offline-badge" role="status" title="The current version is saved on this device"><CircleCheck size={15} aria-hidden="true" /> Offline ready</span>}
-            <button className="button primary install-button" type="button" onClick={install}>
+            <button className="toolbar-icon" type="button" aria-label="Appearance" title="Appearance" onClick={() => setShowAppearance(true)}><ThemeIcon size={18} aria-hidden="true" /></button>
+            <button className="button install-button" type="button" onClick={install} aria-label={installed ? 'App installed' : 'Install app'}>
               {installed ? <Check size={17} /> : <ArrowDownToLine size={17} />}<span>{installed ? 'App installed' : 'Install app'}</span>
             </button>
           </div>
         </div>
       </header>
       <main className="workspace-content" id="main-content" tabIndex={-1}>
-        {!online && <p className="offline-banner" role="status"><WifiOff size={17} aria-hidden="true" /> {offlineReady ? 'You’re offline. Showing the saved timetable; recent changes may not appear.' : 'You’re offline. This device’s offline copy hasn’t been confirmed.'}</p>}
+        {!online && <p className="offline-banner" role="status"><WifiOff size={17} aria-hidden="true" /> {offlineReady ? 'You’re offline. Your saved schedule and study guides are available.' : 'You’re offline. This device’s offline copy hasn’t been confirmed.'}</p>}
         {updateReady && <UpdateNotice state={updateState} onUpdate={applyUpdate} />}
-        {page === 'timetable' && <Timetable clock={clock} />}
-        {page === 'plan' && <StudyPlan clock={clock} />}
-        {page === 'materials' && <Materials selected={selected} />}
-        <footer className="page-footer"><span>StudyDesk <span className="inline-dot" /> UAUT BIT Year 2</span><span>{clock.label} <span className="inline-dot" /> EAT (UTC+3)</span></footer>
+        <div className="page-enter" key={page}>
+          {page === 'home' && <Home clock={clock} still={reduceMotion || welcome} />}
+          {page === 'timetable' && <Timetable clock={clock} />}
+          {page === 'plan' && <StudyPlan clock={clock} />}
+          {page === 'materials' && <Materials selected={selected} routeGuide={guide} />}
+        </div>
+        <footer className="page-footer"><span>StudyDesk <span className="inline-dot" /> UAUT BIT Year 2</span><span>Campus time · EAT (UTC+3)</span></footer>
       </main>
     </div>
     <Navigation active={page} mobile />
+    {welcome && !reduceMotion && page === 'home' && <Welcome onFinish={finishWelcome} />}
+    {showAppearance && <AppearanceDialog appearance={appearance} choose={choose} reduceMotion={reduceMotion} replay={replayWelcome} onClose={() => setShowAppearance(false)} />}
     {showInstall && <InstallDialog installed={installed} offlineStatus={offlineStatus} onClose={() => setShowInstall(false)} />}
   </div>;
 }

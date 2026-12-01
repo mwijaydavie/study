@@ -87,6 +87,35 @@ void main() {
   );
 
   test(
+    'day-before and two-hour leads use EAT and replace, not duplicate',
+    () async {
+      final event = _event(day: DateTime.utc(2026, 11, 20), lead: 1440);
+      expect(event.reminderLabel, '1 day before');
+      expect((await model.saveEvent(event)).saved, true);
+      expect(model.pendingFor(event)?.target, DateTime.utc(2026, 11, 19, 6));
+      expect(model.pendingFor(event)?.expires, DateTime.utc(2026, 11, 20, 6));
+      expect(event.notification?.body, contains('Fri'));
+      final edited = _event(day: event.day, lead: 120);
+      expect((await model.saveEvent(edited)).saved, true);
+      expect(edited.reminderLabel, '2 hours before');
+      expect(model.pendingFor(edited)?.target, DateTime.utc(2026, 11, 20, 4));
+      expect(phone.requests.keys, [event.alertKey]);
+      expect(model.pendingFor(event), isNull);
+    },
+  );
+
+  test(
+    'an event can be kept when its day-before target is already past',
+    () async {
+      final event = _event(lead: 1440);
+      expect((await model.saveEvent(event)).saved, true);
+      expect(book.find(event.id)?.reminder, 1440);
+      expect(phone.permissionRequests, 0);
+      expect(model.pendingFor(event), isNull);
+    },
+  );
+
+  test(
     'edit or delete cancels before durable write, then queues only the new target',
     () async {
       final first = _event();

@@ -1,6 +1,6 @@
 # StudyDesk for Mwijay · Flutter personal app
 
-A separate, personal app for UAUT BIT Year 2. The warm white and yellow shell opens on **Home**. **Plan** contains the timetable and weekly study checklist, **Materials** contains the library, and **Settings** contains device preferences. A detached AI orb opens the offline assistant. The timetable, guides and three generated study files are bundled, so they need no connection, web preview, or sign-in. Day/Week, checklist rollover, class reminders and Campus events use Dar es Salaam time (EAT / UTC+3), not the phone’s configured time zone. Android has opt-in local notifications, an optional Calendar handoff, a private **Materials → My files** library, and spoken welcomes.
+A separate, personal app for UAUT BIT Year 2. The workspace opens on **Home**, with a blue palette in both Light and Dark. **Plan** contains the timetable and weekly study checklist, **Materials** contains the library, and **Settings** contains device preferences. A detached AI orb opens the offline assistant. The timetable, guides and three generated study files are bundled, so they need no connection, web preview, or sign-in. Day/Week, checklist rollover, class reminders and Campus events use Dar es Salaam time (EAT / UTC+3), not the phone’s configured time zone. Android has opt-in local notifications, an optional Calendar handoff, a private **Materials → My files** library, and spoken welcomes.
 
 ## Build and run
 
@@ -28,7 +28,7 @@ The native reminder, calendar and document tests can be run after the debug buil
 
 ## Android 17 and APK from GitHub
 
-**Current verified build: StudyDesk `0.7.0+7`.** The [branch checks](https://github.com/mwijaydavie/study/actions/runs/44665581944) passed the Flutter display and integration tests, Android debug build and JVM tests, APK ID/signature, 16 KiB alignment, and welcome-audio packaging. No `0.7.0+7` APK was attached in this verification run.
+**Prior verified build: StudyDesk `0.7.0+7`.** The [branch checks](https://github.com/mwijaydavie/study/actions/runs/44665581944) passed the Flutter display and integration tests, Android debug build and JVM tests, APK ID/signature, 16 KiB alignment, and welcome-audio packaging. No `0.7.0+7` APK was attached in this verification run.
 
 **Prior verified build: StudyDesk `0.6.0+6`.** The [branch verification run](https://github.com/mwijaydavie/study/actions/runs/44491730115) passed the PWA and asset checks, Flutter analysis and tests, Android debug build and JVM tests. It checked the normal APK's package ID, signature, ARM64 and 16 KiB alignment, and all five uncompressed welcome clips. This run did not publish an APK.
 
@@ -50,7 +50,7 @@ If Mwijay approves a **public test download**, a manual run on a non-`main` bran
 
 ### Keep updates compatible before storing real documents
 
-A GitHub-hosted runner's default debug key can change on each run. Android will reject an in-place update signed with a different key. If this is only a first smoke install, use dummy data. Before depending on updates, keep `tz.altraware.studydesk`, use the **same signing key**, and increase the build number (`+7` for Solar Home and the new FN200 guide) for future versions. Back up your originals outside StudyDesk; reinstalling is not an update.
+A GitHub-hosted runner's default debug key can change on each run. Android will reject an in-place update signed with a different key. If this is only a first smoke install, use dummy data. Before depending on updates, keep `tz.altraware.studydesk`, use the **same signing key**, and increase the build number (`+11` for the full blue workspace) for future versions. Back up your originals outside StudyDesk; reinstalling is not an update.
 
 For stable personal **test** builds, choose one debug keystore (the same one that signed any build you need to update). If starting fresh, you can generate a test-only key locally, outside the repo:
 
@@ -62,6 +62,35 @@ base64 < "$HOME/studydesk-test.jks" | tr -d '\n' | gh secret set STUDYDESK_TEST_
 ```
 
 `android` is the conventional **debug** key password, not a release password. Set the secret from your own machine or GitHub repository settings and keep the private keystore backed up securely. Never commit it, send it in chat, or reuse a release key here. Only the manual main build uses the secret if configured. No CI key is configured by the source change. Compare the APK signing certificate fingerprints in the Actions log before installing an update.
+
+## Guided practice and exam alerts (`0.12.0+12`)
+
+**AI → `TVM Q11` → open question → Guide me step by step** pauses on each curated step. The next question and its solution stay hidden until selected. The checked answer and a separate **Notes pembeni** resource are available at the end. The format is offline; the optional Gemini backend does not need to be enabled.
+
+Timed **Campus events** (including exams and deadlines) add **2 hours before** and **1 day before** with an EAT target preview. A passed target won't queue a new alert. Edit the time or lead to replace the same event notification; turning it off or deleting it cancels it. Class and all-day reminder rules are unchanged. Android can still delay delivery; this is not a Clock alarm or FCM push.
+
+## Full blue workspace (`0.11.0+11`)
+
+The same blue family carries through the launch, launcher icon, Home, AI orb, dock, timetable, materials and forms. Light is still the default; saved Light, Dark and System choices are preserved. Small error and incorrect-answer states keep a distinct red tint. This theme change does not migrate or reset class notes, imported files, alarms or timetable data. Generated downloads and the original handouts keep their existing document designs.
+
+**Phone check:** Cold-start the new version; look for a blue-to-blue handoff on Home. Open the AI orb, then Plan → Week, Materials → Source library, and Home → My notes. Switch Dark and confirm the selected dock caption stays readable. Open an existing note or handout on a compatible same-signature upgrade; this test APK can still be signed differently from an older test install.
+
+## Blue launch, Source library and Class notes (`0.10.0+10`)
+
+- The native starting window and Flutter loading screen stay blue from top to bottom in both system themes. The Flutter splash uses a Material text style without the fallback yellow double underline. Once ready, the workspace opens with the saved appearance, or Light if unset. There is no added launch delay.
+- **Materials → Source library:** search by course, topic or original filename. Open bundled revision guides or both worked packs without a connection. On Android, **Add original PDF** saves a private copy of a PDF already downloaded to the device. Matching PDFs under **My files** are shown here, too; **Open original PDF** uses an installed viewer. The original handouts are not distributed in the PWA or public test APK.
+- **Home → Class notes → New note** opens a text editor, preselecting the current timetable course when a class is in progress. Or open **Plan → Timetable → class details → Take class notes**. Select a course (or General), enter an optional title and multiline text, then tap **Save**. **My notes** can search, reopen, edit, delete with confirmation, or copy text for a backup. Notes are separate from AI pins and don’t use a network service. Save before closing the app; unsaved text isn’t an automatic backup.
+
+**Phone check:** Cold-start in airplane mode with system Light and Dark; check blue at both edges and no underline under either label. Open an FN200 guide and the Bakery worksheet from Source library. Add a downloaded original and open it in airplane mode. Create a dummy note, tap Save, force-close and reopen; find it through My notes, edit it, and try Back with unsaved edits. Don’t uninstall an existing test app or clear its data to get around a signing mismatch; copy or export important data first.
+
+## Light launch and worked practice (`0.9.0+9`)
+
+- **Settings → Appearance:** choose **System**, **Light** or **Dark**. Light is the default unless you have saved another choice. It is saved on the phone along with, but separately from, the time format and default Day/Week preference. In `0.9.0+9`, the native starting window followed the phone’s appearance (cool off-white or charcoal); the full-blue launch above supersedes that treatment. Flutter applies the saved override once local settings load. There is no added splash delay. The platform book mark has no gold stroke. Flutter uses a blue ASCII still while loading; optional spoken greetings remain in the workspace. The older gold dock is superseded in `0.11.0+11`.
+- **Plan → Timetable:** same revised draft, sessions, venues, Day/Week views and EAT reference as before. No calendar feed or new official dates.
+- **AI orb:** try `ratiba ya leo`, `software myths ni nini?`, `PV formula`, `hub vs switch` or `simplex pivot`. The coach matches headings and common terms against curated guides, displays the source, and can open the guide or its practice. It cannot look up outside information, infer exam dates, solve arbitrary inputs or read **My files**. The worksheet shelf opens both packs, or enter `TVM Q13` / `Simplex Q1` to go straight to a question. Long-press still opens AI Settings for tone and optional manual pins.
+- **Materials:** Time Value of Money (FN200), Software Myths and Software Crisis (IS274), LAN/IP and subnetting, and the Simplex `Cj − Zj` example. **Practice this source** opens a targeted round in Study Coach. Study Coach also offers mixed rounds and preserves the existing EAT study journal. The 45 quiz questions have explanations and source pages. **Materials → FN200** also has 35 worked TVM questions; **Materials → ST119** has the six student activities with exact tableaux. The worked solutions are hidden until requested. The original handouts and notebook photo are not in the APK. Use **Materials → My files → Add file** to keep your own already-downloaded original on the phone.
+
+**Phone check:** In airplane mode, cold-start once with system Light and once with system Dark. Check the native-to-Flutter splash and status bar, then switch to **Settings → Appearance → Dark** and restart to confirm the setting. Check **Plan → Timetable → Week**, tap a class, and check the same class against the draft. In the AI orb, type `software myths`, open the guide and complete one question; try `discounting` to check the FN200 example. Check that My files and the study log have not changed across a same-signature upgrade. Android handset results are separate from automated tests.
 
 ## Launch, motion and touch feedback (`0.5.0+5`)
 
@@ -143,7 +172,7 @@ Go to **Settings → Campus events**. Add your own seminar, workshop, lab, exam,
 3. Cancel **Share copy** and confirm that nothing was sent. Choose **Remove** and verify only the StudyDesk copy disappears, not the original. Repeat with a same-signing-key, higher-build-number APK; confirm the remaining documents, settings and events survive the update.
 4. Do the phase 1–3 checks on the same Android 17 phone. Record picker/viewer availability, permission behavior, background alert arrival, Cancel in Calendar, and import with a non-EAT phone time zone. Neither compilation nor alignment checks prove any of that device behavior.
 
-**Cloudinary is not connected.** Local app-private files are excluded from Android backup and standard device transfer rules, but desktop copies you keep and copies shared to other apps are separate. See the [Cloudinary handoff plan](../docs/cloudinary-documents.md) for owner authentication, signed upload and private retrieval. No Firebase, AI or remote uploader is activated by this build.
+**Cloudinary is not connected to the app.** Local app-private files are excluded from Android backup and standard device transfer rules, but desktop copies you keep and copies shared to other apps are separate. See the [Antigravity handoff](../docs/antigravity-studydesk.md) for the tested, undeployed owner-authenticated PDF backup API and the Flutter integration contract. No Firebase, AI or remote uploader is activated by this build.
 
 ## Maintain the bundled edition
 

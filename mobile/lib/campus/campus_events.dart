@@ -10,6 +10,13 @@ const campusEventDateStart = 2000;
 const campusEventDateEnd = 2100;
 const eventReminderHorizon = Duration(days: 365);
 const eventReminderCapacity = 32;
+const eventLeadMinutes = <int>[...reminderLeadMinutes, 120, 1440];
+
+String eventLeadLabel(int lead) => switch (lead) {
+  120 => '2 hours before',
+  1440 => '1 day before',
+  _ => '$lead minutes before',
+};
 const allDayReminderMinute = 9 * 60;
 final _eventId = RegExp(r'^[a-f0-9]{32}$');
 
@@ -95,7 +102,7 @@ class CampusEvent {
       }
     }
     if (reminder != null &&
-        (allDay ? reminder != 0 : !reminderLeadMinutes.contains(reminder))) {
+        (allDay ? reminder != 0 : !eventLeadMinutes.contains(reminder))) {
       throw const FormatException('Choose a valid notification time.');
     }
     if (this.venue.length > 120 ||
@@ -166,7 +173,7 @@ class CampusEvent {
   String get reminderLabel => switch (reminder) {
     null => 'Off',
     0 => '09:00 EAT on the first day',
-    final lead => '$lead minutes before',
+    final lead => eventLeadLabel(lead),
   };
   String get alertKey => 'event:$id';
   // Only fields that affect the scheduled request or exported event. Private
@@ -199,7 +206,7 @@ class CampusEvent {
       expires: allDay ? campusInstant(day, 1440) : start,
       title: title,
       body:
-          '${kind.label} · ${allDay ? 'All day' : '${clockText(minute!, use24Hour: true)} EAT'}${venue.isEmpty ? '' : ' · $venue'}',
+          '${kind.label} · ${lead >= 120 ? '${campusDayLabel(day)} · ' : ''}${allDay ? 'All day' : '${clockText(minute!, use24Hour: true)} EAT'}${venue.isEmpty ? '' : ' · $venue'}',
     );
   }
 

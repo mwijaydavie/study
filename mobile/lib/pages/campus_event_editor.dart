@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../campus/campus_events.dart';
 import '../design.dart';
-import '../reminders/reminder_plan.dart';
 import '../reminders/reminders.dart';
 import '../study_data.dart';
 
@@ -169,6 +168,29 @@ class _CampusEventEditorState extends State<CampusEventEditor> {
     }
   }
 
+  String? get _reminderPreview {
+    final day = _day;
+    final lead = _reminder;
+    if (day == null || lead == null || (!_allDay && _minute == null)) {
+      return null;
+    }
+    final target = _allDay
+        ? campusInstant(day, allDayReminderMinute)
+        : campusInstant(day, _minute!).subtract(Duration(minutes: lead));
+    if (!target.isAfter(widget.reminders.now())) {
+      return _allDay
+          ? 'The morning target has passed. The event can still be saved.'
+          : 'This target has passed. Pick a shorter lead to schedule a new alert.';
+    }
+    if (target.isAfter(widget.reminders.now().add(eventReminderHorizon))) {
+      return 'More than 365 days away. The preference can be saved, but no alert is queued yet.';
+    }
+    final clock = CampusClock.at(target);
+    return 'Target: ${campusDayLabel(campusDayOf(target))} · '
+        '${clockText(clock.minute, use24Hour: widget.use24Hour)} EAT. '
+        'Android can deliver later.';
+  }
+
   Widget _input(
     String label,
     TextEditingController controller,
@@ -250,7 +272,10 @@ class _CampusEventEditorState extends State<CampusEventEditor> {
                       ? 'Enter an event title.'
                       : null,
                 ),
-                Text('Category', style: deskType(13, weight: FontWeight.w800)),
+                Text(
+                  'Category',
+                  style: deskType(context, 13, weight: FontWeight.w800),
+                ),
                 DropdownButton<CampusEventKind>(
                   isExpanded: true,
                   value: _kind,
@@ -274,7 +299,7 @@ class _CampusEventEditorState extends State<CampusEventEditor> {
                 ),
                 Text(
                   'Starts (EAT)',
-                  style: deskType(13, weight: FontWeight.w800),
+                  style: deskType(context, 13, weight: FontWeight.w800),
                 ),
                 _whenButtons(end: false),
                 SwitchListTile(
@@ -290,7 +315,7 @@ class _CampusEventEditorState extends State<CampusEventEditor> {
                 if (_hasEnd) ...[
                   Text(
                     _allDay ? 'Last day (inclusive)' : 'Ends (EAT)',
-                    style: deskType(13, weight: FontWeight.w800),
+                    style: deskType(context, 13, weight: FontWeight.w800),
                   ),
                   _whenButtons(end: true),
                 ],
@@ -342,10 +367,10 @@ class _CampusEventEditorState extends State<CampusEventEditor> {
                         child: Text('09:00 EAT on the first day'),
                       )
                     else
-                      for (final lead in reminderLeadMinutes)
+                      for (final lead in eventLeadMinutes)
                         DropdownMenuItem(
                           value: lead,
-                          child: Text('$lead minutes before'),
+                          child: Text(eventLeadLabel(lead)),
                         ),
                   ],
                   onChanged: (choice) {
@@ -353,12 +378,26 @@ class _CampusEventEditorState extends State<CampusEventEditor> {
                       setState(() => _reminder = choice < 0 ? null : choice);
                   },
                 ),
+                if (_reminderPreview case final preview?)
+                  Text(
+                    preview,
+                    key: const Key('campus-reminder-preview'),
+                    style: deskType(
+                      context,
+                      12,
+                      height: 1.4,
+                      color: DeskColors.muted,
+                    ),
+                  ),
                 if (_error case final message?) ...[
                   const SizedBox(height: 10),
                   DeskCard(
-                    color: peach.surface,
-                    border: peach.surface,
-                    child: Text(message, style: deskType(12, color: peach.ink)),
+                    color: danger.surface,
+                    border: danger.surface,
+                    child: Text(
+                      message,
+                      style: deskType(context, 12, color: danger.ink),
+                    ),
                   ),
                 ],
                 const SizedBox(height: 10),

@@ -3,15 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f8f8f4" />
+    <meta name="theme-color" content="#f2f7ff" />
     <meta name="description" content="StudyDesk: the UAUT BIT Year 2 class timetable, weekly study plan, and revision materials for Semester 1, 2026/27." />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="StudyDesk" />
     <meta name="robots" content="noindex" />
-    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" href="/icons/studio-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/studio-touch.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <title>Timetable · StudyDesk</title>
+    <title>StudyDesk · Your study space</title>
+    <script>
+      // Set the saved theme before CSS and React paint the first frame.
+      let deskTheme = 'light';
+      try {
+        const saved = localStorage.getItem('studydesk:appearance:v1');
+        if (['light', 'dark', 'system'].includes(saved)) deskTheme = saved;
+      } catch {}
+      const useLight = deskTheme === 'light' || (deskTheme === 'system' && !matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = useLight ? 'light' : 'dark';
+      document.querySelector('meta[name="theme-color"]').content = useLight ? '#f2f7ff' : '#0c1930';
+    </script>
+    <style>html { background: #f2f7ff; } html[data-theme='dark'] { background: #0c1930; }</style>
   </head>
   <body>
     <div id="root"></div>
