@@ -25,7 +25,7 @@ const folders = [
     { href: downloads.print, label: 'BIT Year 2 weekly timetable', meta: 'Print-friendly · PDF' },
     { href: downloads.planner, label: 'BIT Year 2 study planner', meta: 'Editable Word document · DOCX' },
   ] },
-  { id: 'FN200', ...courses.FN200, description: 'Finance decisions, agency problems and financial instruments, and investment risk and return.', items: [
+  { id: 'FN200', ...courses.FN200, description: 'Finance decisions, financial instruments, risk and return, and the time value of money.', items: [
     { guide: 'finance-function', label: 'The finance function', meta: 'Study guide · decisions, liquidity and agency' },
     { guide: 'finance-instruments', label: 'Financial instruments', meta: 'Study guide · assets, liabilities and equity' },
     { guide: 'finance-risk-return', label: 'Risk and return analysis', meta: 'Study guide · probabilities, expected return and types of risk' },
@@ -50,9 +50,15 @@ function ResourceItem({ item, onOpen }) {
   return <li>{href ? <a className="resource-link" href={href} download>{content}</a> : <button className="resource-link" type="button" onClick={() => onOpen(guide)}>{content}</button>}</li>;
 }
 
-export default function Materials({ selected }) {
+export default function Materials({ selected, routeGuide }) {
   const [query, setQuery] = useState('');
-  const [guide, setGuide] = useState(null);
+  const [openedGuide, setGuide] = useState(null);
+  const linkedGuide = routeGuide && folders.find(({ id }) => id === selected)?.items.some(({ guide }) => guide === routeGuide) && routeGuide;
+  const guide = linkedGuide || openedGuide;
+  function closeGuide() {
+    setGuide(null);
+    if (linkedGuide) window.location.replace(`#materials/${selected}`);
+  }
   const needle = query.trim().toLowerCase();
   const visible = folders.filter(({ id, title, description, items }) => (!selected || id === selected) &&
     [id, title, description, ...items.flatMap(({ label, meta, guide: key }) => [label, meta, key && guides[key]?.source, ...(guides[key]?.search ?? [])])].join(' ').toLowerCase().includes(needle));
@@ -68,7 +74,7 @@ export default function Materials({ selected }) {
     </section>
     <section className="materials-section" aria-labelledby="folders-heading">
       <div className="section-heading materials-heading">
-        <div><h2 id="folders-heading">Course folders</h2><p>Revision guides and downloads. Original PDFs are filed separately in your workspace.</p></div>
+        <div><h2 id="folders-heading">Course folders</h2><p>Revision guides and downloads. Original handouts are kept private and are not bundled.</p></div>
         <div className="search-box"><Search size={18} aria-hidden="true" /><input type="search" aria-label="Search materials" placeholder="Find a topic or file…" value={query} onChange={(event) => setQuery(event.target.value)} />
           {query && <button type="button" className="clear-search" aria-label="Clear search" onClick={() => setQuery('')}><X size={16} /></button>}
         </div>
@@ -86,6 +92,6 @@ export default function Materials({ selected }) {
       </article>)}</div> :
         <div className="library-empty" role="status"><Search size={26} /><h3>No matching folders</h3><p>Try a different topic or clear the search.</p><button className="button secondary" type="button" onClick={() => setQuery('')}>Clear search</button></div>}
     </section>
-    {guide && <Guide guide={guides[guide]} onClose={() => setGuide(null)} />}
+    {guide && <Guide guide={guides[guide]} onClose={closeGuide} />}
   </>;
 }

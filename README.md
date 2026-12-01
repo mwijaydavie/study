@@ -2,6 +2,7 @@
 
 A personal, phone-friendly study desk for Mwijay Davie. It uses **Semester 1, academic year 2026/27** and **East Africa Time (Africa/Dar_es_Salaam, UTC+3)** regardless of the phone's time zone.
 
+- **Home:** a short “Karibu, Mwijay” welcome, the current or next campus activity in EAT, and direct links to the timetable and materials.
 - **Timetable:** day/week views, the current or next scheduled activity, class rooms, lecturers and a print-friendly PDF. This is transcribed from **page 2** of the UAUT *CoEIT/BIT Weekly Class Timetable — Updated Revised Draft*. It contains 11 classes and Wednesday Chapel; empty slots were not treated as classes. Confirm changes with UAUT.
 - **Study plan:** six suggested study blocks around class time, with a concrete output for each. The checklist starts over each Monday in EAT and stores progress only in the current browser, not in a cloud account.
 - **Materials:** searchable course folders, short explanations, an editable Word planner, and an eight-slide editable OOAD PowerPoint. The networking PDFs are grouped by topic with **course code unconfirmed**. See the [materials index](study-materials/README.md).
@@ -21,6 +22,12 @@ Serve `dist/` from the **root** of a stable HTTPS URL for everyday phone use. Us
 Open the HTTPS site **directly in the phone browser**, not inside an embedded preview. On **Android/Chrome**, use the app’s **Install app** button or Chrome’s menu → **Install app / Add to Home screen**. On **iPhone/Safari**, use **Share → Add to Home Screen**. Open from the icon **while online** and wait for **Offline ready** (also shown in the install dialog). Then try airplane mode. The saved timetable, guides, study kit and on-device checklist work without a connection. New changes need an online check; if the browser clears the app’s storage, set it up online again. For local HTTP, use the production preview on localhost to test the service worker.
 
 The installed app opens from its cached release first, even on a poor connection. When another release has downloaded, choose **Update now** to switch to it. Existing study checklist entries stay on the device. Serve `/sw.js` with `Cache-Control: no-cache` on any permanent host so clients can check for new releases.
+
+## Web appearance and motion
+
+The web edition opens on Home. The welcome plays once per tab and does not delay study links or show on direct links to the timetable, plan, and guides. The **Appearance** button lets you choose Dark, Light or System on this device, or replay the welcome. Reduced motion disables the welcome and live effects; without WebGL2, Home uses the bundled static art. Both work offline once the app reports **Offline ready**.
+
+Home uses the JavaScript + CSS **GradientASCII** and **Grainient** backgrounds from [React Bits by David Haz](https://github.com/DavidHDev/react-bits/tree/8252a56864a29d98e990b88e7c45bb0ddb81a124), integrated in `src/components/effects/` with capped frame rates and static fallbacks. See the [React Bits license](public/licenses/react-bits.txt) and font notices in `public/licenses/`. The still backdrops in `public/art/desk-*.webp` can be regenerated with `python scripts/generate-desk-backdrops.py` (Pillow and DejaVu Sans Mono). The Flutter app uses its own launch screen and appearance settings.
 
 ## Update the semester or study kit
 
