@@ -210,7 +210,12 @@ class _AssistantPageState extends State<AssistantPage> {
       style: deskType(context, 11, color: DeskColors.muted),
     ),
     trailing: const Icon(Icons.chevron_right_rounded),
-    onTap: () => openWorkedPractice(context, pack, number: item?.number),
+    onTap: () => openWorkedPractice(
+      context,
+      pack,
+      number: item?.number,
+      guides: widget.data.guides,
+    ),
   );
 
   Widget _practiceShelf() => DeskCard(
@@ -222,7 +227,7 @@ class _AssistantPageState extends State<AssistantPage> {
         MetaLabel(Icons.edit_note_rounded, 'YOUR WORKSHEETS', color: blue.ink),
         const SizedBox(height: 6),
         Text(
-          'Try it, then check the steps',
+          'Try a question, then reveal steps one at a time',
           style: deskType(context, 16, weight: FontWeight.w800),
         ),
         for (final id in [financePracticeId, simplexPracticeId])

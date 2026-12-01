@@ -39,6 +39,26 @@ class ReminderPayloadTest {
     }
 
     @Test
+    fun longCampusEventLeadsDoNotApplyToDraftClasses() {
+        val id = "ab".repeat(16)
+        for (lead in listOf(120, 1440)) {
+            val event = ReminderPayload(
+                key = "event:$id", target = target,
+                expires = target + lead * ReminderPayload.MINUTE_MS,
+                title = "Exam", body = "Friday · 09:00 EAT", eventId = id,
+                revision = "event-1", lead = lead,
+            )
+            assertEquals(event, ReminderPayload.decode(event.encode()))
+            assertTrue(event.canDeliver(target, 1, 1))
+            assertFalse(event.canDeliver(event.expires, 1, 1))
+            assertThrows(IllegalArgumentException::class.java) { event.copy(expires = event.expires + 1) }
+            assertThrows(IllegalArgumentException::class.java) {
+                reminder.copy(lead = lead, expires = target + lead * ReminderPayload.MINUTE_MS)
+            }
+        }
+    }
+
+    @Test
     fun rejectsWrongIdentityOrLeadAndKeepsTestsSeparate() {
         assertThrows(IllegalArgumentException::class.java) { reminder.copy(key = "test") }
         assertThrows(IllegalArgumentException::class.java) { reminder.copy(lead = 10) }

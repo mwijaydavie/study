@@ -302,6 +302,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
                       width: width,
                       child: _FolderCard(
                         folder: folder,
+                        guides: widget.data.guides,
                         openCoach: widget.openCoach,
                         quizSources:
                             widget.data.practiceQuiz?.sources.keys.toSet() ??
@@ -358,10 +359,12 @@ class _Folder {
 class _FolderCard extends StatelessWidget {
   const _FolderCard({
     required this.folder,
+    required this.guides,
     required this.openCoach,
     required this.quizSources,
   });
   final _Folder folder;
+  final Map<String, StudyGuide> guides;
   final ValueChanged<String?>? openCoach;
   final Set<String> quizSources;
 
@@ -429,8 +432,11 @@ class _FolderCard extends StatelessWidget {
               child: DeskCard(
                 color: DeskColors.softPaper,
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
-                onTap: () =>
-                    item.open(context, practice: _practiceFor(item.guide)),
+                onTap: () => item.open(
+                  context,
+                  guides: guides,
+                  practice: _practiceFor(item.guide),
+                ),
                 child: Row(
                   children: [
                     Icon(
@@ -509,7 +515,11 @@ class _Resource {
     _ => file!.description,
   };
 
-  void open(BuildContext context, {VoidCallback? practice}) {
+  void open(
+    BuildContext context, {
+    required Map<String, StudyGuide> guides,
+    VoidCallback? practice,
+  }) {
     FocusManager.instance.primaryFocus?.unfocus();
     final document = file;
     if (document != null) {
@@ -517,7 +527,7 @@ class _Resource {
       return;
     }
     if (pack case final workbook?) {
-      openWorkedPractice(context, workbook);
+      openWorkedPractice(context, workbook, guides: guides);
       return;
     }
     showStudyGuide(context, guide!, practice: practice);

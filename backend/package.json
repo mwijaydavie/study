@@ -1,0 +1,18 @@
+{
+  "name": "studydesk-owner-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "index.mjs",
+  "engines": { "node": "22" },
+  "scripts": {
+    "bundle:content": "node bundle-content.mjs",
+    "pretest": "npm run bundle:content",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cloudinary": "2.11.0",
+    "firebase-admin": "14.5.1",
+    "firebase-functions": "7.4.0"
+  }
+}

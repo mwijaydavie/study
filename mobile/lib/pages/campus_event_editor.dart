@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../campus/campus_events.dart';
 import '../design.dart';
-import '../reminders/reminder_plan.dart';
 import '../reminders/reminders.dart';
 import '../study_data.dart';
 
@@ -167,6 +166,29 @@ class _CampusEventEditorState extends State<CampusEventEditor> {
         _error = change.message;
       });
     }
+  }
+
+  String? get _reminderPreview {
+    final day = _day;
+    final lead = _reminder;
+    if (day == null || lead == null || (!_allDay && _minute == null)) {
+      return null;
+    }
+    final target = _allDay
+        ? campusInstant(day, allDayReminderMinute)
+        : campusInstant(day, _minute!).subtract(Duration(minutes: lead));
+    if (!target.isAfter(widget.reminders.now())) {
+      return _allDay
+          ? 'The morning target has passed. The event can still be saved.'
+          : 'This target has passed. Pick a shorter lead to schedule a new alert.';
+    }
+    if (target.isAfter(widget.reminders.now().add(eventReminderHorizon))) {
+      return 'More than 365 days away. The preference can be saved, but no alert is queued yet.';
+    }
+    final clock = CampusClock.at(target);
+    return 'Target: ${campusDayLabel(campusDayOf(target))} · '
+        '${clockText(clock.minute, use24Hour: widget.use24Hour)} EAT. '
+        'Android can deliver later.';
   }
 
   Widget _input(
@@ -345,10 +367,10 @@ class _CampusEventEditorState extends State<CampusEventEditor> {
                         child: Text('09:00 EAT on the first day'),
                       )
                     else
-                      for (final lead in reminderLeadMinutes)
+                      for (final lead in eventLeadMinutes)
                         DropdownMenuItem(
                           value: lead,
-                          child: Text('$lead minutes before'),
+                          child: Text(eventLeadLabel(lead)),
                         ),
                   ],
                   onChanged: (choice) {
@@ -356,6 +378,17 @@ class _CampusEventEditorState extends State<CampusEventEditor> {
                       setState(() => _reminder = choice < 0 ? null : choice);
                   },
                 ),
+                if (_reminderPreview case final preview?)
+                  Text(
+                    preview,
+                    key: const Key('campus-reminder-preview'),
+                    style: deskType(
+                      context,
+                      12,
+                      height: 1.4,
+                      color: DeskColors.muted,
+                    ),
+                  ),
                 if (_error case final message?) ...[
                   const SizedBox(height: 10),
                   DeskCard(

@@ -63,6 +63,12 @@ base64 < "$HOME/studydesk-test.jks" | tr -d '\n' | gh secret set STUDYDESK_TEST_
 
 `android` is the conventional **debug** key password, not a release password. Set the secret from your own machine or GitHub repository settings and keep the private keystore backed up securely. Never commit it, send it in chat, or reuse a release key here. Only the manual main build uses the secret if configured. No CI key is configured by the source change. Compare the APK signing certificate fingerprints in the Actions log before installing an update.
 
+## Guided practice and exam alerts (`0.12.0+12`)
+
+**AI → `TVM Q11` → open question → Guide me step by step** pauses on each curated step. The next question and its solution stay hidden until selected. The checked answer and a separate **Notes pembeni** resource are available at the end. The format is offline; the optional Gemini backend does not need to be enabled.
+
+Timed **Campus events** (including exams and deadlines) add **2 hours before** and **1 day before** with an EAT target preview. A passed target won't queue a new alert. Edit the time or lead to replace the same event notification; turning it off or deleting it cancels it. Class and all-day reminder rules are unchanged. Android can still delay delivery; this is not a Clock alarm or FCM push.
+
 ## Full blue workspace (`0.11.0+11`)
 
 The same blue family carries through the launch, launcher icon, Home, AI orb, dock, timetable, materials and forms. Light is still the default; saved Light, Dark and System choices are preserved. Small error and incorrect-answer states keep a distinct red tint. This theme change does not migrate or reset class notes, imported files, alarms or timetable data. Generated downloads and the original handouts keep their existing document designs.
@@ -166,7 +172,7 @@ Go to **Settings → Campus events**. Add your own seminar, workshop, lab, exam,
 3. Cancel **Share copy** and confirm that nothing was sent. Choose **Remove** and verify only the StudyDesk copy disappears, not the original. Repeat with a same-signing-key, higher-build-number APK; confirm the remaining documents, settings and events survive the update.
 4. Do the phase 1–3 checks on the same Android 17 phone. Record picker/viewer availability, permission behavior, background alert arrival, Cancel in Calendar, and import with a non-EAT phone time zone. Neither compilation nor alignment checks prove any of that device behavior.
 
-**Cloudinary is not connected.** Local app-private files are excluded from Android backup and standard device transfer rules, but desktop copies you keep and copies shared to other apps are separate. See the [Cloudinary handoff plan](../docs/cloudinary-documents.md) for owner authentication, signed upload and private retrieval. No Firebase, AI or remote uploader is activated by this build.
+**Cloudinary is not connected to the app.** Local app-private files are excluded from Android backup and standard device transfer rules, but desktop copies you keep and copies shared to other apps are separate. See the [Antigravity handoff](../docs/antigravity-studydesk.md) for the tested, undeployed owner-authenticated PDF backup API and the Flutter integration contract. No Firebase, AI or remote uploader is activated by this build.
 
 ## Maintain the bundled edition
 

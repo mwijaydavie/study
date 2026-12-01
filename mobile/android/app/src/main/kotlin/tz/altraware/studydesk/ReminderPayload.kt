@@ -22,7 +22,7 @@ internal data class ReminderPayload(
                 // An all-day alert starts at 09:00 EAT and expires at EAT midnight.
                 require(target % DAY_MS == 6 * 60 * MINUTE_MS && expires - target == 15 * 60 * MINUTE_MS)
             } else {
-                require(lead != null && lead in LEADS && expires - target == lead * MINUTE_MS)
+                require(lead != null && lead in EVENT_LEADS && expires - target == lead * MINUTE_MS)
             }
         } else if (sessionId == null) {
             require(key == TEST_KEY && day == null && lead == null && revision == null)
@@ -68,6 +68,7 @@ internal data class ReminderPayload(
         private val SESSION_ID = Regex("[a-z0-9_-]{1,80}")
         private val DATE = Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}")
         private val LEADS = setOf(5, 15, 30, 60)
+        private val EVENT_LEADS = LEADS + setOf(120, 1440)
 
         fun decode(map: Map<*, *>) = ReminderPayload(
             key = map["key"] as String,

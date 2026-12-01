@@ -2,40 +2,78 @@ import 'package:flutter/material.dart';
 
 import '../coach/worked_practice.dart';
 import '../design.dart';
+import '../study_data.dart';
+import 'study_guide_sheet.dart';
 
 Future<void> openWorkedPractice(
   BuildContext context,
   WorkedPractice pack, {
   int? number,
+  Map<String, StudyGuide> guides = const {},
 }) => Navigator.of(context).push<void>(
   MaterialPageRoute<void>(
-    builder: (_) => WorkedPracticePage(pack: pack, number: number),
+    builder: (_) =>
+        WorkedPracticePage(pack: pack, number: number, guides: guides),
   ),
 );
 
 class WorkedPracticePage extends StatefulWidget {
-  const WorkedPracticePage({super.key, required this.pack, this.number});
+  const WorkedPracticePage({
+    super.key,
+    required this.pack,
+    this.number,
+    this.guides = const {},
+  });
 
   final WorkedPractice pack;
   final int? number;
+  final Map<String, StudyGuide> guides;
 
   @override
   State<WorkedPracticePage> createState() => _WorkedPracticePageState();
 }
 
+enum _SolutionMode { hidden, guided, complete }
+
 class _WorkedPracticePageState extends State<WorkedPracticePage> {
   late int _index = widget.pack.questionIndex(widget.number ?? 1) ?? 0;
-  bool _revealed = false;
+  var _mode = _SolutionMode.hidden;
+  int _step = 0;
 
   void _choose(int index) => setState(() {
     _index = index;
-    _revealed = false;
+    _mode = _SolutionMode.hidden;
+    _step = 0;
   });
+
+  String? _formulaClue(WorkedQuestion item) => switch (item.topic) {
+    'Simple interest' =>
+      'Clue: simple interest. I = P × r × t; rate ni decimal na time inatumia unit ya rate. Tafuta kile swali limeuliza, si lazima final amount.',
+    'Compound interest' =>
+      'Clue: compounded. Interest inaongezwa kwenye balance. Match rate na periods, kisha tumia ^ kwenye calculator.',
+    'Present value' =>
+      'Clue: worth today. Tunaanzia future amount na kurudi nyuma; divide kwa growth factor, usi-multiply.',
+    'Annuities' =>
+      'Clue: deposit au payment inarudiwa. Check kama inalipwa mwanzo au mwisho wa kila period kabla ya kuchagua formula.',
+    'Simplex' =>
+      'Anza na variables, constraints na slack. Keep Cj fixed; badilisha pivot row nzima hadi RHS.',
+    _ => null,
+  };
 
   @override
   Widget build(BuildContext context) {
     final pack = widget.pack;
     final item = pack.questions[_index];
+    final complete = _mode == _SolutionMode.complete;
+    final guided = _mode == _SolutionMode.guided;
+    final companion =
+        widget.guides[pack.code == 'FN200'
+            ? const [
+                'finance-function',
+                'finance-instruments',
+                'finance-risk-return',
+              ][(item.number - 1) % 3]
+            : 'simplex'];
     return Scaffold(
       appBar: AppBar(title: Text('${pack.code} · Practice')),
       body: SafeArea(
@@ -121,28 +159,98 @@ class _WorkedPracticePageState extends State<WorkedPracticePage> {
                         style: deskType(context, 14, height: 1.55),
                       ),
                       const SizedBox(height: 11),
-                      FilledButton.tonalIcon(
-                        key: const Key('reveal-worked-solution'),
-                        onPressed: () => setState(() => _revealed = !_revealed),
-                        icon: Icon(
-                          _revealed ? Icons.expand_less : Icons.expand_more,
-                        ),
-                        label: Text(
-                          _revealed
-                              ? 'Hide worked solution'
-                              : 'Show worked solution',
-                        ),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        children: [
+                          OutlinedButton.icon(
+                            key: const Key('start-worked-tutor'),
+                            onPressed: () => setState(() {
+                              _mode = guided
+                                  ? _SolutionMode.hidden
+                                  : _SolutionMode.guided;
+                              _step = 0;
+                            }),
+                            icon: const Icon(Icons.school_outlined, size: 18),
+                            label: Text(
+                              guided
+                                  ? 'End guided steps'
+                                  : 'Guide me step by step',
+                            ),
+                          ),
+                          FilledButton.tonalIcon(
+                            key: const Key('reveal-worked-solution'),
+                            onPressed: () => setState(() {
+                              _mode = complete
+                                  ? _SolutionMode.hidden
+                                  : _SolutionMode.complete;
+                              _step = 0;
+                            }),
+                            icon: Icon(
+                              complete ? Icons.expand_less : Icons.expand_more,
+                            ),
+                            label: Text(
+                              complete
+                                  ? 'Hide worked solution'
+                                  : 'Show worked solution',
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ),
-                if (_revealed) ...[
+                if (guided) ...[
+                  const SizedBox(height: 8),
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      _step < item.steps.length
+                          ? 'Step ${_step + 1} of ${item.steps.length}'
+                          : 'Steps complete · check your result',
+                      key: const Key('worked-tutor-progress'),
+                      style: deskType(context, 13, weight: FontWeight.w800),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  if (_formulaClue(item) case final clue? when _step == 0) ...[
+                    Text(clue, style: deskType(context, 13, height: 1.45)),
+                    const SizedBox(height: 6),
+                  ],
+                  if (_step < item.steps.length)
+                    _SolutionStep(item.steps[_step]),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      if (_step > 0)
+                        TextButton(
+                          onPressed: () => setState(() => _step--),
+                          child: const Text('Back a step'),
+                        ),
+                      if (_step < item.steps.length)
+                        FilledButton.tonal(
+                          key: const Key('worked-tutor-next-step'),
+                          onPressed: () => setState(() => _step++),
+                          child: Text(
+                            _step + 1 < item.steps.length
+                                ? 'Nimeelewa · Next step'
+                                : 'Check my answer',
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+                if (complete) ...[
                   const SizedBox(height: 8),
                   for (final step in item.steps) ...[
                     _SolutionStep(step),
                     const SizedBox(height: 7),
                   ],
+                ],
+                if (complete || (guided && _step >= item.steps.length)) ...[
                   DeskCard(
+                    key: const Key('worked-answer-check'),
                     color: sky.surface,
                     border: sky.surface,
                     child: Column(
@@ -161,6 +269,30 @@ class _WorkedPracticePageState extends State<WorkedPracticePage> {
                       ],
                     ),
                   ),
+                  if (companion != null) ...[
+                    const SizedBox(height: 8),
+                    DeskCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          MetaLabel(
+                            Icons.auto_stories_outlined,
+                            'NOTES PEMBENI',
+                            color: blue.ink,
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            companion.intro,
+                            style: deskType(context, 13, height: 1.45),
+                          ),
+                          TextButton(
+                            onPressed: () => showStudyGuide(context, companion),
+                            child: Text(companion.title),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ],
               ],
             ),

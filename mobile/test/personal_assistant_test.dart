@@ -9,6 +9,7 @@ import 'package:studydesk/coach/worked_practice.dart';
 import 'package:studydesk/design.dart';
 import 'package:studydesk/main.dart';
 import 'package:studydesk/pages/practice_quiz_page.dart';
+import 'package:studydesk/pages/worked_practice_page.dart';
 import 'package:studydesk/study_data.dart';
 import 'package:studydesk/workspace.dart';
 
@@ -161,6 +162,55 @@ void main() {
         findWorkedQuestion(packs, 'What should I revise for TVM Q13?'),
         isNull,
       );
+    },
+  );
+
+  testWidgets(
+    'guided practice waits at every step and only shows the checked answer on request',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 740);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      final pack = data.workedPractice[financePracticeId]!;
+      final question = pack.questions.first;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: deskTheme(),
+          home: WorkedPracticePage(pack: pack, guides: data.guides),
+        ),
+      );
+      await tester.pumpAndSettle();
+      const answer = Key('worked-answer-check');
+      expect(find.byKey(answer), findsNothing);
+      final scrollable = find.byType(Scrollable).first;
+      Future<void> reveal(Finder element, {double delta = 130}) async {
+        await tester.scrollUntilVisible(element, delta, scrollable: scrollable);
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> tap(Finder element, {double delta = 130}) async {
+        await reveal(element, delta: delta);
+        await _tap(tester, element);
+      }
+
+      await tap(find.byKey(const Key('start-worked-tutor')));
+      for (var i = 0; i < question.steps.length; i++) {
+        final stepTitle = find.text(question.steps[i].title);
+        await reveal(stepTitle);
+        expect(stepTitle, findsOneWidget);
+        expect(find.byKey(answer), findsNothing);
+        await tap(find.byKey(const Key('worked-tutor-next-step')));
+      }
+      await reveal(find.byKey(answer));
+      expect(find.byKey(answer), findsOneWidget);
+      await reveal(find.text('NOTES PEMBENI'));
+      expect(find.text('NOTES PEMBENI'), findsOneWidget);
+      await tap(find.byTooltip('Next question'), delta: -130);
+      expect(find.byKey(answer), findsNothing);
+      expect(find.byKey(const Key('worked-tutor-progress')), findsNothing);
+      expect(find.text(pack.questions[1].title), findsOneWidget);
+      expect(tester.takeException(), isNull);
     },
   );
 
