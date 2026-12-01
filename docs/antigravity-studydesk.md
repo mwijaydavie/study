@@ -33,11 +33,12 @@ flutter test
    firebase login
    PROJECT_ID='your-dedicated-studydesk-test-project-id'
    firebase functions:secrets:set STUDYDESK_CLOUD_SECRET --project "$PROJECT_ID"
-   firebase deploy --only firestore:rules,functions:studyDeskFiles --project "$PROJECT_ID"
+   npm --prefix backend run bundle:content
+   firebase deploy --only firestore:rules,functions:studydesk-owner:studyDeskFiles --project "$PROJECT_ID"
    ```
 
    Run from the repo root. The CLI prints the Functions URL; use it, don't guess it. If cloud permissions fail, check the runtime service account's Firestore access (`roles/datastore.user`), the ability to read Firebase Auth users for revocation checks (`firebaseauth.users.get`), and Secret Accessor on **only** the function's required secret. Do not relax the Firebase owner or Firestore rules to fix it. The HTTP function is reachable over HTTPS, but **every operation** requires an authorized owner token.
-5. Only after preview/consent and local fallback are implemented and tested, set the separate Gemini key interactively with `firebase functions:secrets:set STUDYDESK_GEMINI_KEY --project "$PROJECT_ID"`. Verify a model available for your key (example `gemini-2.5-flash`), set `STUDYDESK_TUTOR_ENABLED=true` in the local project environment file, then `firebase deploy --only functions:studyDeskTutor --project "$PROJECT_ID"`. Disable it with the same flag set false and redeploy. No live Gemini requests are needed for the offline tutor.
+5. Only after preview/consent and local fallback are implemented and tested, set the separate Gemini key interactively with `firebase functions:secrets:set STUDYDESK_GEMINI_KEY --project "$PROJECT_ID"`. Verify a model available for your key (example `gemini-2.5-flash`), set `STUDYDESK_TUTOR_ENABLED=true` in the local project environment file, then `firebase deploy --only functions:studydesk-owner:studyDeskTutor --project "$PROJECT_ID"`. Disable it with the same flag set false and redeploy. No live Gemini requests are needed for the offline tutor.
 
 Never share secrets, ID tokens, backup URLs or real documents in terminal transcripts, an Antigravity prompt, or an issue. Rotate accidental exposures. Prefer a separate signed Android test build for cloud wiring. Native and PWA clients stay offline unless explicitly configured; the Functions have **no browser CORS integration**.
 
