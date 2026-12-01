@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="studydesk_launch_surface">#F7F9FE</color>
-    <color name="studydesk_launch_tile">#E4EFFF</color>
+    <color name="studydesk_launch_surface">#12264D</color>
+    <color name="studydesk_launch_tile">#DCEAFF</color>
     <color name="studydesk_launch_ink">#243D6B</color>
 </resources>

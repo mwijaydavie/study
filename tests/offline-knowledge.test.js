@@ -26,14 +26,21 @@ test('each quiz source has a guide, at least five unique questions and valid pag
   }
 });
 
-test('Android launch themes reference neutral system light/night colors that match Flutter', () => {
+test('Android and iOS share the blue cold-launch surface in both color schemes', () => {
   const base = 'mobile/android/app/src/main/res';
-  for (const [dir, dartFile, swatch] of [
-    ['values', 'mobile/lib/design.dart', 'launchSurface'],
-    ['values-night', 'mobile/lib/app/theme/personal_yellow_theme.dart', 'nightCanvas'],
-  ]) {
-    const color = read(`${base}/${dir}/colors.xml`).match(/name="studydesk_launch_surface">#([0-9A-F]{6})</i)[1];
-    assert.match(read(dartFile), new RegExp(`${swatch} = Color\\(0xff${color}\\)`, 'i'));
+  const color = read(`${base}/values/colors.xml`).match(/name="studydesk_launch_surface">#([0-9A-F]{6})</i)[1];
+  assert.match(read('mobile/lib/design.dart'), new RegExp(`launchSurface = Color\\(0xff${color}\\)`, 'i'));
+  const bytes = color.match(/../g).map((value) => parseInt(value, 16));
+  assert.ok(bytes[0] < bytes[1] && bytes[1] < bytes[2]);
+  const ios = JSON.parse(read('mobile/ios/Runner/Assets.xcassets/LaunchSurface.colorset/Contents.json')).colors;
+  assert.equal(ios.length, 1);
+  const { red, green, blue } = ios[0].color.components;
+  assert.deepEqual([red, green, blue].map((value) => Math.round(Number(value) * 255)), bytes);
+  for (const dir of ['values', 'values-night']) {
+    const style = read(`${base}/${dir}/styles.xml`);
+    assert.match(style, /windowBackground">@color\/studydesk_launch_surface</);
+    assert.match(style, /windowLightStatusBar">false</);
+    assert.match(style, /windowLightNavigationBar">false</);
   }
   assert.match(read(`${base}/values-v31/styles.xml`), /windowSplashScreenBackground">@color\/studydesk_launch_surface</);
   assert.match(read(`${base}/drawable/launch_background.xml`), /@color\/studydesk_launch_surface/);

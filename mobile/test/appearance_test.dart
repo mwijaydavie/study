@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:studydesk/app/theme/personal_yellow_theme.dart';
 import 'package:studydesk/design.dart';
 import 'package:studydesk/main.dart';
 import 'package:studydesk/study_data.dart';
@@ -42,7 +41,7 @@ void main() {
   );
 
   testWidgets(
-    'neutral splash surfaces follow light and dark mode with readable text',
+    'launch fills the screen blue in both themes and uses undecorated text',
     (tester) async {
       double contrast(Color a, Color b) {
         final x = a.computeLuminance();
@@ -50,10 +49,7 @@ void main() {
         return x > y ? (x + .05) / (y + .05) : (y + .05) / (x + .05);
       }
 
-      for (final (brightness, surface) in const [
-        (Brightness.light, DeskColors.launchSurface),
-        (Brightness.dark, PersonalAppColors.nightCanvas),
-      ]) {
+      for (final brightness in Brightness.values) {
         await tester.pumpWidget(
           MaterialApp(
             theme: deskTheme(brightness: brightness),
@@ -62,15 +58,28 @@ void main() {
         );
         await tester.pumpAndSettle();
         final splash = find.byType(DeskLaunchStage);
-        final context = tester.element(splash);
-        final background = tester.widget<ColoredBox>(
-          find.descendant(of: splash, matching: find.byType(ColoredBox)).first,
-        );
-        expect(background.color, surface);
-        expect(
-          contrast(context.deskColor(DeskColors.launchInk), surface),
-          greaterThan(4.5),
-        );
+        final field = find.byKey(const Key('blue-launch-backdrop'));
+        expect(tester.getSize(field), tester.getSize(splash));
+        final gradient =
+            (tester.widget<DecoratedBox>(field).decoration as BoxDecoration)
+                    .gradient
+                as LinearGradient;
+        expect(gradient.colors.first, DeskColors.launchSurface);
+        for (final shade in gradient.colors) {
+          expect(shade.b, greaterThan(shade.g));
+          expect(shade.g, greaterThan(shade.r));
+          expect(contrast(DeskColors.launchLabel, shade), greaterThan(4.5));
+        }
+        for (final caption in ['StudyDesk', 'Karibu, Mwijay']) {
+          final text = tester.widget<RichText>(
+            find.descendant(
+              of: find.text(caption),
+              matching: find.byType(RichText),
+            ),
+          );
+          expect(text.text.style?.fontFamily, 'PlusJakartaSans');
+          expect(text.text.style?.decoration, TextDecoration.none);
+        }
         final bars = tester.widget<AnnotatedRegion<SystemUiOverlayStyle>>(
           find
               .descendant(
@@ -79,10 +88,9 @@ void main() {
               )
               .first,
         );
-        expect(
-          bars.value.statusBarIconBrightness,
-          brightness == Brightness.dark ? Brightness.light : Brightness.dark,
-        );
+        expect(bars.value.statusBarIconBrightness, Brightness.light);
+        expect(bars.value.systemNavigationBarIconBrightness, Brightness.light);
+        expect(tester.takeException(), isNull);
       }
     },
   );

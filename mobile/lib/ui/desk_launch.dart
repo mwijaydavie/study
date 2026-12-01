@@ -29,9 +29,17 @@ class DeskLaunchStage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
-    value: deskSystemBars(context),
+    value: ready != null
+        ? deskSystemBars(context)
+        : SystemUiOverlayStyle.light.copyWith(
+            statusBarColor: Colors.transparent,
+            systemNavigationBarColor: Colors.transparent,
+            systemNavigationBarIconBrightness: Brightness.light,
+          ),
     child: ColoredBox(
-      color: context.deskColor(DeskColors.launchSurface),
+      color: ready == null
+          ? DeskColors.launchSurface
+          : context.deskColor(DeskColors.paper),
       child: AnimatedSwitcher(
         duration: DeskMotion.durationOf(context, DeskMotion.launch),
         switchInCurve: Curves.easeOutCubic,
@@ -65,12 +73,38 @@ class _DeskSplash extends StatelessWidget {
   final bool failed;
 
   @override
-  Widget build(BuildContext context) => Stack(
-    fit: StackFit.expand,
-    children: [
-      const Positioned.fill(child: _LaunchHorizon()),
-      _lockup(context),
-    ],
+  Widget build(BuildContext context) => Material(
+    type: MaterialType.transparency,
+    // Without a Material/default style, the launch route inherits Flutter's
+    // fallback TextStyle (double yellow underline and a monospace font).
+    textStyle: const TextStyle(
+      inherit: false,
+      fontFamily: 'PlusJakartaSans',
+      color: DeskColors.launchInk,
+      decoration: TextDecoration.none,
+    ),
+    child: Stack(
+      fit: StackFit.expand,
+      children: [
+        const DecoratedBox(
+          key: Key('blue-launch-backdrop'),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                DeskColors.launchSurface,
+                Color(0xff1c4284),
+                Color(0xff10274e),
+              ],
+              stops: [0, .46, 1],
+            ),
+          ),
+        ),
+        const _LaunchHorizon(),
+        _lockup(context),
+      ],
+    ),
   );
 
   Widget _lockup(BuildContext context) => SafeArea(
@@ -88,13 +122,13 @@ class _DeskSplash extends StatelessWidget {
                   width: 80,
                   height: 80,
                   decoration: BoxDecoration(
-                    color: context.deskColor(DeskColors.launchTile),
+                    color: DeskColors.launchTile,
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.menu_book_rounded,
                     size: 36,
-                    color: context.deskColor(DeskColors.launchInk),
+                    color: DeskColors.launchBook,
                   ),
                 ),
               ),
@@ -131,7 +165,7 @@ class _DeskSplash extends StatelessWidget {
                         style: deskType(
                           context,
                           13,
-                          color: DeskColors.launchInk,
+                          color: DeskColors.launchLabel,
                           height: 1.5,
                         ),
                       ),
@@ -155,18 +189,18 @@ class _LaunchHorizon extends StatelessWidget {
     child: Align(
       alignment: Alignment.topCenter,
       child: FractionallySizedBox(
-        heightFactor: .50,
+        heightFactor: .64,
         widthFactor: 1,
         child: ShaderMask(
           blendMode: BlendMode.dstIn,
           shaderCallback: (bounds) => const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Colors.white, Colors.white, Colors.transparent],
-            stops: [0, .23, .95],
+            colors: [Colors.transparent, Colors.white, Colors.transparent],
+            stops: [0, .28, 1],
           ).createShader(bounds),
           child: Opacity(
-            opacity: context.deskDark ? .85 : .63,
+            opacity: .46,
             child: Image.asset(
               'assets/art/launch-horizon.webp',
               fit: BoxFit.cover,

@@ -17,6 +17,8 @@ class HomePage extends StatelessWidget {
     required this.openTimetable,
     required this.openPlan,
     required this.openFinance,
+    required this.openClassNotes,
+    required this.newClassNote,
   });
 
   final StudyData data;
@@ -24,12 +26,15 @@ class HomePage extends StatelessWidget {
   final Workspace workspace;
   final ValueChanged<String> openAssistant;
   final VoidCallback openTimetable, openPlan, openFinance;
+  final VoidCallback openClassNotes, newClassNote;
 
   @override
   Widget build(BuildContext context) => DeskPage(
     clock: clock,
     children: [
       _DayHero(clock: clock),
+      const SizedBox(height: 12),
+      _ClassNotesShortcut(open: openClassNotes, create: newClassNote),
       const SizedBox(height: 12),
       _QuickCapture(open: openAssistant),
       const SizedBox(height: 18),
@@ -75,6 +80,52 @@ class HomePage extends StatelessWidget {
       const SizedBox(height: 18),
       _PinnedNotes(preferences: workspace.assistant),
     ],
+  );
+}
+
+class _ClassNotesShortcut extends StatelessWidget {
+  const _ClassNotesShortcut({required this.open, required this.create});
+  final VoidCallback open, create;
+
+  @override
+  Widget build(BuildContext context) => DeskCard(
+    color: blue.surface,
+    border: blue.surface,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const DeskGlyph(Icons.edit_note_outlined, tones: blue),
+            const SizedBox(width: 10),
+            const Expanded(
+              child: SectionTitle(
+                'Class notes',
+                'Your notebook on this device.',
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 7),
+        Wrap(
+          spacing: 5,
+          runSpacing: 4,
+          children: [
+            FilledButton.tonalIcon(
+              key: const Key('new-class-note'),
+              onPressed: create,
+              icon: const Icon(Icons.add_rounded, size: 17),
+              label: const Text('New note'),
+            ),
+            TextButton(
+              key: const Key('open-class-notes'),
+              onPressed: open,
+              child: const Text('My notes'),
+            ),
+          ],
+        ),
+      ],
+    ),
   );
 }
 

@@ -147,9 +147,9 @@
 
 /* The ASCII field is decorative. The workspace is interactive from frame one. */
 .launch-scene {
-  --scene-paper: #111723;
-  --scene-ink: #edf4ff;
-  --scene-label: #bacbe6;
+  --scene-paper: #12264d;
+  --scene-ink: #eff6ff;
+  --scene-label: #c7dcff;
   position: fixed;
   inset: 0;
   z-index: 20;
@@ -159,21 +159,16 @@
   isolation: isolate;
   pointer-events: none;
   color: var(--scene-ink);
-  background: var(--scene-paper);
+  background: linear-gradient(180deg, var(--scene-paper), #1c4284 46%, #10274e);
   animation: welcome-out 1.36s linear both;
-}
-[data-theme='light'] .launch-scene {
-  --scene-paper: #f7f9fe;
-  --scene-ink: #172944;
-  --scene-label: #536781;
 }
 .launch-scene .launch-art {
   inset: 0 0 auto;
   z-index: -1;
   width: 100%;
-  height: clamp(220px, 53%, 470px);
-  background: linear-gradient(180deg, #d4e7ff, #7196ee 41%, #263e7a 79%);
-  mask-image: linear-gradient(180deg, #000 4%, #000 36%, #000a 66%, transparent 100%);
+  height: 64%;
+  opacity: .46;
+  mask-image: linear-gradient(180deg, transparent, #000 28%, transparent);
 }
 .launch-scene .launch-art img { object-fit: cover; object-position: center top; }
 .launch-lockup {
@@ -195,6 +190,7 @@
   background: linear-gradient(145deg, #f1f7ff, #ccdefc);
   box-shadow: 0 10px 33px #264e8f20, inset 0 0 0 1px #ffffffa1;
 }
+.launch-name, .launch-label { text-decoration: none; }
 .launch-name { font: 700 clamp(39px, 9vw, 69px)/1 var(--display); letter-spacing: -.072em; }
 .launch-label { color: var(--scene-label); font-size: 13px; font-weight: 700; letter-spacing: .04em; }
 @keyframes welcome-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }

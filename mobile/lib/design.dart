@@ -10,9 +10,11 @@ abstract final class DeskColors {
   static const muted = PersonalAppColors.inkMuted;
   static const paper = PersonalAppColors.canvasWhite;
   // Match Android's studydesk_launch_surface for a continuous first frame.
-  static const launchSurface = Color(0xfff7f9fe);
-  static const launchTile = Color(0xffe4efff);
-  static const launchInk = Color(0xff243d6b);
+  static const launchSurface = Color(0xff12264d);
+  static const launchTile = Color(0xffdceaff);
+  static const launchBook = Color(0xff243d6b);
+  static const launchInk = Color(0xffeff6ff);
+  static const launchLabel = Color(0xffc7dcff);
   static const brand = Color(0xff865b10);
   static const softPaper = Color(0xfffffcf3);
   static const line = Color(0xffeee6d6);
@@ -51,9 +53,6 @@ final _nightPalette = <Color, Color>{
   DeskColors.paper: PersonalAppColors.nightCanvas,
   DeskColors.white: PersonalAppColors.nightSurface,
   DeskColors.line: PersonalAppColors.nightLine,
-  DeskColors.launchSurface: PersonalAppColors.nightCanvas,
-  DeskColors.launchTile: const Color(0xff253451),
-  DeskColors.launchInk: const Color(0xffe4efff),
   DeskColors.brand: const Color(0xffffd874),
   DeskColors.softPaper: const Color(0xff25221d),
   DeskColors.gold: const Color(0xff40351f),

@@ -8,6 +8,7 @@ import '../study_files.dart';
 import '../ui/desk_motion.dart';
 import 'personal_documents_page.dart';
 import 'study_guide_sheet.dart';
+import 'study_sources_page.dart';
 import 'worked_practice_page.dart';
 
 class MaterialsPage extends StatefulWidget {
@@ -143,6 +144,34 @@ class _MaterialsPageState extends State<MaterialsPage> {
           icon: Icons.folder_open_outlined,
           background: green.surface,
           accent: green.ink,
+        ),
+        const SizedBox(height: 12),
+        DeskCard(
+          color: blue.surface,
+          border: blue.surface,
+          padding: EdgeInsets.zero,
+          child: ListTile(
+            key: const Key('study-sources-entry'),
+            leading: const DeskGlyph(Icons.menu_book_outlined, tones: blue),
+            title: Text(
+              'Source library',
+              style: deskType(context, 14, weight: FontWeight.w800),
+            ),
+            subtitle: const Text(
+              'Find the handout, guide or worksheet by course',
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) => StudySourcesPage(
+                  data: widget.data,
+                  clock: widget.clock,
+                  documents: widget.documents,
+                  openCoach: widget.openCoach,
+                ),
+              ),
+            ),
+          ),
         ),
         if (widget.documents case final library?) ...[
           const SizedBox(height: 12),
@@ -398,7 +427,7 @@ class _FolderCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 5),
               child: DeskCard(
-                color: DeskColors.launchSurface,
+                color: DeskColors.softPaper,
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
                 onTap: () =>
                     item.open(context, practice: _practiceFor(item.guide)),

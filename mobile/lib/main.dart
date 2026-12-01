@@ -13,6 +13,7 @@ import 'design.dart';
 import 'documents/personal_documents.dart';
 import 'pages/assistant_page.dart';
 import 'pages/campus_events_page.dart';
+import 'pages/class_notes_page.dart';
 import 'pages/home_page.dart';
 import 'pages/materials_page.dart';
 import 'pages/plan_page.dart';
@@ -203,7 +204,12 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
     if (reminders == null) return;
     final opened = await reminders.takeOpenedReminder();
     if (opened == null || !mounted) return;
-    Navigator.of(context).popUntil((route) => route.isFirst);
+    // A reminder may open while a class note has unsaved edits. Keep any
+    // guarded editor underneath the reminder rather than dropping the draft.
+    Navigator.of(context).popUntil(
+      (route) =>
+          route.isFirst || route.popDisposition == RoutePopDisposition.doNotPop,
+    );
     setState(() {
       _tab = opened.event == null ? PersonalTab.plan : PersonalTab.settings;
       if (opened.event == null) _planSection = _PlanSection.timetable;
@@ -238,6 +244,7 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
         openFolder: _openFolder,
         reminders: reminders,
         confirmedDay: occurrence.campusDay,
+        takeNotes: _newClassNote,
       ),
     );
   }
@@ -297,6 +304,38 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
       _planSection = section;
       _tab = PersonalTab.plan;
     });
+  }
+
+  void _openClassNotes() {
+    _unfocus();
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => ClassNotesPage(
+          notes: widget.workspace.classNotes,
+          courses: widget.data.courses,
+          now: widget.now,
+          use24Hour: widget.workspace.use24Hour,
+        ),
+      ),
+    );
+  }
+
+  void _newClassNote([String? course]) {
+    _unfocus();
+    final current = widget.data.upcoming(CampusClock.at(widget.now()));
+    unawaited(
+      openClassNote(
+        context,
+        notes: widget.workspace.classNotes,
+        courses: widget.data.courses,
+        now: widget.now,
+        use24Hour: widget.workspace.use24Hour,
+        course:
+            course ??
+            (current?.inProgress == true ? current?.session.code : null) ??
+            '',
+      ),
+    );
   }
 
   void _openCoach([String? source]) => Navigator.of(context).push<void>(
@@ -418,6 +457,7 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
                     workspace: widget.workspace,
                     openFolder: _openFolder,
                     reminders: widget.reminders,
+                    takeNotes: _newClassNote,
                   )
                 : PlanPage(
                     data: widget.data,
@@ -441,6 +481,8 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
       openTimetable: () => _openPlan(_PlanSection.timetable),
       openPlan: () => _openPlan(_PlanSection.checklist),
       openFinance: () => _openFolder('FN200'),
+      openClassNotes: _openClassNotes,
+      newClassNote: _newClassNote,
     ),
     PersonalTab.plan => _plan(),
     PersonalTab.materials => MaterialsPage(

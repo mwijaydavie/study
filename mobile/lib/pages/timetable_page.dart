@@ -16,12 +16,14 @@ class TimetablePage extends StatefulWidget {
     required this.workspace,
     required this.openFolder,
     this.reminders,
+    this.takeNotes,
   });
   final StudyData data;
   final CampusClock clock;
   final Workspace workspace;
   final ValueChanged<String> openFolder;
   final ReminderController? reminders;
+  final ValueChanged<String>? takeNotes;
 
   @override
   State<TimetablePage> createState() => _TimetablePageState();
@@ -54,6 +56,7 @@ class _TimetablePageState extends State<TimetablePage> {
     workspace: workspace,
     openFolder: widget.openFolder,
     reminders: widget.reminders,
+    takeNotes: widget.takeNotes,
   );
 
   @override
@@ -704,6 +707,7 @@ Future<void> showTimetableSession(
   required ValueChanged<String> openFolder,
   ReminderController? reminders,
   DateTime? confirmedDay,
+  ValueChanged<String>? takeNotes,
 }) {
   final course = data.courses[session.code];
   final when =
@@ -766,16 +770,29 @@ Future<void> showTimetableSession(
           ),
         ),
         const SizedBox(height: 7),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: TextButton.icon(
-            onPressed: () {
-              Navigator.of(context).pop();
-              openFolder(course.code);
-            },
-            icon: const Icon(Icons.folder_open_outlined, size: 17),
-            label: const Text('Open course folder'),
-          ),
+        Wrap(
+          spacing: 5,
+          runSpacing: 4,
+          children: [
+            if (takeNotes != null)
+              FilledButton.tonalIcon(
+                key: const Key('take-notes-from-class'),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  takeNotes(course.code);
+                },
+                icon: const Icon(Icons.edit_note_outlined, size: 17),
+                label: const Text('Take class notes'),
+              ),
+            TextButton.icon(
+              onPressed: () {
+                Navigator.of(context).pop();
+                openFolder(course.code);
+              },
+              icon: const Icon(Icons.folder_open_outlined, size: 17),
+              label: const Text('Open course folder'),
+            ),
+          ],
         ),
       ],
     ],

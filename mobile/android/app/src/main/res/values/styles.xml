@@ -5,8 +5,8 @@
         <item name="android:forceDarkAllowed">false</item>
         <item name="android:statusBarColor">@color/studydesk_launch_surface</item>
         <item name="android:navigationBarColor">@color/studydesk_launch_surface</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 
     <style name="LaunchTheme" parent="@style/StudyDeskWindow">

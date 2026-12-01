@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'coach/assistant_preferences.dart';
 import 'coach/study_journal.dart';
+import 'notes/class_notes.dart';
 import 'study_data.dart';
 
 /// Personal settings, checklist and a local study log never change the bundled
@@ -12,7 +13,8 @@ import 'study_data.dart';
 class Workspace extends ChangeNotifier {
   Workspace(this._preferences)
     : studyJournal = StudyJournal(_preferences),
-      assistant = AssistantPreferences(_preferences) {
+      assistant = AssistantPreferences(_preferences),
+      classNotes = ClassNotes(_preferences) {
     final settings = _read(_settingsKey);
     use24Hour = settings['use24Hour'] != false;
     _themeMode = switch (settings['appearance']) {
@@ -36,6 +38,7 @@ class Workspace extends ChangeNotifier {
   final SharedPreferences? _preferences;
   final StudyJournal studyJournal;
   final AssistantPreferences assistant;
+  final ClassNotes classNotes;
   bool _disposed = false;
   bool canSave = false;
   bool use24Hour = true;
@@ -133,6 +136,7 @@ class Workspace extends ChangeNotifier {
     _disposed = true;
     studyJournal.dispose();
     assistant.dispose();
+    classNotes.dispose();
     super.dispose();
   }
 }
