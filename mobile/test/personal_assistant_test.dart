@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:studydesk/coach/assistant_preferences.dart';
 import 'package:studydesk/coach/desk_answers.dart';
 import 'package:studydesk/coach/knowledge_search.dart';
+import 'package:studydesk/coach/worked_practice.dart';
 import 'package:studydesk/design.dart';
 import 'package:studydesk/main.dart';
 import 'package:studydesk/pages/practice_quiz_page.dart';
@@ -142,6 +143,59 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
+
+  test(
+    'the worksheet picker recognizes only supported packs and question numbers',
+    () {
+      final packs = data.workedPractice;
+      expect(packs[financePracticeId]?.questions, hasLength(35));
+      expect(packs[simplexPracticeId]?.questions, hasLength(6));
+      final item = findWorkedQuestion(packs, 'TVM Q13')?.item;
+      expect(item?.prompt, contains('12,000,000'));
+      expect(item?.answer, contains('16,168,212.60'));
+      final bakery = findWorkedQuestion(packs, 'simplex question 1')?.item;
+      expect(bakery?.steps.where((s) => s.table.isNotEmpty), hasLength(3));
+      expect(findWorkedQuestion(packs, 'TVM Q36'), isNull);
+      expect(
+        findWorkedQuestion(packs, 'What should I revise for TVM Q13?'),
+        isNull,
+      );
+    },
+  );
+
+  testWidgets('AI worksheet opens the full question first at 320px', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 740);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    final workspace = Workspace(null);
+    addTearDown(workspace.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: deskTheme(),
+        builder: staticDeskMotion,
+        home: DeskHome(data: data, workspace: workspace, now: () => now),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const Key('nav-ai')));
+    await tester.enterText(find.byKey(const Key('assistant-input')), 'TVM Q13');
+    await _tap(tester, find.byKey(const Key('assistant-send')));
+    await _tap(tester, find.byKey(const Key('assistant-worked-match')));
+    expect(
+      find.textContaining('TZS 12,000,000', findRichText: true),
+      findsWidgets,
+    );
+    expect(find.text('Match the rate and the periods'), findsNothing);
+    await _tap(tester, find.byKey(const Key('reveal-worked-solution')));
+    expect(find.text('Match the rate and the periods'), findsOneWidget);
+    await _tap(tester, find.byTooltip('Next question'));
+    expect(find.text('Match the rate and the periods'), findsNothing);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 
   test(
     'tone and explicit pins persist; turning memory off blocks new notes',

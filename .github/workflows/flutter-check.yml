@@ -40,6 +40,7 @@ jobs:
         run: |
           npm ci
           npm run flutter:check
+          python3 scripts/generate-worked-practice.py --check
           npm test
           npm run build
       - uses: actions/setup-java@v4

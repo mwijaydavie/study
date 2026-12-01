@@ -16,9 +16,9 @@ class Workspace extends ChangeNotifier {
     final settings = _read(_settingsKey);
     use24Hour = settings['use24Hour'] != false;
     _themeMode = switch (settings['appearance']) {
-      'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
-      _ => ThemeMode.system,
+      'system' => ThemeMode.system,
+      _ => ThemeMode.light,
     };
     defaultView = settings['view'] == 'week'
         ? ScheduleView.week

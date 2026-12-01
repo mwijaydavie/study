@@ -25,13 +25,5 @@
             android:strokeWidth="1.7"
             android:strokeLineCap="round"
             android:pathData="M33,42 L38,42 L43,44 M33,50 L38,50 L43,52" />
-        <path
-            android:name="checkmark"
-            android:strokeColor="@color/studydesk_launch_accent"
-            android:strokeWidth="2.5"
-            android:strokeLineJoin="round"
-            android:strokeLineCap="round"
-            android:trimPathEnd="0"
-            android:pathData="M53,47 L57,51 L64,43" />
     </group>
 </vector>

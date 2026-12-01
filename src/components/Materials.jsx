@@ -2,7 +2,11 @@ import { useState } from 'react';
 import { ArrowDownToLine, ArrowUpRight, BookOpen, FileText, Folder, FolderOpen, Search, X } from 'lucide-react';
 import { courses } from '../schedule.js';
 import guides from '../data/guides.json';
+import practice from '../data/worked-practice.json';
+import WorkedPractice from './WorkedPractice.jsx';
 import { CourseIcon, downloads, Modal } from './ui.jsx';
+
+const workbook = (id, meta) => ({ workbook: id, label: practice[id].title, meta });
 
 const folders = [
   { id: 'IS274', title: 'Object-Oriented Analysis and Design', description: 'Start with software development, requirements and UML.', items: [
@@ -26,12 +30,17 @@ const folders = [
     { href: downloads.planner, label: 'BIT Year 2 study planner', meta: 'Editable Word document · DOCX' },
   ] },
   { id: 'FN200', ...courses.FN200, description: 'Finance decisions, financial instruments, risk and return, and the time value of money.', items: [
+    workbook('tvm-questions', '35 questions · reveal each worked solution'),
     { guide: 'finance-function', label: 'The finance function', meta: 'Study guide · decisions, liquidity and agency' },
     { guide: 'finance-instruments', label: 'Financial instruments', meta: 'Study guide · assets, liabilities and equity' },
     { guide: 'finance-risk-return', label: 'Risk and return analysis', meta: 'Study guide · probabilities, expected return and types of risk' },
     { guide: 'finance-tvm', label: 'Time value of money', meta: 'Study guide · compounding and discounting' },
   ] },
-  ...['CS243', 'IS237', 'ST119'].map((id) => ({ id, ...courses[id], description: courses[id].focus, items: [] })),
+  { id: 'ST119', ...courses.ST119, description: 'Formulate the model, add slack, and solve with Cj − Zj.', items: [
+    workbook('simplex-activities', 'Six student activities · full tableaux and solutions'),
+    { guide: 'simplex', label: 'Simplex method guide', meta: 'Study guide · how to choose a pivot' },
+  ] },
+  ...['CS243', 'IS237'].map((id) => ({ id, ...courses[id], description: courses[id].focus, items: [] })),
 ];
 const filters = [{ id: '', label: 'All folders' }, ...folders.map(({ id }) => ({ id, label: ({ networking: 'Networking', tools: 'Downloads', simplex: 'Simplex' })[id] ?? id }))];
 
@@ -45,23 +54,23 @@ function Guide({ guide, onClose }) {
 }
 
 function ResourceItem({ item, onOpen }) {
-  const { label, meta, href, guide } = item;
+  const { label, meta, href, guide, workbook } = item;
   const content = <><FileText className="resource-file" size={17} /><span><strong>{label}</strong><span>{meta}</span></span>{href ? <ArrowDownToLine size={17} aria-hidden="true" /> : <ArrowUpRight size={17} aria-hidden="true" />}</>;
-  return <li>{href ? <a className="resource-link" href={href} download>{content}</a> : <button className="resource-link" type="button" onClick={() => onOpen(guide)}>{content}</button>}</li>;
+  return <li>{href ? <a className="resource-link" href={href} download>{content}</a> : <button className="resource-link" type="button" onClick={() => onOpen(guide ?? workbook)}>{content}</button>}</li>;
 }
 
 export default function Materials({ selected, routeGuide }) {
   const [query, setQuery] = useState('');
-  const [openedGuide, setGuide] = useState(null);
-  const linkedGuide = routeGuide && folders.find(({ id }) => id === selected)?.items.some(({ guide }) => guide === routeGuide) && routeGuide;
-  const guide = linkedGuide || openedGuide;
-  function closeGuide() {
-    setGuide(null);
-    if (linkedGuide) window.location.replace(`#materials/${selected}`);
+  const [opened, setOpened] = useState(null);
+  const linked = routeGuide && folders.find(({ id }) => id === selected)?.items.some(({ guide, workbook }) => (guide ?? workbook) === routeGuide) && routeGuide;
+  const resource = linked || opened;
+  function closeResource() {
+    setOpened(null);
+    if (linked) window.location.replace(`#materials/${selected}`);
   }
   const needle = query.trim().toLowerCase();
   const visible = folders.filter(({ id, title, description, items }) => (!selected || id === selected) &&
-    [id, title, description, ...items.flatMap(({ label, meta, guide: key }) => [label, meta, key && guides[key]?.source, ...(guides[key]?.search ?? [])])].join(' ').toLowerCase().includes(needle));
+    [id, title, description, ...items.flatMap(({ label, meta, guide: key, workbook }) => [label, meta, guides[key]?.source, ...(guides[key]?.search ?? []), practice[workbook]?.source, ...new Set(practice[workbook]?.questions.map(({ topic }) => topic))])].join(' ').toLowerCase().includes(needle));
   return <>
     <section className="hero secondary-hero library-hero" aria-labelledby="page-title">
       <div className="hero-copy">
@@ -87,11 +96,13 @@ export default function Materials({ selected, routeGuide }) {
       {visible.length ? <div className="folder-grid" aria-live="polite">{visible.map(({ id, title, description, items }) => <article className="folder-card" key={id}>
         <div className="folder-intro"><CourseIcon code={id} /><div><p className="eyebrow">{id === 'networking' ? 'COURSE UNCONFIRMED' : id === 'tools' ? 'PRINT & EDIT' : id}</p><h3>{title}</h3></div></div>
         <p>{description}</p>
-        {items.length > 0 ? <ul className="resource-list">{items.map((item) => <ResourceItem key={item.label} item={item} onOpen={setGuide} />)}</ul> :
+        {items.length > 0 ? <ul className="resource-list">{items.map((item) => <ResourceItem key={item.label} item={item} onOpen={setOpened} />)}</ul> :
           <p className="empty-folder"><Folder size={16} /> No source material uploaded yet</p>}
       </article>)}</div> :
         <div className="library-empty" role="status"><Search size={26} /><h3>No matching folders</h3><p>Try a different topic or clear the search.</p><button className="button secondary" type="button" onClick={() => setQuery('')}>Clear search</button></div>}
     </section>
-    {guide && <Guide guide={guides[guide]} onClose={closeGuide} />}
+    {resource && (practice[resource]
+      ? <WorkedPractice key={resource} pack={practice[resource]} onClose={closeResource} />
+      : <Guide guide={guides[resource]} onClose={closeResource} />)}
   </>;
 }

@@ -79,7 +79,7 @@ class SettingsPage extends StatelessWidget {
           children: [
             const SectionTitle(
               'Appearance',
-              'Match your phone or choose a theme.',
+              'Light by default. Choose a different look anytime.',
             ),
             const SizedBox(height: 7),
             Wrap(
@@ -87,9 +87,9 @@ class SettingsPage extends StatelessWidget {
               runSpacing: 4,
               children: [
                 for (final (mode, label, icon) in const [
-                  (ThemeMode.system, 'System', Icons.brightness_auto_outlined),
                   (ThemeMode.light, 'Light', Icons.light_mode_outlined),
                   (ThemeMode.dark, 'Dark', Icons.dark_mode_outlined),
+                  (ThemeMode.system, 'System', Icons.brightness_auto_outlined),
                 ])
                   ChoiceChip(
                     key: ValueKey('appearance-${mode.name}'),

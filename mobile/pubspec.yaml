@@ -1,7 +1,7 @@
 name: studydesk
 publish_to: none
 description: Mwijay's offline-first personal StudyDesk for UAUT BIT Year 2.
-version: 0.8.0+8
+version: 0.9.0+9
 
 environment:
   sdk: '>=3.8.0 <4.0.0'
@@ -24,8 +24,10 @@ flutter:
     - assets/data/plan.json
     - assets/data/guides.json
     - assets/data/study-quiz.json
+    - assets/data/worked-practice.json
     - assets/art/app-mark.png
     - assets/art/planner.webp
+    - assets/art/launch-horizon.webp
     - assets/downloads/bit-year-2-timetable.pdf
     - assets/downloads/bit-year-2-study-planner.docx
     - assets/downloads/is274-ooad-revision.pptx

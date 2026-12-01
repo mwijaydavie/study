@@ -118,7 +118,7 @@ class _StudyDeskAppState extends State<StudyDeskApp> {
         title: 'StudyDesk · Mwijay',
         theme: _dayTheme,
         darkTheme: _nightTheme,
-        themeMode: _workspace?.themeMode ?? ThemeMode.system,
+        themeMode: _workspace?.themeMode ?? ThemeMode.light,
         themeAnimationDuration: Duration.zero,
         home: home,
       ),

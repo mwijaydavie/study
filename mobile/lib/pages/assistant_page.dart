@@ -5,10 +5,12 @@ import '../app/theme/personal_yellow_theme.dart';
 import '../coach/assistant_preferences.dart';
 import '../coach/desk_answers.dart';
 import '../coach/knowledge_search.dart';
+import '../coach/worked_practice.dart';
 import '../design.dart';
 import '../study_data.dart';
 import '../workspace.dart';
 import 'study_guide_sheet.dart';
+import 'worked_practice_page.dart';
 
 class AssistantPage extends StatefulWidget {
   const AssistantPage({
@@ -189,6 +191,52 @@ class _AssistantPageState extends State<AssistantPage> {
     );
   }
 
+  Widget _practiceTile(WorkedPractice pack, {WorkedQuestion? item}) => ListTile(
+    key: Key(
+      item == null
+          ? 'assistant-practice-${pack.code}'
+          : 'assistant-worked-match',
+    ),
+    contentPadding: EdgeInsets.zero,
+    leading: DeskGlyph(courseIcon(pack.code), tones: blue),
+    title: Text(
+      item == null ? pack.title : 'Q${item.number} · ${item.title}',
+      style: deskType(context, 13, weight: FontWeight.w800),
+    ),
+    subtitle: Text(
+      item == null
+          ? '${pack.questions.length} questions · worked solutions'
+          : '${pack.source} · ${item.pageLabel}',
+      style: deskType(context, 11, color: DeskColors.muted),
+    ),
+    trailing: const Icon(Icons.chevron_right_rounded),
+    onTap: () => openWorkedPractice(context, pack, number: item?.number),
+  );
+
+  Widget _practiceShelf() => DeskCard(
+    color: blue.surface,
+    border: blue.surface,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        MetaLabel(Icons.edit_note_rounded, 'YOUR WORKSHEETS', color: blue.ink),
+        const SizedBox(height: 6),
+        Text(
+          'Try it, then check the steps',
+          style: deskType(context, 16, weight: FontWeight.w800),
+        ),
+        for (final id in [financePracticeId, simplexPracticeId])
+          if (widget.data.workedPractice[id] case final pack?)
+            _practiceTile(pack),
+        TextButton.icon(
+          onPressed: () => widget.openFolder('FN200'),
+          icon: const Icon(Icons.folder_open_outlined, size: 17),
+          label: const Text('Browse the four FN200 guides'),
+        ),
+      ],
+    ),
+  );
+
   Widget _capture(AssistantPreferences prefs) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -237,6 +285,10 @@ class _AssistantPageState extends State<AssistantPage> {
             builder: (context, _) {
               final now = widget.now();
               final intent = deskIntent(_query);
+              final worked = findWorkedQuestion(
+                widget.data.workedPractice,
+                _query,
+              );
               final matches =
                   intent == DeskIntent.unknown || intent == DeskIntent.risk
                   ? searchStudyGuides(widget.data, _query)
@@ -244,13 +296,15 @@ class _AssistantPageState extends State<AssistantPage> {
               return DeskPage(
                 clock: CampusClock.at(now),
                 children: [
-                  const DeskHero(
-                    title: 'Ask your desk',
-                    caption: 'OFFLINE STUDY COACH',
+                  DeskHero(
+                    title: 'Tujisome, Mwijay.',
+                    caption: 'YOUR OFFLINE STUDY COACH',
                     subtitle:
-                        'Look up your timetable or review a worked example from your bundled notes. No internet or AI account needed.',
-                    meta: 'On this device · EAT',
+                        'Find a class, look up a concept, or work through a question from your notes.',
+                    meta: 'Bundled guides · No internet needed',
                     icon: Icons.auto_awesome_rounded,
+                    background: blue.surface,
+                    accent: blue.ink,
                   ),
                   const SizedBox(height: 12),
                   SolarGlass(
@@ -272,7 +326,7 @@ class _AssistantPageState extends State<AssistantPage> {
                           onSubmitted: _run,
                           decoration: InputDecoration(
                             labelText: 'Topic, class lookup or private note',
-                            hintText: 'Try “PV formula” or “ratiba ya leo”',
+                            hintText: 'Try “TVM Q13” or “ratiba ya leo”',
                             filled: true,
                             fillColor: context.deskColor(DeskColors.white),
                             border: const OutlineInputBorder(),
@@ -306,12 +360,23 @@ class _AssistantPageState extends State<AssistantPage> {
                   ),
                   if (_query.isNotEmpty) ...[
                     const SizedBox(height: 10),
-                    if (matches.isEmpty) _deviceAnswer(intent, now),
-                    for (final match in matches) ...[
-                      _knowledgeCard(match),
-                      const SizedBox(height: 7),
+                    if (worked != null)
+                      DeskCard(
+                        child: _practiceTile(worked.pack, item: worked.item),
+                      )
+                    else ...[
+                      if (matches.isEmpty) _deviceAnswer(intent, now),
+                      for (final match in matches) ...[
+                        _knowledgeCard(match),
+                        const SizedBox(height: 7),
+                      ],
+                      if (intent == DeskIntent.unknown) _capture(prefs),
                     ],
-                    if (intent == DeskIntent.unknown) _capture(prefs),
+                  ],
+                  if (_query.isEmpty &&
+                      widget.data.workedPractice.isNotEmpty) ...[
+                    const SizedBox(height: 11),
+                    _practiceShelf(),
                   ],
                   const SizedBox(height: 16),
                   const SectionTitle(

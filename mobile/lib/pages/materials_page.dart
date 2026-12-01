@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../coach/worked_practice.dart';
 import '../design.dart';
 import '../documents/personal_documents.dart';
 import '../study_data.dart';
@@ -7,6 +8,7 @@ import '../study_files.dart';
 import '../ui/desk_motion.dart';
 import 'personal_documents_page.dart';
 import 'study_guide_sheet.dart';
+import 'worked_practice_page.dart';
 
 class MaterialsPage extends StatefulWidget {
   const MaterialsPage({
@@ -56,8 +58,15 @@ class _MaterialsPageState extends State<MaterialsPage> {
         if (data.guides['sql'] case final guide?) _Resource.guide(guide),
       ],
       'FN200': [
+        if (data.workedPractice[financePracticeId] case final pack?)
+          _Resource.workbook(pack),
         for (final key in financeGuideKeys)
           if (data.guides[key] case final guide?) _Resource.guide(guide),
+      ],
+      'ST119': [
+        if (data.workedPractice[simplexPracticeId] case final pack?)
+          _Resource.workbook(pack),
+        if (data.guides['simplex'] case final guide?) _Resource.guide(guide),
       ],
     };
     return [
@@ -455,20 +464,31 @@ class _FolderCard extends StatelessWidget {
 }
 
 class _Resource {
-  const _Resource.guide(this.guide) : file = null;
-  const _Resource.file(this.file) : guide = null;
+  const _Resource.guide(this.guide) : file = null, pack = null;
+  const _Resource.file(this.file) : guide = null, pack = null;
+  const _Resource.workbook(this.pack) : file = null, guide = null;
   final StudyGuide? guide;
   final StudyFile? file;
 
-  String get title => guide?.title ?? file!.title;
-  String get description =>
-      guide == null ? file!.description : 'Study guide · ${guide!.source}';
+  final WorkedPractice? pack;
+
+  String get title => pack?.title ?? guide?.title ?? file!.title;
+  String get description => switch ((pack, guide)) {
+    (final workbook?, _) =>
+      '${workbook.questions.length} questions · worked solutions · ${workbook.source}',
+    (_, final notes?) => 'Study guide · ${notes.source}',
+    _ => file!.description,
+  };
 
   void open(BuildContext context, {VoidCallback? practice}) {
     FocusManager.instance.primaryFocus?.unfocus();
     final document = file;
     if (document != null) {
       document.share(context);
+      return;
+    }
+    if (pack case final workbook?) {
+      openWorkedPractice(context, workbook);
       return;
     }
     showStudyGuide(context, guide!, practice: practice);

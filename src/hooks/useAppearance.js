@@ -20,7 +20,7 @@ function readTheme() {
     const saved = localStorage.getItem(themeKey);
     if (themes.includes(saved)) return saved;
   } catch { /* The installed app still works when storage is blocked. */ }
-  return 'dark';
+  return 'light';
 }
 
 export function useAppearance() {

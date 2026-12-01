@@ -5,6 +5,7 @@ import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import '@fontsource-variable/space-grotesk/wght.css';
 import './styles.css';
 import './studio.css';
+import './worked-practice.css';
 import { courses, eatClock } from './schedule.js';
 import { useOffline } from './hooks/useOffline.js';
 import { useAppearance, useMedia } from './hooks/useAppearance.js';

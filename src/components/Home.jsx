@@ -1,6 +1,6 @@
 import {
   ArrowDownToLine, ArrowRight, ArrowUpRight, BookOpen, CalendarDays,
-  Clock3, FolderOpen, ListChecks, MapPin, Sparkles,
+  Calculator, Clock3, FolderOpen, ListChecks, MapPin, Sparkles,
 } from 'lucide-react';
 import guides from '../data/guides.json';
 import plan from '../data/plan.json';
@@ -76,8 +76,8 @@ export default function Home({ clock, still }) {
             <span className="desk-code">FN200</span>
           </div>
           <h3>Time value of money</h3>
-          <p className="focus-copy">Work through future value, monthly compounding, and discounting.</p>
-          <a className="desk-link focus-link" href="#materials/FN200/finance-tvm">Read guide <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <p className="focus-copy">Practice for FN200, from simple interest and monthly compounding to annuities.</p>
+          <a className="desk-link focus-link" href="#materials/FN200/tvm-questions">Open 35 TVM questions <ArrowUpRight size={16} aria-hidden="true" /></a>
         </article>
       </div>
     </section>
@@ -89,6 +89,7 @@ export default function Home({ clock, still }) {
       <div className="desk-shortcut-grid">
         <a className="shortcut" href="#plan"><span className="square-icon tone-violet"><ListChecks size={19} aria-hidden="true" /></span><span><strong>Study plan</strong><small>{plan.length} weekly study blocks</small></span><ArrowUpRight size={17} aria-hidden="true" /></a>
         <a className="shortcut" href="#materials"><span className="square-icon tone-green"><FolderOpen size={19} aria-hidden="true" /></span><span><strong>Course library</strong><small>{guideCount} bundled guides</small></span><ArrowUpRight size={17} aria-hidden="true" /></a>
+        <a className="shortcut" href="#materials/ST119/simplex-activities"><span className="square-icon tone-peach"><Calculator size={19} aria-hidden="true" /></span><span><strong>Simplex activities</strong><small>6 step-by-step solutions</small></span><ArrowUpRight size={17} aria-hidden="true" /></a>
         <a className="shortcut" href={downloads.print} download><span className="square-icon tone-blue"><CalendarDays size={19} aria-hidden="true" /></span><span><strong>Printable timetable</strong><small>Weekly draft · PDF</small></span><ArrowDownToLine size={17} aria-hidden="true" /></a>
       </div>
     </section>

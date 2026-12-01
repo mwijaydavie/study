@@ -25,14 +25,15 @@ The installed app opens from its cached release first, even on a poor connection
 
 ## Web appearance and motion
 
-The web edition opens on Home. The welcome plays once per tab and does not delay study links or show on direct links to the timetable, plan, and guides. The **Appearance** button lets you choose Dark, Light or System on this device, or replay the welcome. Reduced motion disables the welcome and live effects; without WebGL2, Home uses the bundled static art. Both work offline once the app reports **Offline ready**.
+The web edition opens on Home. The welcome plays once per tab and does not delay study links or show on direct links to the timetable, plan, and guides. Light is the default. The **Appearance** button lets you keep Light, choose Dark or System, or replay the welcome. Reduced motion disables the welcome and live effects; without WebGL2, Home uses the bundled static art. Both work offline once the app reports **Offline ready**.
 
-Home uses the JavaScript + CSS **GradientASCII** and **Grainient** backgrounds from [React Bits by David Haz](https://github.com/DavidHDev/react-bits/tree/8252a56864a29d98e990b88e7c45bb0ddb81a124), integrated in `src/components/effects/` with capped frame rates and static fallbacks. See the [React Bits license](public/licenses/react-bits.txt) and font notices in `public/licenses/`. The still backdrops in `public/art/desk-*.webp` can be regenerated with `python scripts/generate-desk-backdrops.py` (Pillow and DejaVu Sans Mono). The Flutter app uses its own launch screen and appearance settings.
+The ice-blue welcome and Home use **GradientASCII** (JavaScript + CSS), and the Home revision card uses **Grainient**. Both are from [React Bits by David Haz](https://github.com/DavidHDev/react-bits/tree/8252a56864a29d98e990b88e7c45bb0ddb81a124) and integrated in `src/components/effects/` with capped frame rates and static fallbacks. See the [React Bits license](public/licenses/react-bits.txt) and font notices in `public/licenses/`. The still backdrops in `public/art/desk-*.webp` can be regenerated with `python scripts/generate-desk-backdrops.py` (Pillow and DejaVu Sans Mono). The Flutter app uses the bundled still artwork and its own appearance settings.
 
 ## Update the semester or study kit
 
 - `src/data/semester.json` is the source for official times, names and venues. Update it only from the applicable BIT Year 2 revision and update the source fields and tests together.
 - `src/data/plan.json` and `src/data/guides.json` contain suggested self-study and guides, separate from the official class hours.
+- **Materials → FN200** has 35 TVM calculations; **ST119** has six Simplex activities with every tableau and a separate solution reveal. The curated data is produced by `python3 scripts/generate-worked-practice.py`, then synced to Flutter. Both originals stay in ignored `source/` folders.
 - `public/downloads/` contains the three original, generated study aids. After timetable or study-plan changes, regenerate and rebuild:
 
   ```sh
@@ -41,7 +42,7 @@ Home uses the JavaScript + CSS **GradientASCII** and **Grainient** backgrounds f
   npm run build
   ```
 
-- To recreate the locally organized original PDFs and private ZIP, run `python scripts/import-materials.py '/path/to/uploads'`. This copies the five required PDFs and any available FN200 handouts into their module subfolders. Original handouts and the private ZIP are not tracked or bundled in the website.
+- To recreate the locally organized original PDFs and private ZIP, run `python scripts/import-materials.py '/path/to/uploads'`. This copies the five required PDFs and any available FN200 handouts and the two practice worksheets into their module subfolders. Original handouts and the private ZIP are not tracked or bundled in the website.
 
 ## Mwijay’s personal Flutter app
 

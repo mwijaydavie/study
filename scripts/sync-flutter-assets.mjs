@@ -7,6 +7,8 @@ const assets = new Map([
   ['src/data/plan.json', 'data/plan.json'],
   ['src/data/guides.json', 'data/guides.json'],
   ['src/data/study-quiz.json', 'data/study-quiz.json'],
+  ['src/data/worked-practice.json', 'data/worked-practice.json'],
+  ['public/art/desk-horizon.webp', 'art/launch-horizon.webp'],
   ['public/art/planner.webp', 'art/planner.webp'],
   ['public/icons/icon-192.png', 'art/app-mark.png'],
   ['public/downloads/bit-year-2-timetable.pdf', 'downloads/bit-year-2-timetable.pdf'],

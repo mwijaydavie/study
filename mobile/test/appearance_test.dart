@@ -29,7 +29,7 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       final original = Workspace(prefs);
       addTearDown(original.dispose);
-      expect(original.themeMode, ThemeMode.system);
+      expect(original.themeMode, ThemeMode.light);
       await original.setThemeMode(ThemeMode.dark);
       final next = Workspace(prefs);
       addTearDown(next.dispose);
@@ -94,7 +94,7 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       tester.platformDispatcher.accessibilityFeaturesTestValue =
           const FakeAccessibilityFeatures(disableAnimations: true);
-      tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+      tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
       addTearDown(
         tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
       );
@@ -125,6 +125,9 @@ void main() {
       expect(theme(), Brightness.dark);
       await tap(const Key('nav-settings'));
       await tap(const Key('appearance-system'));
+      expect(theme(), Brightness.dark);
+      tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+      await tester.pumpAndSettle();
       expect(theme(), Brightness.light);
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
       await tester.pumpAndSettle();

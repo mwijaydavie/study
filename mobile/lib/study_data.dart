@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import 'coach/practice_quiz.dart';
+import 'coach/worked_practice.dart';
 
 const financeGuideKeys = [
   'finance-function',
@@ -248,6 +249,7 @@ class StudyData {
     required this.blocks,
     required this.guides,
     required this.practiceQuiz,
+    required this.workedPractice,
   });
 
   static Future<PracticeQuizBank?> _loadOptionalQuiz(AssetBundle bundle) async {
@@ -261,6 +263,7 @@ class StudyData {
 
   static Future<StudyData> load(AssetBundle bundle) async {
     final quiz = _loadOptionalQuiz(bundle);
+    final exercises = WorkedPractice.load(bundle);
     final files = await Future.wait([
       bundle.loadString('assets/data/semester.json'),
       bundle.loadString('assets/data/plan.json'),
@@ -304,6 +307,7 @@ class StudyData {
         ),
       ),
       practiceQuiz: await quiz,
+      workedPractice: await exercises,
     );
   }
 
@@ -317,6 +321,7 @@ class StudyData {
   final List<StudyBlock> blocks;
   final Map<String, StudyGuide> guides;
   final PracticeQuizBank? practiceQuiz;
+  final Map<String, WorkedPractice> workedPractice;
 
   String get termLabel => '$term · $year';
   String titleFor(Session session) =>
