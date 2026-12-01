@@ -16,6 +16,7 @@ import 'support/static_desk_motion.dart';
 
 Future<void> _tap(WidgetTester tester, Finder target) async {
   await Scrollable.ensureVisible(tester.element(target), alignment: .15);
+  await tester.pumpAndSettle();
   await tester.tap(target);
   await tester.pumpAndSettle();
 }

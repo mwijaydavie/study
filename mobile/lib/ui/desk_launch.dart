@@ -121,6 +121,7 @@ class _DeskSplash extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Semantics(
+                      key: const Key('opening-workspace'),
                       liveRegion: true,
                       child: Text(
                         failed
