@@ -1,6 +1,6 @@
 # StudyDesk for Mwijay · Flutter personal app
 
-A separate, personal app for UAUT BIT Year 2. The workspace opens on **Home**, with light and dark palettes and a gold accent. **Plan** contains the timetable and weekly study checklist, **Materials** contains the library, and **Settings** contains device preferences. A detached AI orb opens the offline assistant. The timetable, guides and three generated study files are bundled, so they need no connection, web preview, or sign-in. Day/Week, checklist rollover, class reminders and Campus events use Dar es Salaam time (EAT / UTC+3), not the phone’s configured time zone. Android has opt-in local notifications, an optional Calendar handoff, a private **Materials → My files** library, and spoken welcomes.
+A separate, personal app for UAUT BIT Year 2. The workspace opens on **Home**, with a blue palette in both Light and Dark. **Plan** contains the timetable and weekly study checklist, **Materials** contains the library, and **Settings** contains device preferences. A detached AI orb opens the offline assistant. The timetable, guides and three generated study files are bundled, so they need no connection, web preview, or sign-in. Day/Week, checklist rollover, class reminders and Campus events use Dar es Salaam time (EAT / UTC+3), not the phone’s configured time zone. Android has opt-in local notifications, an optional Calendar handoff, a private **Materials → My files** library, and spoken welcomes.
 
 ## Build and run
 
@@ -50,7 +50,7 @@ If Mwijay approves a **public test download**, a manual run on a non-`main` bran
 
 ### Keep updates compatible before storing real documents
 
-A GitHub-hosted runner's default debug key can change on each run. Android will reject an in-place update signed with a different key. If this is only a first smoke install, use dummy data. Before depending on updates, keep `tz.altraware.studydesk`, use the **same signing key**, and increase the build number (`+7` for Solar Home and the new FN200 guide) for future versions. Back up your originals outside StudyDesk; reinstalling is not an update.
+A GitHub-hosted runner's default debug key can change on each run. Android will reject an in-place update signed with a different key. If this is only a first smoke install, use dummy data. Before depending on updates, keep `tz.altraware.studydesk`, use the **same signing key**, and increase the build number (`+11` for the full blue workspace) for future versions. Back up your originals outside StudyDesk; reinstalling is not an update.
 
 For stable personal **test** builds, choose one debug keystore (the same one that signed any build you need to update). If starting fresh, you can generate a test-only key locally, outside the repo:
 
@@ -63,6 +63,12 @@ base64 < "$HOME/studydesk-test.jks" | tr -d '\n' | gh secret set STUDYDESK_TEST_
 
 `android` is the conventional **debug** key password, not a release password. Set the secret from your own machine or GitHub repository settings and keep the private keystore backed up securely. Never commit it, send it in chat, or reuse a release key here. Only the manual main build uses the secret if configured. No CI key is configured by the source change. Compare the APK signing certificate fingerprints in the Actions log before installing an update.
 
+## Full blue workspace (`0.11.0+11`)
+
+The same blue family carries through the launch, launcher icon, Home, AI orb, dock, timetable, materials and forms. Light is still the default; saved Light, Dark and System choices are preserved. Small error and incorrect-answer states keep a distinct red tint. This theme change does not migrate or reset class notes, imported files, alarms or timetable data. Generated downloads and the original handouts keep their existing document designs.
+
+**Phone check:** Cold-start the new version; look for a blue-to-blue handoff on Home. Open the AI orb, then Plan → Week, Materials → Source library, and Home → My notes. Switch Dark and confirm the selected dock caption stays readable. Open an existing note or handout on a compatible same-signature upgrade; this test APK can still be signed differently from an older test install.
+
 ## Blue launch, Source library and Class notes (`0.10.0+10`)
 
 - The native starting window and Flutter loading screen stay blue from top to bottom in both system themes. The Flutter splash uses a Material text style without the fallback yellow double underline. Once ready, the workspace opens with the saved appearance, or Light if unset. There is no added launch delay.
@@ -73,7 +79,7 @@ base64 < "$HOME/studydesk-test.jks" | tr -d '\n' | gh secret set STUDYDESK_TEST_
 
 ## Light launch and worked practice (`0.9.0+9`)
 
-- **Settings → Appearance:** choose **System**, **Light** or **Dark**. Light is the default unless you have saved another choice. It is saved on the phone along with, but separately from, the time format and default Day/Week preference. In `0.9.0+9`, the native starting window followed the phone’s appearance (cool off-white or charcoal); the full-blue launch above supersedes that treatment. Flutter applies the saved override once local settings load. There is no added splash delay. The platform book mark has no gold stroke. Flutter uses a blue ASCII still while loading; the gold dock accent and optional spoken greetings remain in the workspace.
+- **Settings → Appearance:** choose **System**, **Light** or **Dark**. Light is the default unless you have saved another choice. It is saved on the phone along with, but separately from, the time format and default Day/Week preference. In `0.9.0+9`, the native starting window followed the phone’s appearance (cool off-white or charcoal); the full-blue launch above supersedes that treatment. Flutter applies the saved override once local settings load. There is no added splash delay. The platform book mark has no gold stroke. Flutter uses a blue ASCII still while loading; optional spoken greetings remain in the workspace. The older gold dock is superseded in `0.11.0+11`.
 - **Plan → Timetable:** same revised draft, sessions, venues, Day/Week views and EAT reference as before. No calendar feed or new official dates.
 - **AI orb:** try `ratiba ya leo`, `software myths ni nini?`, `PV formula`, `hub vs switch` or `simplex pivot`. The coach matches headings and common terms against curated guides, displays the source, and can open the guide or its practice. It cannot look up outside information, infer exam dates, solve arbitrary inputs or read **My files**. The worksheet shelf opens both packs, or enter `TVM Q13` / `Simplex Q1` to go straight to a question. Long-press still opens AI Settings for tone and optional manual pins.
 - **Materials:** Time Value of Money (FN200), Software Myths and Software Crisis (IS274), LAN/IP and subnetting, and the Simplex `Cj − Zj` example. **Practice this source** opens a targeted round in Study Coach. Study Coach also offers mixed rounds and preserves the existing EAT study journal. The 45 quiz questions have explanations and source pages. **Materials → FN200** also has 35 worked TVM questions; **Materials → ST119** has the six student activities with exact tableaux. The worked solutions are hidden until requested. The original handouts and notebook photo are not in the APK. Use **Materials → My files → Add file** to keep your own already-downloaded original on the phone.

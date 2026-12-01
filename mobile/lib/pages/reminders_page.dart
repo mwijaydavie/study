@@ -294,8 +294,8 @@ class ClassRemindersPage extends StatelessWidget {
               subtitle: 'Pick a class date and when to be notified.',
               meta: 'East Africa Time',
               icon: Icons.notifications_outlined,
-              background: violet.surface,
-              accent: violet.ink,
+              background: cobalt.surface,
+              accent: cobalt.ink,
             ),
             const SizedBox(height: 12),
             DeskCard(
@@ -440,11 +440,11 @@ class ClassRemindersPage extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             DeskCard(
-              color: gold.surface,
-              border: gold.surface,
+              color: cobalt.surface,
+              border: cobalt.surface,
               child: Text(
                 'These are ordinary notifications, not exact alarms. Battery settings, Do Not Disturb, force stop or reboot can affect delivery. A class notification is dropped if its start time has passed.',
-                style: deskType(context, 11.5, color: gold.ink, height: 1.45),
+                style: deskType(context, 11.5, color: cobalt.ink, height: 1.45),
               ),
             ),
           ],
@@ -493,7 +493,7 @@ class _PendingCard extends StatelessWidget {
               waitingForPermission
                   ? 'Not armed · waiting for permission'
                   : 'Target passed · delivery not confirmed',
-              style: deskType(context, 11, color: gold.ink),
+              style: deskType(context, 11, color: cobalt.ink),
             ),
           ),
         Wrap(

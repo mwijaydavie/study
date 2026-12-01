@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#faf8f3" />
+    <meta name="theme-color" content="#f2f7ff" />
     <meta name="description" content="StudyDesk: the UAUT BIT Year 2 class timetable, weekly study plan, and revision materials for Semester 1, 2026/27." />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="StudyDesk" />
@@ -21,9 +21,9 @@
       } catch {}
       const useLight = deskTheme === 'light' || (deskTheme === 'system' && !matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.dataset.theme = useLight ? 'light' : 'dark';
-      document.querySelector('meta[name="theme-color"]').content = useLight ? '#faf8f3' : '#111116';
+      document.querySelector('meta[name="theme-color"]').content = useLight ? '#f2f7ff' : '#0c1930';
     </script>
-    <style>html { background: #faf8f3; } html[data-theme='dark'] { background: #111116; }</style>
+    <style>html { background: #f2f7ff; } html[data-theme='dark'] { background: #0c1930; }</style>
   </head>
   <body>
     <div id="root"></div>

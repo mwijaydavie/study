@@ -256,11 +256,11 @@ class _PersonalDocumentsPageState extends State<PersonalDocumentsPage> {
             const SizedBox(height: 12),
             if (_problem case final message?) ...[
               DeskCard(
-                color: peach.surface,
-                border: peach.surface,
+                color: danger.surface,
+                border: danger.surface,
                 child: Text(
                   message,
-                  style: deskType(context, 12, color: peach.ink),
+                  style: deskType(context, 12, color: danger.ink),
                 ),
               ),
               const SizedBox(height: 8),

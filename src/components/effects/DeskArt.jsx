@@ -4,7 +4,7 @@ const GradientASCII = lazy(() => import('./GradientASCII.jsx'));
 const Grainient = lazy(() => import('./Grainient.jsx'));
 const sky = ['#203eac', '#758cdb', '#a9cbff', '#e3efff'];
 const launchSky = ['#223e97', '#587bea', '#91b6ff', '#e3f2ff'];
-const ember = ['#1b1622', '#332130', '#724450', '#bc7759', '#f5ba7b'];
+const blueGrain = ['#10213e', '#1b3b68', '#2c59a0', '#4f8cd9', '#93cfff'];
 
 class ArtBoundary extends Component {
   state = { failed: false };
@@ -35,7 +35,7 @@ export default function DeskArt({ variant, still = false, className = '' }) {
         glow={launch ? 0 : 0.19} depthOfField={launch ? 0 : 0.07} softness={0.58} flow={0.59} flicker={launch ? 0.035 : 0.11}
         speed={launch ? 0.32 : 0.45} scale={1.13} grain={0.064} variation={1.7} dpr={launch ? 1 : 1.2}
         intro={false} mouseInteraction={!launch} clickEffect="none" /> : <Grainient
-        className="desk-art-live" colors={ember} angle={53} flow={1.18} scale={1.3}
+        className="desk-art-live" colors={blueGrain} angle={53} flow={1.18} scale={1.3}
         softness={0.84} speed={0.44} silk={0.54} grainAmount={0.074} grainSize={1.5}
         grainAnimated={false} interactive={false} clickSwirl={false} intro={false} dpr={1} />}
     </Suspense></ArtBoundary>}

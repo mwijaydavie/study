@@ -3,6 +3,7 @@
     <style name="StudyDeskWindow" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">@color/studydesk_launch_surface</item>
         <item name="android:forceDarkAllowed">false</item>
+        <item name="android:colorAccent">@color/studydesk_control_accent</item>
         <item name="android:statusBarColor">@color/studydesk_launch_surface</item>
         <item name="android:navigationBarColor">@color/studydesk_launch_surface</item>
         <item name="android:windowLightStatusBar">false</item>

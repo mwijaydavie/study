@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'app/theme/personal_yellow_theme.dart';
+import 'app/theme/personal_blue_theme.dart';
 import 'campus/campus_calendar.dart';
 import 'campus/campus_events.dart';
 import 'core/widgets/personal_glass_nav_dock.dart';
@@ -390,7 +390,7 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
         pageBuilder: (context, _, _) => builder(context),
         transitionsBuilder: (context, animation, _, child) {
           if (MediaQuery.disableAnimationsOf(context)) return child;
-          final ease = animation.drive(CurveTween(curve: DeskMotion.solar));
+          final ease = animation.drive(CurveTween(curve: DeskMotion.easeOut));
           return FadeTransition(
             opacity: ease,
             child: SlideTransition(
@@ -521,7 +521,7 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
       value: deskSystemBars(context),
       child: ListenableBuilder(
         listenable: widget.workspace,
-        builder: (context, _) => AmbientSolarBackdrop(
+        builder: (context, _) => AmbientBlueBackdrop(
           child: Scaffold(
             extendBody: true,
             backgroundColor: Colors.transparent,
@@ -614,7 +614,7 @@ class _DeskHeader extends StatelessWidget {
                   MetaLabel(
                     Icons.check_circle_outline,
                     'OFFLINE READY',
-                    color: green.ink,
+                    color: sky.ink,
                     size: 8.5,
                   ),
                 ],
@@ -626,8 +626,8 @@ class _DeskHeader extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: Pill(
                   cohort.toUpperCase(),
-                  background: gold.surface,
-                  color: gold.ink,
+                  background: cobalt.surface,
+                  color: cobalt.ink,
                 ),
               ),
             ),

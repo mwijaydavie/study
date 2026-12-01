@@ -95,14 +95,14 @@ class _MaterialsPageState extends State<MaterialsPage> {
           'simplex',
           'Simplex practice',
           'Supplementary optimization notes in your lecturer’s tableau format.',
-          gold,
+          cobalt,
           [_Resource.guide(guide)],
         ),
       const _Folder(
         'tools',
         'Semester downloads',
         'A printable timetable and an editable planner.',
-        peach,
+        mist,
         [_Resource.file(timetableFile), _Resource.file(plannerFile)],
       ),
       for (final course in data.courses.values)
@@ -142,8 +142,8 @@ class _MaterialsPageState extends State<MaterialsPage> {
           subtitle: 'Course folders, short guides, and editable files.',
           meta: widget.data.termLabel,
           icon: Icons.folder_open_outlined,
-          background: green.surface,
-          accent: green.ink,
+          background: sky.surface,
+          accent: sky.ink,
         ),
         const SizedBox(height: 12),
         DeskCard(
@@ -256,9 +256,9 @@ class _MaterialsPageState extends State<MaterialsPage> {
                     labelStyle: deskType(
                       context,
                       11,
-                      color: entry.key == _filter ? green.ink : DeskColors.ink,
+                      color: entry.key == _filter ? sky.ink : DeskColors.ink,
                     ),
-                    selectedColor: context.deskColor(green.surface),
+                    selectedColor: context.deskColor(sky.surface),
                     backgroundColor: context.deskColor(DeskColors.white),
                     side: BorderSide(color: context.deskColor(DeskColors.line)),
                   ),
@@ -435,7 +435,7 @@ class _FolderCard extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.description_outlined,
-                      color: violet.ink,
+                      color: cobalt.ink,
                       size: 17,
                     ),
                     const SizedBox(width: 8),
@@ -468,7 +468,7 @@ class _FolderCard extends StatelessWidget {
                       item.file != null
                           ? Icons.ios_share_outlined
                           : Icons.north_east,
-                      color: context.deskColor(violet.ink),
+                      color: context.deskColor(cobalt.ink),
                       size: 16,
                     ),
                   ],

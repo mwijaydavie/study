@@ -4,11 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:studydesk/app/theme/personal_blue_theme.dart';
 import 'package:studydesk/design.dart';
 import 'package:studydesk/main.dart';
 import 'package:studydesk/study_data.dart';
 import 'package:studydesk/ui/desk_launch.dart';
 import 'package:studydesk/workspace.dart';
+
+import 'support/static_desk_motion.dart';
 
 const _settings = 'studydesk.native.settings.v1';
 
@@ -94,6 +97,57 @@ void main() {
       }
     },
   );
+
+  testWidgets('Home hero, dock and controls use blue in Light and Dark', (
+    tester,
+  ) async {
+    final workspace = Workspace(null);
+    addTearDown(workspace.dispose);
+    for (final brightness in Brightness.values) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: deskTheme(brightness: brightness),
+          builder: staticDeskMotion,
+          home: DeskHome(
+            data: data,
+            workspace: workspace,
+            now: () => DateTime.utc(2026, 11, 19, 5),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final hero = find.byKey(const Key('home-blue-hero'));
+      final colors =
+          (tester.widget<DecoratedBox>(hero).decoration as BoxDecoration)
+              .gradient!;
+      final home = find.byKey(const Key('nav-home'));
+      final pill = tester.widget<AnimatedContainer>(
+        find
+            .descendant(of: home, matching: find.byType(AnimatedContainer))
+            .first,
+      );
+      final selection = (pill.decoration as BoxDecoration).gradient!;
+      final context = tester.element(hero);
+      final theme = Theme.of(context);
+      expect(find.byType(AmbientBlueBackdrop), findsOneWidget);
+      expect(find.byKey(const Key('blue-orb-paint')), findsOneWidget);
+      for (final color in [
+        ...colors.colors,
+        ...selection.colors,
+        theme.scaffoldBackgroundColor,
+        theme.colorScheme.primary,
+      ]) {
+        expect(color.b, greaterThanOrEqualTo(color.g));
+        expect(color.g, greaterThanOrEqualTo(color.r));
+      }
+      final caption = tester.widget<Text>(
+        find.descendant(of: home, matching: find.text('Home')),
+      );
+      expect(caption.style?.color, PersonalAppColors.inkNavy);
+      expect(tester.takeException(), isNull);
+    }
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 
   testWidgets(
     'Settings changes the running theme and preserves navigation offline',

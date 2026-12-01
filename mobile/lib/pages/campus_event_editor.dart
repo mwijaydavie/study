@@ -359,11 +359,11 @@ class _CampusEventEditorState extends State<CampusEventEditor> {
                 if (_error case final message?) ...[
                   const SizedBox(height: 10),
                   DeskCard(
-                    color: peach.surface,
-                    border: peach.surface,
+                    color: danger.surface,
+                    border: danger.surface,
                     child: Text(
                       message,
-                      style: deskType(context, 12, color: peach.ink),
+                      style: deskType(context, 12, color: danger.ink),
                     ),
                   ),
                 ],

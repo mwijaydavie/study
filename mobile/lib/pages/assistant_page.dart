@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../app/theme/personal_yellow_theme.dart';
+import '../app/theme/personal_blue_theme.dart';
 import '../coach/assistant_preferences.dart';
 import '../coach/desk_answers.dart';
 import '../coach/knowledge_search.dart';
@@ -152,7 +152,7 @@ class _AssistantPageState extends State<AssistantPage> {
           MetaLabel(
             Icons.auto_stories_outlined,
             'FROM YOUR OFFLINE NOTES',
-            color: violet.ink,
+            color: cobalt.ink,
           ),
           const SizedBox(height: 7),
           Semantics(
@@ -274,7 +274,7 @@ class _AssistantPageState extends State<AssistantPage> {
           ),
         ],
       ),
-      body: AmbientSolarBackdrop(
+      body: AmbientBlueBackdrop(
         child: SafeArea(
           top: false,
           child: ListenableBuilder(
@@ -307,7 +307,7 @@ class _AssistantPageState extends State<AssistantPage> {
                     accent: blue.ink,
                   ),
                   const SizedBox(height: 12),
-                  SolarGlass(
+                  BlueGlass(
                     radius: 18,
                     blur: 14,
                     padding: const EdgeInsets.all(13),
@@ -465,7 +465,7 @@ class AiSettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('AI Settings')),
-    body: AmbientSolarBackdrop(
+    body: AmbientBlueBackdrop(
       child: SafeArea(
         top: false,
         child: ListenableBuilder(

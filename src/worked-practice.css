@@ -25,4 +25,4 @@
 .workbook-table th { font-weight: 700; }
 .workbook-table th[scope='row'], .workbook-cj td:nth-child(2) { text-align: left; }
 .workbook-table thead, .workbook-table tbody tr:last-child { background: var(--accent-soft); color: var(--accent-ink); }
-.workbook-answer { border-radius: 9px; background: var(--green-soft); color: var(--green-ink); padding: 10px; font-size: 13px; }
+.workbook-answer { border-radius: 9px; background: var(--status-soft); color: var(--status-ink); padding: 10px; font-size: 13px; }

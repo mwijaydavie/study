@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../app/theme/personal_yellow_theme.dart';
+import '../app/theme/personal_blue_theme.dart';
 import '../coach/assistant_preferences.dart';
 import '../design.dart';
 import '../study_data.dart';
@@ -148,6 +148,7 @@ class _DayHero extends StatelessWidget {
           : 'Habari za jioni';
       final inset = wide ? 26.0 : 16.0;
       return DecoratedBox(
+        key: const Key('home-blue-hero'),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
           gradient: LinearGradient(
@@ -155,21 +156,23 @@ class _DayHero extends StatelessWidget {
             end: Alignment.bottomRight,
             colors: context.deskDark
                 ? const [
-                    Color(0xff211f25),
-                    Color(0xff2e271e),
-                    Color(0xff42341d),
+                    Color(0xff152a4c),
+                    Color(0xff1c3d6b),
+                    Color(0xff244c85),
                   ]
                 : const [
-                    Color(0xfffffcf1),
-                    Color(0xffffe491),
-                    Color(0xffffd658),
+                    Color(0xfff0f7ff),
+                    Color(0xffc9dfff),
+                    Color(0xff9bbdff),
                   ],
             stops: const [0, .62, 1],
           ),
-          border: Border.all(color: context.deskColor(DeskColors.goldEdge)),
+          border: Border.all(
+            color: context.deskColor(DeskColors.highlightEdge),
+          ),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x17c89b1e),
+              color: Color(0x17264f91),
               blurRadius: 22,
               offset: Offset(0, 8),
             ),
@@ -187,7 +190,7 @@ class _DayHero extends StatelessWidget {
                   width: wide ? 166 : 104,
                   child: const IgnorePointer(
                     child: RepaintBoundary(
-                      child: CustomPaint(painter: _SunSeal()),
+                      child: CustomPaint(painter: _BlueSeal()),
                     ),
                   ),
                 ),
@@ -203,11 +206,11 @@ class _DayHero extends StatelessWidget {
                   children: [
                     Pill(
                       '${clock.dateLabel.toUpperCase()} · EAT',
-                      icon: Icons.wb_sunny_outlined,
+                      icon: Icons.today_outlined,
                       background: context.deskDark
-                          ? gold.surface
+                          ? cobalt.surface
                           : const Color(0xbdffffff),
-                      color: gold.ink,
+                      color: cobalt.ink,
                     ),
                     const SizedBox(height: 11),
                     Text(
@@ -216,7 +219,7 @@ class _DayHero extends StatelessWidget {
                         context,
                         12,
                         weight: FontWeight.w700,
-                        color: gold.ink,
+                        color: cobalt.ink,
                       ),
                     ),
                     const SizedBox(height: 1),
@@ -249,8 +252,8 @@ class _DayHero extends StatelessWidget {
   );
 }
 
-class _SunSeal extends CustomPainter {
-  const _SunSeal();
+class _BlueSeal extends CustomPainter {
+  const _BlueSeal();
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -264,7 +267,7 @@ class _SunSeal extends CustomPainter {
         ..shader = const RadialGradient(
           center: Alignment(-.27, -.33),
           radius: 1.05,
-          colors: [Color(0xfffffcdd), Color(0xffffde75), Color(0xffffbf31)],
+          colors: [Color(0xfff3f9ff), Color(0xffb8d4ff), Color(0xff6a9ff5)],
         ).createShader(rect),
     );
     final rim = Paint()
@@ -273,18 +276,18 @@ class _SunSeal extends CustomPainter {
     canvas.drawCircle(
       center,
       radius * 1.20,
-      rim..color = const Color(0x55916312),
+      rim..color = const Color(0x556199d5),
     );
     canvas.drawCircle(
       center,
       radius * 1.38,
-      rim..color = const Color(0x33916312),
+      rim..color = const Color(0x336199d5),
     );
-    canvas.drawCircle(center, radius - 1, rim..color = const Color(0xf5ffffeb));
+    canvas.drawCircle(center, radius - 1, rim..color = const Color(0xf5eff8ff));
     canvas.drawCircle(
       center + Offset(radius * .88, -radius * .80),
       3.8,
-      Paint()..color = const Color(0xff806016),
+      Paint()..color = const Color(0xff2e5a9d),
     );
     canvas.drawCircle(
       center + Offset(-radius * 1.17, radius * .73),
@@ -294,7 +297,7 @@ class _SunSeal extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _SunSeal oldDelegate) => false;
+  bool shouldRepaint(covariant _BlueSeal oldDelegate) => false;
 }
 
 class _QuickCapture extends StatefulWidget {
@@ -322,7 +325,7 @@ class _QuickCaptureState extends State<_QuickCapture> {
   }
 
   @override
-  Widget build(BuildContext context) => SolarGlass(
+  Widget build(BuildContext context) => BlueGlass(
     radius: 18,
     blur: 14,
     padding: const EdgeInsets.all(13),
@@ -338,12 +341,12 @@ class _QuickCaptureState extends State<_QuickCapture> {
             MetaLabel(
               Icons.auto_awesome_rounded,
               'QUICK CAPTURE',
-              color: gold.ink,
+              color: cobalt.ink,
             ),
             Pill(
               'ON DEVICE',
               icon: Icons.lock_outline_rounded,
-              background: gold.surface,
+              background: cobalt.surface,
             ),
           ],
         ),
@@ -414,7 +417,7 @@ class _PlanPreview extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const DeskGlyph(Icons.event_note_outlined, tones: gold),
+          const DeskGlyph(Icons.event_note_outlined, tones: cobalt),
           const SizedBox(height: 8),
           Text(
             'Today’s plan',
@@ -434,7 +437,7 @@ class _PlanPreview extends StatelessWidget {
                 9,
                 weight: FontWeight.w800,
                 spacing: .9,
-                color: gold.ink,
+                color: cobalt.ink,
               ),
             ),
             const SizedBox(height: 3),
@@ -479,7 +482,7 @@ class _FinancePreview extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const DeskGlyph(Icons.folder_copy_outlined, tones: gold),
+        const DeskGlyph(Icons.folder_copy_outlined, tones: cobalt),
         const SizedBox(height: 8),
         Text(
           'Materials',
@@ -489,7 +492,7 @@ class _FinancePreview extends StatelessWidget {
         Pill(
           'FN200',
           icon: Icons.bookmark_outline_rounded,
-          background: gold.surface,
+          background: cobalt.surface,
         ),
         const SizedBox(height: 7),
         Text(

@@ -106,7 +106,7 @@ class _TimetablePageState extends State<TimetablePage> {
                 ),
                 backgroundColor: WidgetStateProperty.resolveWith(
                   (states) => states.contains(WidgetState.selected)
-                      ? context.deskColor(DeskColors.gold)
+                      ? context.deskColor(DeskColors.highlight)
                       : context.deskColor(DeskColors.white),
                 ),
               ),
@@ -253,8 +253,8 @@ class _Weekday extends StatelessWidget {
     selected: selected,
     label: '${dayName(index)}, $count sessions${today ? ', today' : ''}',
     child: DeskCard(
-      color: selected ? DeskColors.gold : DeskColors.white,
-      border: selected ? DeskColors.goldEdge : DeskColors.line,
+      color: selected ? DeskColors.highlight : DeskColors.white,
+      border: selected ? DeskColors.highlightEdge : DeskColors.line,
       onTap: onSelected,
       padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 8),
       child: ExcludeSemantics(
@@ -340,7 +340,7 @@ class _DayList extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const DeskGlyph(Icons.wb_sunny_outlined, tones: peach),
+                const DeskGlyph(Icons.event_available_outlined, tones: mist),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -506,7 +506,7 @@ class _NextCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final item = upcoming.session;
-    const light = Color(0xffe9e0fa);
+    const light = Color(0xffdaeaff);
     return ClipRRect(
       borderRadius: BorderRadius.circular(17),
       child: Stack(
@@ -521,7 +521,7 @@ class _NextCard extends StatelessWidget {
                 height: size,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0x39b4a1f0)),
+                  border: Border.all(color: const Color(0x397ca8f6)),
                 ),
               ),
             ),
@@ -543,13 +543,13 @@ class _NextCard extends StatelessWidget {
                           width: 13,
                           height: 13,
                           decoration: const BoxDecoration(
-                            color: Color(0x30ffe7a6),
+                            color: Color(0x307baeff),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
                             Icons.circle,
                             size: 7,
-                            color: Color(0xfff6d889),
+                            color: Color(0xffb0d1ff),
                           ),
                         ),
                         const SizedBox(width: 6),
@@ -573,7 +573,7 @@ class _NextCard extends StatelessWidget {
                         context,
                         10.5,
                         weight: FontWeight.w800,
-                        color: const Color(0xfff6d889),
+                        color: const Color(0xffb0d1ff),
                       ),
                     ),
                   ],
@@ -585,7 +585,7 @@ class _NextCard extends StatelessWidget {
                     context,
                     17,
                     weight: FontWeight.w800,
-                    color: const Color(0xfffaf6ff),
+                    color: const Color(0xfff1f7ff),
                     height: 1.26,
                   ),
                 ),
@@ -649,12 +649,12 @@ class _Overview extends StatelessWidget {
                   MetaLabel(
                     Icons.menu_book_outlined,
                     '${data.courses.length} courses',
-                    color: violet.ink,
+                    color: cobalt.ink,
                   ),
                   MetaLabel(
                     Icons.event_note_outlined,
                     '${data.sessions.length} weekly sessions',
-                    color: green.ink,
+                    color: sky.ink,
                   ),
                 ],
               ),
@@ -676,13 +676,13 @@ class _Overview extends StatelessWidget {
               MetaLabel(
                 Icons.info_outline,
                 'Revised draft',
-                color: gold.ink,
+                color: cobalt.ink,
                 size: 13,
               ),
               const SizedBox(height: 5),
               Text(
                 'From the UAUT timetable, p. ${data.sourcePage}. Confirm room or time changes with the university.',
-                style: deskType(context, 11, color: gold.ink, height: 1.45),
+                style: deskType(context, 11, color: cobalt.ink, height: 1.45),
               ),
               Builder(
                 builder: (buttonContext) => TextButton.icon(
@@ -747,8 +747,8 @@ Future<void> showTimetableSession(
         _DetailLine(Icons.person_outline_rounded, 'Lecturer', course.lecturer),
         const SizedBox(height: 10),
         DeskCard(
-          color: violet.surface,
-          border: violet.surface,
+          color: cobalt.surface,
+          border: cobalt.surface,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -757,14 +757,14 @@ Future<void> showTimetableSession(
                 style: deskType(
                   context,
                   12,
-                  color: violet.ink,
+                  color: cobalt.ink,
                   weight: FontWeight.w800,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
                 course.focus,
-                style: deskType(context, 12, color: violet.ink, height: 1.5),
+                style: deskType(context, 12, color: cobalt.ink, height: 1.5),
               ),
             ],
           ),

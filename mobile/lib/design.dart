@@ -1,26 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'app/theme/personal_yellow_theme.dart';
+import 'app/theme/personal_blue_theme.dart';
 import 'study_data.dart';
 import 'ui/desk_motion.dart';
 
 abstract final class DeskColors {
-  static const ink = PersonalAppColors.inkObsidian;
+  static const ink = PersonalAppColors.inkNavy;
   static const muted = PersonalAppColors.inkMuted;
-  static const paper = PersonalAppColors.canvasWhite;
+  static const paper = PersonalAppColors.lightCanvas;
   // Match Android's studydesk_launch_surface for a continuous first frame.
   static const launchSurface = Color(0xff12264d);
   static const launchTile = Color(0xffdceaff);
   static const launchBook = Color(0xff243d6b);
   static const launchInk = Color(0xffeff6ff);
   static const launchLabel = Color(0xffc7dcff);
-  static const brand = Color(0xff865b10);
-  static const softPaper = Color(0xfffffcf3);
-  static const line = Color(0xffeee6d6);
-  static const gold = Color(0xffffe7a6);
-  static const goldEdge = Color(0xffecc66b);
-  static const midnight = Color(0xff242438);
+  static const brand = Color(0xff2051af);
+  static const softPaper = Color(0xffeff5ff);
+  static const line = Color(0xffd9e5f5);
+  static const highlight = Color(0xffdceaff);
+  static const highlightEdge = Color(0xffaac7f4);
+  static const midnight = Color(0xff132c55);
   static const white = PersonalAppColors.pureWhite;
 }
 
@@ -39,34 +39,34 @@ SystemUiOverlayStyle _systemBars(Brightness brightness) =>
 SystemUiOverlayStyle deskSystemBars(BuildContext context) =>
     _systemBars(Theme.of(context).brightness);
 
-const violet = (surface: Color(0xffeee7ff), ink: Color(0xff594199));
-const green = (surface: Color(0xffe3f2ea), ink: Color(0xff2f664b));
-const blue = (surface: Color(0xffe4effe), ink: Color(0xff2f528a));
-const peach = (surface: Color(0xffffecda), ink: Color(0xff8d4d23));
-const gold = (surface: Color(0xffffefd0), ink: Color(0xff745015));
+const cobalt = (surface: Color(0xffe0ebff), ink: Color(0xff234da4));
+const sky = (surface: Color(0xffe4f4ff), ink: Color(0xff225b82));
+const blue = (surface: Color(0xffe6effd), ink: Color(0xff2e548b));
+const mist = (surface: Color(0xffe9f1fb), ink: Color(0xff375a82));
+const danger = (surface: Color(0xffffeaf0), ink: Color(0xff8f2947));
 
-// Resolve semantic swatches at the widget, rather than recoloring images or
-// the solar orb. Light and night palettes are independent of saved content.
+// Course tags and UI states use cool tonal variations. Red is reserved for
+// errors and incorrect answers. Saved content is independent of the palette.
 final _nightPalette = <Color, Color>{
   DeskColors.ink: PersonalAppColors.nightInk,
   DeskColors.muted: PersonalAppColors.nightMuted,
   DeskColors.paper: PersonalAppColors.nightCanvas,
   DeskColors.white: PersonalAppColors.nightSurface,
   DeskColors.line: PersonalAppColors.nightLine,
-  DeskColors.brand: const Color(0xffffd874),
-  DeskColors.softPaper: const Color(0xff25221d),
-  DeskColors.gold: const Color(0xff40351f),
-  DeskColors.goldEdge: const Color(0xffa38446),
-  violet.surface: const Color(0xff332941),
-  violet.ink: const Color(0xffdfcaff),
-  green.surface: const Color(0xff203a31),
-  green.ink: const Color(0xffa7e9c4),
-  blue.surface: const Color(0xff233449),
+  DeskColors.brand: const Color(0xffa8c9ff),
+  DeskColors.softPaper: const Color(0xff172c4a),
+  DeskColors.highlight: const Color(0xff223f69),
+  DeskColors.highlightEdge: const Color(0xff597eac),
+  cobalt.surface: const Color(0xff213d6c),
+  cobalt.ink: const Color(0xffbfdaff),
+  sky.surface: const Color(0xff1b3b56),
+  sky.ink: const Color(0xffb9e1ff),
+  blue.surface: const Color(0xff203856),
   blue.ink: const Color(0xffb7d6ff),
-  peach.surface: const Color(0xff422e26),
-  peach.ink: const Color(0xffffc49e),
-  gold.surface: const Color(0xff42341d),
-  gold.ink: const Color(0xffffd484),
+  mist.surface: const Color(0xff263b56),
+  mist.ink: const Color(0xffc0d7f3),
+  danger.surface: const Color(0xff41243a),
+  danger.ink: const Color(0xffffbfd1),
 };
 
 extension DeskPalette on BuildContext {
@@ -96,18 +96,18 @@ ThemeData deskTheme({Brightness brightness = Brightness.light}) {
   Color pick(Color swatch) => dark ? _nightPalette[swatch] ?? swatch : swatch;
   final scheme =
       ColorScheme.fromSeed(
-        seedColor: DeskColors.goldEdge,
+        seedColor: DeskColors.brand,
         brightness: brightness,
       ).copyWith(
         surface: pick(DeskColors.white),
-        primary: dark ? const Color(0xffffd484) : DeskColors.midnight,
-        onPrimary: dark ? const Color(0xff2e220d) : Colors.white,
+        primary: pick(DeskColors.brand),
+        onPrimary: dark ? const Color(0xff142c53) : Colors.white,
         onSurface: pick(DeskColors.ink),
         onSurfaceVariant: pick(DeskColors.muted),
         outline: pick(DeskColors.muted),
         outlineVariant: pick(DeskColors.line),
-        secondaryContainer: pick(gold.surface),
-        onSecondaryContainer: pick(gold.ink),
+        secondaryContainer: pick(cobalt.surface),
+        onSecondaryContainer: pick(cobalt.ink),
       );
   return ThemeData(
     useMaterial3: true,
@@ -121,7 +121,7 @@ ThemeData deskTheme({Brightness brightness = Brightness.light}) {
       systemOverlayStyle: _systemBars(brightness),
     ),
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: dark ? const Color(0xffeee6d6) : DeskColors.midnight,
+      backgroundColor: dark ? const Color(0xffdeebff) : DeskColors.midnight,
       contentTextStyle: TextStyle(color: dark ? DeskColors.ink : Colors.white),
       behavior: SnackBarBehavior.floating,
     ),
@@ -185,7 +185,7 @@ class DeskHero extends StatelessWidget {
     required this.meta,
     required this.icon,
     this.art = false,
-    this.background = DeskColors.gold,
+    this.background = DeskColors.highlight,
     this.accent = DeskColors.brand,
   });
   final String title;
@@ -216,7 +216,7 @@ class DeskHero extends StatelessWidget {
           color: context.deskColor(background),
           gradient: art && !context.deskDark
               ? const LinearGradient(
-                  colors: [Color(0xffffedb8), Color(0xffffdf93)],
+                  colors: [Color(0xffe8f3ff), Color(0xffc5dcff)],
                 )
               : null,
           border: Border.all(
@@ -409,7 +409,7 @@ class Pill extends StatelessWidget {
     this.text, {
     super.key,
     this.icon,
-    this.background = DeskColors.gold,
+    this.background = DeskColors.highlight,
     this.color = DeskColors.ink,
   });
   final String text;
@@ -477,7 +477,7 @@ class MetaLabel extends StatelessWidget {
 }
 
 class DeskGlyph extends StatelessWidget {
-  const DeskGlyph(this.icon, {super.key, this.tones = violet, this.size = 36});
+  const DeskGlyph(this.icon, {super.key, this.tones = cobalt, this.size = 36});
   final IconData icon;
   final ({Color ink, Color surface}) tones;
   final double size;
@@ -497,9 +497,9 @@ class DeskGlyph extends StatelessWidget {
 
 ({Color ink, Color surface}) courseTone(String? tone) => switch (tone) {
   'blue' => blue,
-  'green' => green,
-  'violet' => violet,
-  _ => peach,
+  'green' => sky,
+  'violet' => cobalt,
+  _ => mist,
 };
 
 IconData courseIcon(String? code) => switch (code) {
@@ -545,7 +545,7 @@ Future<void> deskSheet(
                     style: deskType(
                       context,
                       10,
-                      color: violet.ink,
+                      color: cobalt.ink,
                       spacing: 1.1,
                       weight: FontWeight.w800,
                     ),

@@ -3,4 +3,5 @@
     <color name="studydesk_launch_surface">#12264D</color>
     <color name="studydesk_launch_tile">#DCEAFF</color>
     <color name="studydesk_launch_ink">#243D6B</color>
+    <color name="studydesk_control_accent">#2051AF</color>
 </resources>

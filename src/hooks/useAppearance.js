@@ -29,7 +29,7 @@ export function useAppearance() {
   const theme = appearance === 'system' ? (systemDark ? 'dark' : 'light') : appearance;
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#111116' : '#faf8f3');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0c1930' : '#f2f7ff');
   }, [theme]);
   function choose(next) {
     if (!themes.includes(next)) return;

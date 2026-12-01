@@ -156,12 +156,12 @@ class _StudyCoachPageState extends State<StudyCoachPage>
   }
 
   Widget _today(StudyDay day) => DeskCard(
-    color: violet.surface,
-    border: violet.surface,
+    color: cobalt.surface,
+    border: cobalt.surface,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        MetaLabel(Icons.today_outlined, 'LEO · EAT', color: violet.ink),
+        MetaLabel(Icons.today_outlined, 'LEO · EAT', color: cobalt.ink),
         const SizedBox(height: 6),
         Text(
           'Dakika ${day.totalMinutes}',
@@ -170,7 +170,7 @@ class _StudyCoachPageState extends State<StudyCoachPage>
             context,
             25,
             weight: FontWeight.w800,
-            color: violet.ink,
+            color: cobalt.ink,
           ),
         ),
         const SizedBox(height: 5),
@@ -180,12 +180,12 @@ class _StudyCoachPageState extends State<StudyCoachPage>
               : day.minutesByCourse.entries
                     .map((entry) => '${entry.key}: ${entry.value}m')
                     .join('  ·  '),
-          style: deskType(context, 12.5, color: violet.ink),
+          style: deskType(context, 12.5, color: cobalt.ink),
         ),
         const Divider(height: 18),
         Text(
           'Quiz leo: ${day.correct} / ${day.answered} sahihi',
-          style: deskType(context, 12, color: violet.ink),
+          style: deskType(context, 12, color: cobalt.ink),
         ),
       ],
     ),
@@ -346,7 +346,7 @@ class _StudyCoachPageState extends State<StudyCoachPage>
                     'Rekodi ulichosoma, kisha jaribu swali kutoka kwenye notes zako.',
                 meta: '${clock.dateLabel} · EAT · Offline',
                 icon: Icons.auto_stories_outlined,
-                background: DeskColors.gold,
+                background: DeskColors.highlight,
               ),
               const SizedBox(height: 12),
               if (_initialPack != null) ...[
@@ -393,7 +393,7 @@ class _StudyCoachPageState extends State<StudyCoachPage>
                     MetaLabel(
                       Icons.lock_outline_rounded,
                       'Kwenye simu hii tu',
-                      color: green.ink,
+                      color: sky.ink,
                     ),
                     const SizedBox(height: 6),
                     Text(
@@ -411,7 +411,7 @@ class _StudyCoachPageState extends State<StudyCoachPage>
                         widget.journal.unreadable
                             ? 'Stored history is unreadable. New entries are temporary until you clear it.'
                             : 'Local storage is unavailable; this visit is temporary.',
-                        style: deskType(context, 12, color: peach.ink),
+                        style: deskType(context, 12, color: danger.ink),
                       ),
                     ],
                     if (widget.journal.hasHistory)

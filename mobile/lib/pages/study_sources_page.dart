@@ -141,7 +141,7 @@ class _StudySourcesPageState extends State<StudySourcesPage> {
             MetaLabel(
               Icons.offline_pin_outlined,
               'Original saved on this phone · ${original.sizeLabel}',
-              color: green.ink,
+              color: sky.ink,
             ),
           ],
           const SizedBox(height: 4),
@@ -262,8 +262,8 @@ class _StudySourcesPageState extends State<StudySourcesPage> {
             if (_problem case final problem?) ...[
               const SizedBox(height: 8),
               DeskCard(
-                color: peach.surface,
-                border: peach.surface,
+                color: danger.surface,
+                border: danger.surface,
                 child: Text(problem),
               ),
             ],

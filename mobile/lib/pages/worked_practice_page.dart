@@ -143,15 +143,15 @@ class _WorkedPracticePageState extends State<WorkedPracticePage> {
                     const SizedBox(height: 7),
                   ],
                   DeskCard(
-                    color: green.surface,
-                    border: green.surface,
+                    color: sky.surface,
+                    border: sky.surface,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         MetaLabel(
                           Icons.check_rounded,
                           'ANSWER CHECK',
-                          color: green.ink,
+                          color: sky.ink,
                         ),
                         const SizedBox(height: 5),
                         SelectableText(

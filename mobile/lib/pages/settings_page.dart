@@ -65,7 +65,7 @@ class SettingsPage extends StatelessWidget {
         padding: EdgeInsets.zero,
         child: ListTile(
           key: const Key('open-ai-settings'),
-          leading: const DeskGlyph(Icons.auto_awesome_rounded, tones: gold),
+          leading: const DeskGlyph(Icons.auto_awesome_rounded, tones: cobalt),
           title: const Text('AI Settings'),
           subtitle: const Text('On-device answers, tone, and note memory'),
           trailing: const Icon(Icons.chevron_right),
@@ -165,7 +165,7 @@ class SettingsPage extends StatelessWidget {
               key: const Key('class-reminders-settings'),
               leading: const DeskGlyph(
                 Icons.notifications_outlined,
-                tones: violet,
+                tones: cobalt,
               ),
               title: Text(
                 'Class reminders',
@@ -201,7 +201,7 @@ class SettingsPage extends StatelessWidget {
             padding: EdgeInsets.zero,
             child: ListTile(
               key: const Key('campus-events-settings'),
-              leading: const DeskGlyph(Icons.event_note_outlined, tones: green),
+              leading: const DeskGlyph(Icons.event_note_outlined, tones: sky),
               title: Text(
                 'Campus events',
                 style: deskType(context, 13, weight: FontWeight.w800),
@@ -238,10 +238,7 @@ class SettingsPage extends StatelessWidget {
         child: Column(
           children: [
             ListTile(
-              leading: const DeskGlyph(
-                Icons.offline_bolt_outlined,
-                tones: green,
-              ),
+              leading: const DeskGlyph(Icons.offline_bolt_outlined, tones: sky),
               title: Text(
                 'Offline & privacy',
                 style: deskType(context, 13, weight: FontWeight.w800),
@@ -275,7 +272,10 @@ class SettingsPage extends StatelessWidget {
             ),
             const Divider(height: 1, indent: 14, endIndent: 14),
             ListTile(
-              leading: const DeskGlyph(Icons.restart_alt_rounded, tones: peach),
+              leading: const DeskGlyph(
+                Icons.restart_alt_rounded,
+                tones: danger,
+              ),
               title: Text(
                 'Clear this week’s checklist',
                 style: deskType(context, 13, weight: FontWeight.w800),
@@ -300,12 +300,12 @@ class SettingsPage extends StatelessWidget {
       if (!workspace.canSave) ...[
         const SizedBox(height: 10),
         DeskCard(
-          color: peach.surface,
-          border: peach.surface,
+          color: danger.surface,
+          border: danger.surface,
           child: MetaLabel(
             Icons.info_outline,
             'Device storage is unavailable. Changes may not survive a restart.',
-            color: peach.ink,
+            color: danger.ink,
           ),
         ),
       ],
@@ -329,13 +329,13 @@ class SettingsPage extends StatelessWidget {
             MetaLabel(
               Icons.info_outline,
               'This build · Personal StudyDesk',
-              color: gold.ink,
+              color: cobalt.ink,
               size: 13,
             ),
             const SizedBox(height: 5),
             Text(
               '${data.termLabel} · revised draft, page ${data.sourcePage}. ${reminders == null ? 'Reminders and Campus events are Android-only in this phase.' : 'Calendar handoff is optional; StudyDesk reads no device calendars.'} Clock alarms are not connected.',
-              style: deskType(context, 11.5, color: gold.ink, height: 1.5),
+              style: deskType(context, 11.5, color: cobalt.ink, height: 1.5),
             ),
           ],
         ),
@@ -372,7 +372,7 @@ class _WelcomeVoiceSetting extends StatelessWidget {
         children: [
           SwitchListTile(
             key: const Key('spoken-welcome'),
-            secondary: const DeskGlyph(Icons.volume_up_outlined, tones: gold),
+            secondary: const DeskGlyph(Icons.volume_up_outlined, tones: cobalt),
             title: Text(
               'Spoken welcome',
               style: deskType(context, 13, weight: FontWeight.w800),

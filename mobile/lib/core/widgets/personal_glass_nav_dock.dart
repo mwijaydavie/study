@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 
-import '../../app/theme/personal_yellow_theme.dart';
+import '../../app/theme/personal_blue_theme.dart';
 import '../../design.dart';
 import '../../ui/desk_motion.dart';
 
@@ -50,7 +50,7 @@ class PersonalGlassNavDock extends StatelessWidget {
           // At unusual split-window widths, put the orb above the pill rather
           // than shrinking the targets. Below one row's minimum, use two rows.
           final inline = width >= 4 * _touch + _inner * 2 + _diameter + _gap;
-          final pill = SolarGlass(
+          final pill = BlueGlass(
             radius: 999,
             padding: const EdgeInsets.symmetric(
               horizontal: _inner,
@@ -67,7 +67,7 @@ class PersonalGlassNavDock extends StatelessWidget {
               scaleDown: .90,
               onTap: onAiPressed,
               onLongPress: onAiSettings,
-              child: const _LivingSolarOrb(),
+              child: const _LivingBlueOrb(),
             ),
           );
           return Center(
@@ -131,12 +131,13 @@ class _TabStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     final motion = DeskMotion.durationOf(context, _step);
     final dark = context.deskDark;
+    // The selected pill uses a pale-blue gradient in both themes, so its
+    // caption deliberately keeps navy ink instead of inheriting dark mode.
     final labelStyle = deskType(
       context,
       _labelSize,
       spacing: -.2,
-      color: PersonalAppColors.inkObsidian,
-    );
+    ).copyWith(color: PersonalAppColors.inkNavy);
     final label = TextPainter(
       text: TextSpan(
         text: current.label,
@@ -179,7 +180,7 @@ class _TabStrip extends StatelessWidget {
           onTap: () => onSelect(tab),
           child: AnimatedContainer(
             duration: motion,
-            curve: DeskMotion.solar,
+            curve: DeskMotion.easeOut,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(999),
               gradient: selected
@@ -189,16 +190,12 @@ class _TabStrip extends StatelessWidget {
                       colors: dark
                           ? const [
                               PersonalAppColors.activePillWash,
-                              Color(0xffffc85c),
-                              Color(0xffdfa633),
+                              Color(0xffaacbff),
+                              Color(0xff86b3f7),
                             ]
                           : [
-                              PersonalAppColors.solarYellowMain.withValues(
-                                alpha: .56,
-                              ),
-                              PersonalAppColors.solarGlowSoft.withValues(
-                                alpha: .82,
-                              ),
+                              PersonalAppColors.skyBlue.withValues(alpha: .56),
+                              PersonalAppColors.iceGlow.withValues(alpha: .82),
                               PersonalAppColors.pureWhite.withValues(
                                 alpha: .94,
                               ),
@@ -207,7 +204,7 @@ class _TabStrip extends StatelessWidget {
                   : null,
               border: Border.all(
                 color: selected
-                    ? (dark ? PersonalAppColors.solarYellowMain : Colors.white)
+                    ? (dark ? PersonalAppColors.skyBlue : Colors.white)
                     : Colors.transparent,
               ),
             ),
@@ -230,7 +227,7 @@ class _TabStrip extends StatelessWidget {
                       key: ValueKey(selected),
                       size: _iconSize,
                       color: selected
-                          ? PersonalAppColors.inkObsidian
+                          ? PersonalAppColors.inkNavy
                           : context.deskColor(DeskColors.muted),
                     ),
                   ),
@@ -244,7 +241,7 @@ class _TabStrip extends StatelessWidget {
                         ? caption
                         : AnimatedSize(
                             duration: motion,
-                            curve: DeskMotion.solar,
+                            curve: DeskMotion.easeOut,
                             alignment: AlignmentDirectional.centerStart,
                             child: caption,
                           ),
@@ -281,7 +278,7 @@ class _TabStrip extends StatelessWidget {
         return TweenAnimationBuilder<_Weights>(
           tween: _WidthTween(weights),
           duration: motion,
-          curve: DeskMotion.solar,
+          curve: DeskMotion.easeOut,
           builder: (context, value, _) {
             // A live change to reduced motion snaps even mid-transition.
             final (a, b, c, _) = motion == Duration.zero ? weights : value;
@@ -310,17 +307,17 @@ class _TabStrip extends StatelessWidget {
 
 /// Only the paint layer changes per tick. The accessible button and the rest
 /// of the dock do not rebuild when the light shifts.
-class _LivingSolarOrb extends StatefulWidget {
-  const _LivingSolarOrb();
+class _LivingBlueOrb extends StatefulWidget {
+  const _LivingBlueOrb();
 
   @override
-  State<_LivingSolarOrb> createState() => _LivingSolarOrbState();
+  State<_LivingBlueOrb> createState() => _LivingBlueOrbState();
 }
 
-class _LivingSolarOrbState extends State<_LivingSolarOrb>
+class _LivingBlueOrbState extends State<_LivingBlueOrb>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _light;
-  late final _SolarOrbPainter _painter;
+  late final _BlueOrbPainter _painter;
   bool _motion = false;
   AppLifecycleState? _state;
 
@@ -331,7 +328,7 @@ class _LivingSolarOrbState extends State<_LivingSolarOrb>
       vsync: this,
       duration: const Duration(milliseconds: 3600),
     );
-    _painter = _SolarOrbPainter(_light);
+    _painter = _BlueOrbPainter(_light);
     _state = WidgetsBinding.instance.lifecycleState;
     WidgetsBinding.instance.addObserver(this);
   }
@@ -372,14 +369,14 @@ class _LivingSolarOrbState extends State<_LivingSolarOrb>
         shape: BoxShape.circle,
         boxShadow: [
           BoxShadow(
-            color: PersonalAppColors.solarAmberDeep.withValues(alpha: .32),
+            color: PersonalAppColors.cobaltEdge.withValues(alpha: .32),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
         ],
       ),
       child: CustomPaint(
-        key: const Key('solar-orb-paint'),
+        key: const Key('blue-orb-paint'),
         painter: _painter,
         child: const SizedBox.expand(),
       ),
@@ -387,8 +384,8 @@ class _LivingSolarOrbState extends State<_LivingSolarOrb>
   );
 }
 
-class _SolarOrbPainter extends CustomPainter {
-  _SolarOrbPainter(this.light) : super(repaint: light);
+class _BlueOrbPainter extends CustomPainter {
+  _BlueOrbPainter(this.light) : super(repaint: light);
   final Animation<double> light;
 
   @override
@@ -407,7 +404,7 @@ class _SolarOrbPainter extends CustomPainter {
           colors: const [
             PersonalAppColors.pureWhite,
             PersonalAppColors.activePillWash,
-            PersonalAppColors.solarAmberDeep,
+            PersonalAppColors.cobaltEdge,
           ],
           stops: const [0, .55, 1],
         ).createShader(rect),
@@ -421,7 +418,7 @@ class _SolarOrbPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Colors.white, Color(0x55ffffff), Color(0xd9fff1b8)],
+          colors: [Colors.white, Color(0x55ffffff), Color(0xd9d7ebff)],
         ).createShader(rect),
     );
     _sparkle(canvas, center + const Offset(-2.5, 1), 10.5 + wave * .6);
@@ -457,11 +454,11 @@ class _SolarOrbPainter extends CustomPainter {
         origin.dy - r,
       )
       ..close();
-    canvas.drawPath(path, Paint()..color = PersonalAppColors.inkObsidian);
+    canvas.drawPath(path, Paint()..color = PersonalAppColors.inkNavy);
   }
 
   @override
-  bool shouldRepaint(covariant _SolarOrbPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _BlueOrbPainter oldDelegate) => false;
 }
 
 /// Preserve the hit target while animating its clipped visual child.

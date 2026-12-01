@@ -58,10 +58,10 @@ class _PracticeQuizPageState extends State<PracticeQuizPage> {
     final right = _checked && index == _question.answer;
     final wrong = _checked && picked && !right;
     final tone = right
-        ? green
+        ? sky
         : wrong
-        ? peach
-        : violet;
+        ? danger
+        : cobalt;
     return Semantics(
       selected: picked,
       child: OutlinedButton(
@@ -125,8 +125,8 @@ class _PracticeQuizPageState extends State<PracticeQuizPage> {
           '${widget.questions.length - _review.length} / ${widget.questions.length} correct. Review the source before your next round.',
       meta: 'Practice counts stay on this phone',
       icon: Icons.fact_check_outlined,
-      background: green.surface,
-      accent: green.ink,
+      background: sky.surface,
+      accent: sky.ink,
     ),
     if (_review.isNotEmpty) ...[
       const SizedBox(height: 12),
@@ -144,7 +144,7 @@ class _PracticeQuizPageState extends State<PracticeQuizPage> {
               const SizedBox(height: 5),
               Text(
                 item.choices[item.answer],
-                style: deskType(context, 13, color: green.ink),
+                style: deskType(context, 13, color: sky.ink),
               ),
               const SizedBox(height: 5),
               Text(
@@ -187,7 +187,7 @@ class _PracticeQuizPageState extends State<PracticeQuizPage> {
                           MetaLabel(
                             Icons.psychology_alt_outlined,
                             'SWALI ${_index + 1} / ${widget.questions.length} · ${_question.source.title}',
-                            color: violet.ink,
+                            color: cobalt.ink,
                           ),
                           const SizedBox(height: 10),
                           Semantics(
@@ -223,8 +223,8 @@ class _PracticeQuizPageState extends State<PracticeQuizPage> {
                     DeskReveal(
                       duration: DeskMotion.quick,
                       child: DeskCard(
-                        color: correct ? green.surface : peach.surface,
-                        border: correct ? green.surface : peach.surface,
+                        color: correct ? sky.surface : danger.surface,
+                        border: correct ? sky.surface : danger.surface,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

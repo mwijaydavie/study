@@ -1,11 +1,14 @@
-"""Generate the cool launch marks with Pillow; no external art needed."""
+"""Generate the blue launch, launcher and PWA marks with Pillow."""
+import json
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 ICONS = ROOT / 'public/icons'
-IOS = ROOT / 'mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset'
+IOS_ASSETS = ROOT / 'mobile/ios/Runner/Assets.xcassets'
+IOS = IOS_ASSETS / 'LaunchImage.imageset'
+ANDROID = ROOT / 'mobile/android/app/src/main/res'
 
 
 def mark(size, *, opaque=False, maskable=False):
@@ -36,6 +39,18 @@ if __name__ == '__main__':
         mark(size).save(ICONS / f'studio-{size}.png', optimize=True)
     mark(512, opaque=True, maskable=True).convert('RGB').save(ICONS / 'studio-maskable.png', optimize=True)
     mark(180, opaque=True).convert('RGB').save(ICONS / 'studio-touch.png', optimize=True)
+    for old, current in {
+        'icon-192.png': 'studio-192.png', 'icon-512.png': 'studio-512.png',
+        'icon-maskable.png': 'studio-maskable.png', 'apple-touch-icon.png': 'studio-touch.png',
+        'favicon.svg': 'studio-mark.svg',
+    }.items():
+        (ICONS / old).write_bytes((ICONS / current).read_bytes())
+    for density, size in [('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)]:
+        mark(size).save(ANDROID / f'mipmap-{density}/ic_launcher.png', optimize=True)
+    app_icons = IOS_ASSETS / 'AppIcon.appiconset'
+    for entry in json.loads((app_icons / 'Contents.json').read_text())['images']:
+        size = round(float(entry['size'].split('x')[0]) * int(entry['scale'][0]))
+        mark(size, opaque=True, maskable=True).convert('RGB').save(app_icons / entry['filename'], optimize=True)
     for scale in range(1, 4):
         suffix = '' if scale == 1 else f'@{scale}x'
         mark(64 * scale).save(IOS / f'LaunchImage{suffix}.png', optimize=True)

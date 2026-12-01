@@ -18,7 +18,7 @@ with ZipFile(sys.argv[1]) as apk:
     documents = {name for name in names if Path(name).suffix.lower() in {'.pdf', '.doc', '.docx', '.ppt', '.pptx'}}
     if documents != {PREFIX + path for path in DOWNLOADS}:
         sys.exit('Unexpected document payload in StudyDesk APK.')
-    for path in sorted({f'data/{name}' for name in DATA} | {'art/launch-horizon.webp'}):
+    for path in sorted({f'data/{name}' for name in DATA} | {'art/launch-horizon.webp', 'art/app-mark.png', 'art/planner.webp'}):
         expected = (ROOT / 'mobile' / 'assets' / path).read_bytes()
         if apk.read(PREFIX + path) != expected:
             sys.exit(f'Stale bundled StudyDesk data: {path}')

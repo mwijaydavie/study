@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:studydesk/app/theme/personal_yellow_theme.dart';
+import 'package:studydesk/app/theme/personal_blue_theme.dart';
 import 'package:studydesk/core/widgets/personal_glass_nav_dock.dart';
 import 'package:studydesk/design.dart';
 
@@ -35,7 +35,7 @@ void main() {
               ),
               child: child!,
             ),
-            home: AmbientSolarBackdrop(
+            home: AmbientBlueBackdrop(
               child: Scaffold(
                 backgroundColor: Colors.transparent,
                 extendBody: true,

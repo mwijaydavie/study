@@ -89,8 +89,8 @@ class _CampusEventsPageState extends State<CampusEventsPage> {
                     'Keep your own seminars, exams and deadlines in one place.',
                 meta: 'Africa/Dar_es_Salaam',
                 icon: Icons.event_note_outlined,
-                background: green.surface,
-                accent: green.ink,
+                background: sky.surface,
+                accent: sky.ink,
               ),
               const SizedBox(height: 14),
               if (!widget.book.available)
@@ -143,7 +143,7 @@ class _CampusEventsPageState extends State<CampusEventsPage> {
                           key: ValueKey(event.id),
                           leading: const DeskGlyph(
                             Icons.event_outlined,
-                            tones: green,
+                            tones: sky,
                           ),
                           title: Text(
                             event.title,
@@ -369,13 +369,13 @@ class CampusEventDetail extends StatelessWidget {
                         children: [
                           Pill(
                             event.kind.label,
-                            background: green.surface,
-                            color: green.ink,
+                            background: sky.surface,
+                            color: sky.ink,
                           ),
                           Pill(
                             event.status,
-                            background: gold.surface,
-                            color: gold.ink,
+                            background: cobalt.surface,
+                            color: cobalt.ink,
                           ),
                         ],
                       ),

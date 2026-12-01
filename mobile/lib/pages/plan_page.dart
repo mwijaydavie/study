@@ -39,15 +39,18 @@ class PlanPage extends StatelessWidget {
           subtitle: 'One small task at a time. Jifunze, jaribu, rudia.',
           meta: '${clock.weekLabel} · EAT',
           icon: Icons.track_changes_outlined,
-          background: violet.surface,
-          accent: violet.ink,
+          background: cobalt.surface,
+          accent: cobalt.ink,
         ),
         const SizedBox(height: 12),
         DeskCard(
           padding: EdgeInsets.zero,
           child: ListTile(
             key: const Key('open-study-coach'),
-            leading: const DeskGlyph(Icons.auto_stories_outlined, tones: gold),
+            leading: const DeskGlyph(
+              Icons.auto_stories_outlined,
+              tones: cobalt,
+            ),
             title: Text(
               'Study Coach',
               style: deskType(context, 14, weight: FontWeight.w800),
@@ -61,15 +64,15 @@ class PlanPage extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         DeskCard(
-          color: violet.surface,
-          border: violet.surface,
+          color: cobalt.surface,
+          border: cobalt.surface,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MetaLabel(
                 Icons.track_changes_outlined,
                 'THIS WEEK',
-                color: violet.ink,
+                color: cobalt.ink,
               ),
               const SizedBox(height: 5),
               Text(
@@ -95,7 +98,7 @@ class PlanPage extends StatelessWidget {
                         : value,
                     minHeight: 7,
                     backgroundColor: context.deskColor(DeskColors.line),
-                    color: context.deskColor(violet.ink),
+                    color: context.deskColor(cobalt.ink),
                     semanticsLabel: 'Weekly study progress',
                     semanticsValue: '${(fraction * 100).round()}%',
                   ),
@@ -104,7 +107,7 @@ class PlanPage extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 '${(fraction * 100).round()}% complete · ${workspace.canSave ? 'Saved on this device' : 'Not saved across launches'}',
-                style: deskType(context, 11, color: violet.ink),
+                style: deskType(context, 11, color: cobalt.ink),
               ),
             ],
           ),
@@ -185,8 +188,8 @@ class _StudyCard extends StatelessWidget {
     final tone = courseTone(course?.tone);
     return DeskCard(
       key: ValueKey('study-${block.id}'),
-      color: completed ? green.surface : DeskColors.white,
-      border: completed ? green.surface : DeskColors.line,
+      color: completed ? sky.surface : DeskColors.white,
+      border: completed ? sky.surface : DeskColors.line,
       padding: const EdgeInsets.fromLTRB(11, 10, 8, 7),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -242,7 +245,7 @@ class _StudyCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     border: Border(
                       left: BorderSide(
-                        color: context.deskColor(violet.surface),
+                        color: context.deskColor(cobalt.surface),
                         width: 2,
                       ),
                     ),
@@ -275,7 +278,7 @@ class _StudyCard extends StatelessWidget {
                   label: const Text('Course folder'),
                   style: TextButton.styleFrom(
                     padding: const EdgeInsets.symmetric(horizontal: 5),
-                    foregroundColor: context.deskColor(violet.ink),
+                    foregroundColor: context.deskColor(cobalt.ink),
                     textStyle: deskType(context, 11, weight: FontWeight.w800),
                   ),
                 ),
@@ -298,7 +301,7 @@ class _StudyCard extends StatelessWidget {
                   }
                   toggle();
                 },
-                activeColor: context.deskColor(green.ink),
+                activeColor: context.deskColor(sky.ink),
               ),
             ),
           ),

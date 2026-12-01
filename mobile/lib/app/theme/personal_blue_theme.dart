@@ -3,25 +3,25 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 abstract final class PersonalAppColors {
-  static const canvasWhite = Color(0xfffffdf8);
+  static const lightCanvas = Color(0xfff2f7ff);
   static const pureWhite = Color(0xffffffff);
-  static const solarGlowSoft = Color(0xfffff1b8);
-  static const solarYellowMain = Color(0xffffd447);
-  static const solarAmberDeep = Color(0xfff4b400);
-  static const activePillWash = Color(0xffffe57f);
-  static const inkObsidian = Color(0xff1a1814);
-  static const inkMuted = Color(0xff7a7367);
-  static const nightCanvas = Color(0xff161519);
-  static const nightSurface = Color(0xff211f25);
-  static const nightInk = Color(0xfff5f1e8);
-  static const nightMuted = Color(0xffcec5b9);
-  static const nightLine = Color(0xff49424f);
-  static const goldenShadow = Color(0xffc89b1e);
+  static const iceGlow = Color(0xffd7ebff);
+  static const skyBlue = Color(0xff8fbaff);
+  static const cobaltEdge = Color(0xff3c72cb);
+  static const activePillWash = Color(0xffb0ceff);
+  static const inkNavy = Color(0xff142847);
+  static const inkMuted = Color(0xff4d6381);
+  static const nightCanvas = Color(0xff0c1930);
+  static const nightSurface = Color(0xff142641);
+  static const nightInk = Color(0xffeff6ff);
+  static const nightMuted = Color(0xffbbcde6);
+  static const nightLine = Color(0xff334c6e);
+  static const blueShadow = Color(0xff2856a2);
 }
 
-/// The warm light behind the glass is static and repaints only on resize.
-class AmbientSolarBackdrop extends StatelessWidget {
-  const AmbientSolarBackdrop({super.key, required this.child});
+/// The blue light behind the glass is static and repaints only on resize.
+class AmbientBlueBackdrop extends StatelessWidget {
+  const AmbientBlueBackdrop({super.key, required this.child});
   final Widget child;
 
   @override
@@ -35,8 +35,8 @@ class AmbientSolarBackdrop extends StatelessWidget {
             return ColoredBox(
               color: dark
                   ? PersonalAppColors.nightCanvas
-                  : PersonalAppColors.canvasWhite,
-              child: CustomPaint(painter: _SolarMesh(dark)),
+                  : PersonalAppColors.lightCanvas,
+              child: CustomPaint(painter: _BlueMesh(dark)),
             );
           },
         ),
@@ -46,8 +46,8 @@ class AmbientSolarBackdrop extends StatelessWidget {
   );
 }
 
-class _SolarMesh extends CustomPainter {
-  const _SolarMesh(this.dark);
+class _BlueMesh extends CustomPainter {
+  const _BlueMesh(this.dark);
   final bool dark;
 
   @override
@@ -68,25 +68,25 @@ class _SolarMesh extends CustomPainter {
     bloom(
       Offset(size.width * .84, size.height * .14),
       size.width * .65,
-      PersonalAppColors.solarGlowSoft,
+      PersonalAppColors.iceGlow,
       dark ? .08 : .78,
     );
     bloom(
       Offset(size.width * .52, size.height * .89),
       size.width * .85,
-      PersonalAppColors.solarYellowMain,
+      PersonalAppColors.skyBlue,
       dark ? .09 : .34,
     );
   }
 
   @override
-  bool shouldRepaint(covariant _SolarMesh oldDelegate) =>
+  bool shouldRepaint(covariant _BlueMesh oldDelegate) =>
       dark != oldDelegate.dark;
 }
 
 /// A bounded blur with a solid high-contrast fallback for glass surfaces.
-class SolarGlass extends StatelessWidget {
-  const SolarGlass({
+class BlueGlass extends StatelessWidget {
+  const BlueGlass({
     super.key,
     required this.radius,
     required this.child,
@@ -103,11 +103,11 @@ class SolarGlass extends StatelessWidget {
     final solid = MediaQuery.highContrastOf(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
     final glassTop = dark
-        ? const Color(0xff2b2830)
+        ? const Color(0xff1c3455)
         : PersonalAppColors.pureWhite;
     final glassBottom = dark
         ? PersonalAppColors.nightSurface
-        : const Color(0xfffffdf5);
+        : const Color(0xffedf5ff);
     final surface = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: shape,
@@ -145,14 +145,14 @@ class SolarGlass extends StatelessWidget {
         borderRadius: shape,
         boxShadow: [
           BoxShadow(
-            color: PersonalAppColors.goldenShadow.withValues(
+            color: PersonalAppColors.blueShadow.withValues(
               alpha: dark ? .08 : .16,
             ),
             blurRadius: 24,
             offset: const Offset(0, 10),
           ),
           const BoxShadow(
-            color: Color(0x0a1a1814),
+            color: Color(0x0a142847),
             blurRadius: 7,
             offset: Offset(0, 2),
           ),

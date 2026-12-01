@@ -33,7 +33,7 @@ Future<void> showStudyGuide(
         style: deskType(
           context,
           13,
-          color: violet.ink,
+          color: cobalt.ink,
           weight: FontWeight.w800,
         ),
       ),
@@ -45,8 +45,8 @@ Future<void> showStudyGuide(
       const SizedBox(height: 10),
     ],
     DeskCard(
-      color: violet.surface,
-      border: violet.surface,
+      color: cobalt.surface,
+      border: cobalt.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -55,14 +55,14 @@ Future<void> showStudyGuide(
             style: deskType(
               context,
               12,
-              color: violet.ink,
+              color: cobalt.ink,
               weight: FontWeight.w800,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             guide.exercise,
-            style: deskType(context, 12, color: violet.ink, height: 1.55),
+            style: deskType(context, 12, color: cobalt.ink, height: 1.55),
           ),
         ],
       ),

@@ -508,9 +508,9 @@ class _NoteWarning extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     liveRegion: true,
     child: DeskCard(
-      color: peach.surface,
-      border: peach.surface,
-      child: Text(message, style: deskType(context, 12, color: peach.ink)),
+      color: danger.surface,
+      border: danger.surface,
+      child: Text(message, style: deskType(context, 12, color: danger.ink)),
     ),
   );
 }
