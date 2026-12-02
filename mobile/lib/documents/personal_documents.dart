@@ -67,4 +67,7 @@ class AndroidDocumentLibrary implements DocumentLibrary {
 
   @override
   Future<void> remove(String id) => _channel.invokeMethod<void>('remove', id);
+
+  Future<Uint8List?> readBytes(String id) =>
+      _channel.invokeMethod<Uint8List>('readBytes', id);
 }

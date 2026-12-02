@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app/theme/personal_blue_theme.dart';
 import 'campus/campus_calendar.dart';
 import 'campus/campus_events.dart';
+import 'cloud/study_cloud_controller.dart';
 import 'core/widgets/personal_glass_nav_dock.dart';
 import 'design.dart';
 import 'documents/personal_documents.dart';
@@ -52,6 +53,7 @@ class _StudyDeskAppState extends State<StudyDeskApp> {
   late final _nightTheme = deskTheme(brightness: Brightness.dark);
   late final Future<StudyData> _load;
   Workspace? _workspace;
+  StudyCloudController? _cloud;
   ReminderController? _reminders;
   CampusEventBook? _campusEvents;
   WelcomeVoice? _welcomeVoice;
@@ -73,7 +75,15 @@ class _StudyDeskAppState extends State<StudyDeskApp> {
     final prefs = await prefsReady;
     final events = await eventsReady;
     if (mounted) {
-      _workspace = Workspace(prefs);
+      final workspace = Workspace(prefs);
+      _workspace = workspace;
+      if (widget.data == null) {
+        final cloud = StudyCloudController(workspace: workspace);
+        _cloud = cloud;
+        workspace.onProgressChanged = (week, done) =>
+            unawaited(cloud.pushWeekProgress(week, done));
+        unawaited(cloud.initialize());
+      }
       _campusEvents = events;
       if (android) {
         _welcomeVoice = WelcomeVoice(prefs, const AndroidWelcomePlayer());
@@ -105,6 +115,7 @@ class _StudyDeskAppState extends State<StudyDeskApp> {
     _reminders?.dispose();
     _campusEvents?.dispose();
     _welcomeVoice?.dispose();
+    _cloud?.dispose();
     _workspace?.dispose();
     super.dispose();
   }
@@ -129,6 +140,7 @@ class _StudyDeskAppState extends State<StudyDeskApp> {
             ? DeskHome(
                 data: snapshot.data!,
                 workspace: _workspace!,
+                cloud: _cloud,
                 reminders: _reminders,
                 welcomeVoice: _welcomeVoice,
                 documents:
@@ -147,6 +159,7 @@ class DeskHome extends StatefulWidget {
     super.key,
     required this.data,
     required this.workspace,
+    this.cloud,
     this.reminders,
     this.documents,
     this.welcomeVoice,
@@ -154,6 +167,7 @@ class DeskHome extends StatefulWidget {
   });
   final StudyData data;
   final Workspace workspace;
+  final StudyCloudController? cloud;
   final ReminderController? reminders;
   final DocumentLibrary? documents;
   final WelcomeVoice? welcomeVoice;
@@ -360,6 +374,7 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
     (route) => AssistantPage(
       data: widget.data,
       workspace: widget.workspace,
+      cloud: widget.cloud,
       now: widget.now,
       initialQuery: query,
       openSettings: _openAiSettings,
@@ -491,6 +506,7 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
       initialFolder: _folder,
       documents: widget.documents,
       openCoach: _openCoach,
+      cloud: widget.cloud,
     ),
     PersonalTab.settings => SettingsPage(
       data: widget.data,
@@ -498,6 +514,7 @@ class _DeskHomeState extends State<DeskHome> with WidgetsBindingObserver {
       workspace: widget.workspace,
       reminders: widget.reminders,
       welcomeVoice: widget.welcomeVoice,
+      cloud: widget.cloud,
       openAiSettings: _openAiSettings,
     ),
   };

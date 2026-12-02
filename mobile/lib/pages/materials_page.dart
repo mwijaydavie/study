@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../cloud/study_cloud_controller.dart';
 import '../coach/worked_practice.dart';
 import '../design.dart';
 import '../documents/personal_documents.dart';
@@ -19,12 +20,14 @@ class MaterialsPage extends StatefulWidget {
     this.initialFolder = '',
     this.documents,
     this.openCoach,
+    this.cloud,
   });
   final StudyData data;
   final CampusClock clock;
   final String initialFolder;
   final DocumentLibrary? documents;
   final ValueChanged<String?>? openCoach;
+  final StudyCloudController? cloud;
 
   @override
   State<MaterialsPage> createState() => _MaterialsPageState();
@@ -194,6 +197,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
                   builder: (_) => PersonalDocumentsPage(
                     library: library,
                     clock: widget.clock,
+                    cloud: widget.cloud,
                   ),
                 ),
               ),
@@ -304,6 +308,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
                         folder: folder,
                         guides: widget.data.guides,
                         openCoach: widget.openCoach,
+                        cloud: widget.cloud,
                         quizSources:
                             widget.data.practiceQuiz?.sources.keys.toSet() ??
                             const {},
@@ -362,11 +367,13 @@ class _FolderCard extends StatelessWidget {
     required this.guides,
     required this.openCoach,
     required this.quizSources,
+    this.cloud,
   });
   final _Folder folder;
   final Map<String, StudyGuide> guides;
   final ValueChanged<String?>? openCoach;
   final Set<String> quizSources;
+  final StudyCloudController? cloud;
 
   VoidCallback? _practiceFor(StudyGuide? guide) {
     final source = guide?.quizSource;
@@ -436,6 +443,7 @@ class _FolderCard extends StatelessWidget {
                   context,
                   guides: guides,
                   practice: _practiceFor(item.guide),
+                  cloud: cloud,
                 ),
                 child: Row(
                   children: [
@@ -519,6 +527,7 @@ class _Resource {
     BuildContext context, {
     required Map<String, StudyGuide> guides,
     VoidCallback? practice,
+    StudyCloudController? cloud,
   }) {
     FocusManager.instance.primaryFocus?.unfocus();
     final document = file;
@@ -527,7 +536,7 @@ class _Resource {
       return;
     }
     if (pack case final workbook?) {
-      openWorkedPractice(context, workbook, guides: guides);
+      openWorkedPractice(context, workbook, guides: guides, cloud: cloud);
       return;
     }
     showStudyGuide(context, guide!, practice: practice);

@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import { ArrowUpRight, CalendarDays, Circle, CircleCheck, Clock3, ListChecks, Target } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, CalendarDays, Circle, CircleCheck, Clock3, Cloud, ListChecks, Target } from 'lucide-react';
 import plan from '../data/plan.json';
 import { days, duration, formatDuration } from '../schedule.js';
 import { CourseIcon, DownloadLink, downloads } from './ui.jsx';
+import { subscribeWeekProgress, saveWeekProgress } from '../services/firebase.js';
 
 const totalMinutes = plan.reduce((sum, block) => sum + duration(block), 0);
 const storageKey = 'studydesk:weekly-progress';
@@ -14,21 +15,48 @@ function readProgress() {
   } catch { return null; }
 }
 
-export default function StudyPlan({ clock }) {
+export default function StudyPlan({ clock, authState }) {
   const [saved, setSaved] = useState(readProgress);
   const [canSave, setCanSave] = useState(true);
+  const [cloudSynced, setCloudSynced] = useState(false);
   const { weekKey, weekLabel } = clock;
+  const uid = authState?.user?.uid || '';
+
+  useEffect(() => {
+    if (!uid) {
+      setCloudSynced(false);
+      return undefined;
+    }
+    return subscribeWeekProgress(
+      uid,
+      weekKey,
+      (remote) => {
+        setCloudSynced(true);
+        if (!remote) return;
+        const merged = { week: weekKey, done: remote.done };
+        setSaved(merged);
+        try { localStorage.setItem(storageKey, JSON.stringify(merged)); } catch {}
+      },
+      () => setCloudSynced(false),
+    );
+  }, [uid, weekKey]);
+
   const done = new Set(saved?.week === weekKey ? saved.done.filter((id) => plan.some((block) => block.id === id)) : []);
   const percentage = Math.round(done.size / plan.length * 100);
+
   function toggle(id) {
     if (done.has(id)) done.delete(id);
     else done.add(id);
-    const state = { week: weekKey, done: [...done] };
+    const nextDone = [...done];
+    const state = { week: weekKey, done: nextDone };
     setSaved(state);
     try {
       localStorage.setItem(storageKey, JSON.stringify(state));
       setCanSave(true);
     } catch { setCanSave(false); }
+    if (uid) {
+      saveWeekProgress(uid, weekKey, nextDone).catch(() => {});
+    }
   }
 
   return <>
@@ -71,7 +99,10 @@ export default function StudyPlan({ clock }) {
           <p className="eyebrow"><Target size={16} /> THIS WEEK</p>
           <h2>{done.size}<span> / {plan.length} done</span></h2>
           <progress aria-label="Study blocks completed" value={done.size} max={plan.length} />
-          <p>{percentage}% complete <span className="inline-dot" /> {canSave ? 'Saved on this device' : 'Progress is not saved'}</p>
+          <p>
+            {percentage}% complete <span className="inline-dot" />{' '}
+            {uid && cloudSynced ? <><Cloud size={13} aria-hidden="true" /> Synced to cloud</> : canSave ? 'Saved on this device' : 'Progress is not saved'}
+          </p>
         </section>
         <section className="snapshot-card method-card">
           <h2>A simple study routine</h2>

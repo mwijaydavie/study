@@ -1,19 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../cloud/cloud_config.dart';
+import '../cloud/cloudinary_client.dart';
+import '../cloud/study_ai_client.dart';
+import '../cloud/study_cloud_controller.dart';
 import '../design.dart';
 import '../documents/personal_documents.dart';
 import '../study_data.dart';
 import '../ui/desk_motion.dart';
+import 'ai_study_kit_sheet.dart';
+import 'cloud_account_page.dart';
 
 class PersonalDocumentsPage extends StatefulWidget {
   const PersonalDocumentsPage({
     super.key,
     required this.library,
     required this.clock,
+    this.cloud,
   });
   final DocumentLibrary library;
   final CampusClock clock;
+  final StudyCloudController? cloud;
 
   @override
   State<PersonalDocumentsPage> createState() => _PersonalDocumentsPageState();
@@ -125,6 +133,182 @@ class _PersonalDocumentsPageState extends State<PersonalDocumentsPage> {
     });
   }
 
+  Future<void> _requestCloudBackup(PersonalDocument file) async {
+    final cloud = widget.cloud;
+    if (cloud == null) return;
+    if (!cloud.isSignedIn) {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => CloudAccountPage(cloud: cloud, clock: widget.clock),
+        ),
+      );
+      return;
+    }
+    var selectedCourse = 'FN200';
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) => AlertDialog(
+          scrollable: true,
+          title: const Text('Back up to Cloudinary?'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Upload "${file.name}" (${file.sizeLabel}) to Cloudinary (${StudyCloudConfig.cloudinaryCloudName} · preset ${StudyCloudConfig.cloudinaryUploadPreset}) and sync its receipt with your StudyDesk web app.',
+              ),
+              const SizedBox(height: 12),
+              DropdownButtonFormField<String>(
+                initialValue: selectedCourse,
+                decoration: const InputDecoration(
+                  labelText: 'Course folder',
+                  border: OutlineInputBorder(),
+                ),
+                items: [
+                  for (final c in StudyCloudConfig.courses)
+                    DropdownMenuItem(value: c.id, child: Text(c.label)),
+                ],
+                onChanged: (v) {
+                  if (v != null) setDialogState(() => selectedCourse = v);
+                },
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialog).pop(false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialog).pop(true),
+              child: const Text('Upload to Cloudinary'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || confirmed != true) return;
+    await _run(() async {
+      final lib = widget.library;
+      if (lib is! AndroidDocumentLibrary) {
+        _notice('Cloud upload requires Android document vault access.');
+        return;
+      }
+      final bytes = await lib.readBytes(file.id);
+      if (bytes == null || bytes.isEmpty) {
+        _notice('Could not read local file bytes.');
+        return;
+      }
+      await cloud.uploadLocalDocument(
+        document: file,
+        bytes: bytes,
+        course: selectedCourse,
+      );
+      _notice('Backed up "${file.name}" to Cloudinary ($selectedCourse).');
+    });
+  }
+
+  Future<void> _analyzeCloudDoc(CloudStudyDocument doc) async {
+    final cloud = widget.cloud;
+    if (cloud == null) return;
+    await _run(() async {
+      final kit = await cloud.analyzeCloudDocument(doc, language: 'sw');
+      if (!mounted) return;
+      await showAiStudyKit(
+        context,
+        title: doc.name,
+        subtitle: '${doc.course} · Synced AI Study Kit',
+        kit: kit,
+      );
+    });
+  }
+
+  Future<void> _removeCloudDoc(CloudStudyDocument doc) async {
+    final cloud = widget.cloud;
+    if (cloud == null) return;
+    final allowed = await _confirm(
+      'Remove cloud backup?',
+      'Removes "${doc.name}" from your StudyDesk cloud vault. Your local copy on this phone is not deleted.',
+      'Remove cloud copy',
+    );
+    if (!mounted || !allowed) return;
+    await _run(() async {
+      await cloud.removeCloudDocument(doc);
+      _notice('Removed "${doc.name}" from cloud vault.');
+    });
+  }
+
+  Widget _cloudCard(CloudStudyDocument doc) => DeskCard(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            DeskGlyph(
+              doc.resourceType == 'image'
+                  ? Icons.image_outlined
+                  : Icons.cloud_done_outlined,
+              tones: sky,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    doc.name,
+                    style: deskType(context, 14, weight: FontWeight.w800),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${doc.course} · ${doc.format.toUpperCase()} · ${doc.sizeLabel} · Cloudinary',
+                    style: deskType(context, 11, color: DeskColors.muted),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 4,
+          children: [
+            if (doc.hasAiKit)
+              FilledButton.tonalIcon(
+                onPressed: _busy
+                    ? null
+                    : () => showAiStudyKit(
+                        context,
+                        title: doc.name,
+                        subtitle: '${doc.course} · Saved AI Study Kit',
+                        kit: StudyAnalysisKit(
+                          summary: doc.aiSummary!,
+                          keyPoints: doc.aiKeyPoints,
+                          quiz: doc.aiQuiz,
+                          model: 'gemini-2.5-flash',
+                        ),
+                      ),
+                icon: const Icon(Icons.auto_awesome_rounded, size: 16),
+                label: const Text('Study Kit'),
+              ),
+            if (doc.canAiScan)
+              TextButton.icon(
+                onPressed: _busy ? null : () => _analyzeCloudDoc(doc),
+                icon: const Icon(Icons.auto_awesome_outlined, size: 16),
+                label: Text(doc.hasAiKit ? 'Re-scan AI' : 'AI Summary & Quiz'),
+              ),
+            TextButton(
+              onPressed: _busy ? null : () => _removeCloudDoc(doc),
+              child: const Text('Remove cloud'),
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+
   Future<bool> _confirm(String title, String body, String action) async =>
       await showDialog<bool>(
         context: context,
@@ -191,6 +375,12 @@ class _PersonalDocumentsPageState extends State<PersonalDocumentsPage> {
               onPressed: _busy ? null : () => _requestShare(file),
               child: const Text('Share copy'),
             ),
+            if (widget.cloud != null)
+              TextButton.icon(
+                onPressed: _busy ? null : () => _requestCloudBackup(file),
+                icon: const Icon(Icons.cloud_upload_outlined, size: 16),
+                label: const Text('Back up'),
+              ),
             TextButton(
               onPressed: _busy ? null : () => _requestRemoval(file),
               child: const Text('Remove'),
@@ -238,9 +428,11 @@ class _PersonalDocumentsPageState extends State<PersonalDocumentsPage> {
               label: const Text('Add file'),
             ),
             const SizedBox(height: 8),
-            const MetaLabel(
+            MetaLabel(
               Icons.lock_outline,
-              'Files stay on this phone. Cloudinary backup is not connected.',
+              widget.cloud == null
+                  ? 'Files stay on this phone. Cloudinary backup is not connected.'
+                  : 'Files stay on this phone until you explicitly tap Back up to Cloudinary.',
             ),
             const SizedBox(height: 7),
             const MetaLabel(
@@ -277,6 +469,48 @@ class _PersonalDocumentsPageState extends State<PersonalDocumentsPage> {
                   _fileCard(file),
                   const SizedBox(height: 8),
                 ],
+            if (widget.cloud case final cloud?) ...[
+              const SizedBox(height: 16),
+              ListenableBuilder(
+                listenable: cloud,
+                builder: (context, _) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SectionTitle(
+                      'Cloud vault (Cloudinary)',
+                      cloud.isSignedIn
+                          ? 'Synced across Android APK & Web · ${cloud.documents.length} file(s)'
+                          : 'Sign in to view files uploaded from Web or back up local PDFs.',
+                    ),
+                    const SizedBox(height: 8),
+                    if (!cloud.isSignedIn)
+                      OutlinedButton.icon(
+                        onPressed: () => Navigator.of(context).push<void>(
+                          MaterialPageRoute(
+                            builder: (_) => CloudAccountPage(
+                              cloud: cloud,
+                              clock: widget.clock,
+                            ),
+                          ),
+                        ),
+                        icon: const Icon(Icons.cloud_outlined, size: 18),
+                        label: const Text('Sign in to Cloud Sync'),
+                      )
+                    else if (cloud.documents.isEmpty)
+                      const DeskCard(
+                        child: Text(
+                          'No cloud backups yet. Tap Back up on any local file or upload from the StudyDesk website.',
+                        ),
+                      )
+                    else
+                      for (final doc in cloud.documents) ...[
+                        _cloudCard(doc),
+                        const SizedBox(height: 8),
+                      ],
+                  ],
+                ),
+              ),
+            ],
           ],
         ),
       ),

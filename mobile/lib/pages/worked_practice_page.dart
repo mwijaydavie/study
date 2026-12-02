@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../cloud/study_ai_client.dart';
+import '../cloud/study_cloud_controller.dart';
 import '../coach/worked_practice.dart';
 import '../design.dart';
 import '../study_data.dart';
@@ -10,10 +12,15 @@ Future<void> openWorkedPractice(
   WorkedPractice pack, {
   int? number,
   Map<String, StudyGuide> guides = const {},
+  StudyCloudController? cloud,
 }) => Navigator.of(context).push<void>(
   MaterialPageRoute<void>(
-    builder: (_) =>
-        WorkedPracticePage(pack: pack, number: number, guides: guides),
+    builder: (_) => WorkedPracticePage(
+      pack: pack,
+      number: number,
+      guides: guides,
+      cloud: cloud,
+    ),
   ),
 );
 
@@ -23,11 +30,13 @@ class WorkedPracticePage extends StatefulWidget {
     required this.pack,
     this.number,
     this.guides = const {},
+    this.cloud,
   });
 
   final WorkedPractice pack;
   final int? number;
   final Map<String, StudyGuide> guides;
+  final StudyCloudController? cloud;
 
   @override
   State<WorkedPracticePage> createState() => _WorkedPracticePageState();
@@ -39,12 +48,47 @@ class _WorkedPracticePageState extends State<WorkedPracticePage> {
   late int _index = widget.pack.questionIndex(widget.number ?? 1) ?? 0;
   var _mode = _SolutionMode.hidden;
   int _step = 0;
+  bool _aiBusy = false;
+  String? _aiError;
+  WorkedAiExplanation? _aiExplanation;
 
   void _choose(int index) => setState(() {
     _index = index;
     _mode = _SolutionMode.hidden;
     _step = 0;
+    _aiExplanation = null;
+    _aiError = null;
   });
+
+  Future<void> _askAi(WorkedQuestion item, String language) async {
+    final cloud = widget.cloud;
+    if (cloud == null || _aiBusy) return;
+    setState(() {
+      _aiBusy = true;
+      _aiError = null;
+    });
+    try {
+      final packId = widget.pack.code == 'FN200'
+          ? financePracticeId
+          : simplexPracticeId;
+      final explanation = await cloud.explainWorkedLesson(
+        packId: packId,
+        item: item,
+        source: widget.pack.source,
+        language: language,
+      );
+      if (mounted) setState(() => _aiExplanation = explanation);
+    } catch (e) {
+      if (mounted) {
+        setState(
+          () => _aiError =
+              'Could not reach EC2 n8n AI tutor. Your offline worked steps remain available.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _aiBusy = false);
+    }
+  }
 
   String? _formulaClue(WorkedQuestion item) => switch (item.topic) {
     'Simple interest' =>
@@ -195,11 +239,95 @@ class _WorkedPracticePageState extends State<WorkedPracticePage> {
                                   : 'Show worked solution',
                             ),
                           ),
+                          if (widget.cloud != null) ...[
+                            TextButton.icon(
+                              onPressed: _aiBusy
+                                  ? null
+                                  : () => _askAi(item, 'sw'),
+                              icon: const Icon(
+                                Icons.auto_awesome_outlined,
+                                size: 17,
+                              ),
+                              label: Text(
+                                _aiBusy ? 'Explaining…' : 'AI Explain (SW)',
+                              ),
+                            ),
+                            TextButton.icon(
+                              onPressed: _aiBusy
+                                  ? null
+                                  : () => _askAi(item, 'en'),
+                              icon: const Icon(
+                                Icons.auto_awesome_outlined,
+                                size: 17,
+                              ),
+                              label: const Text('AI (EN)'),
+                            ),
+                          ],
                         ],
                       ),
                     ],
                   ),
                 ),
+                if (_aiError case final err?) ...[
+                  const SizedBox(height: 8),
+                  DeskCard(
+                    color: danger.surface,
+                    border: danger.surface,
+                    child: Text(
+                      err,
+                      style: deskType(context, 12, color: danger.ink),
+                    ),
+                  ),
+                ],
+                if (_aiExplanation case final ai?) ...[
+                  const SizedBox(height: 8),
+                  DeskCard(
+                    color: blue.surface,
+                    border: blue.surface,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        MetaLabel(
+                          Icons.auto_awesome_rounded,
+                          'AI TUTOR · ${ai.model.toUpperCase()} (EC2 N8N)',
+                          color: blue.ink,
+                        ),
+                        const SizedBox(height: 6),
+                        SelectableText(
+                          ai.concept,
+                          style: deskType(
+                            context,
+                            13.5,
+                            weight: FontWeight.w700,
+                            height: 1.45,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        for (var i = 0; i < ai.steps.length; i++) ...[
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: SelectableText(
+                              '${i + 1}. ${ai.steps[i]}',
+                              style: deskType(context, 13, height: 1.45),
+                            ),
+                          ),
+                        ],
+                        if (ai.check.isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            'Check: ${ai.check}',
+                            style: deskType(
+                              context,
+                              12.5,
+                              weight: FontWeight.w700,
+                              color: cobalt.ink,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
                 if (guided) ...[
                   const SizedBox(height: 8),
                   Semantics(

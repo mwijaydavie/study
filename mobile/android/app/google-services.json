@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "791108995083",
+    "project_id": "studydesk-uaut",
+    "storage_bucket": "studydesk-uaut.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:791108995083:android:71d74700a25e03a0e51f0e",
+        "android_client_info": {
+          "package_name": "tz.altraware.studydesk"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "791108995083-fhsn4avjekanat4sinpb3ovkmd8du18v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "tz.altraware.studydesk",
+            "certificate_hash": "0f49c9e5a6fbfe585d656ca71f5854b93566abb1"
+          }
+        },
+        {
+          "client_id": "791108995083-advgf9t4as2jl4olfn8jql5l8rmff8c1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_6pRowgtyf7X4-83r9KWG9Wm3xmcu5Sk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "791108995083-advgf9t4as2jl4olfn8jql5l8rmff8c1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

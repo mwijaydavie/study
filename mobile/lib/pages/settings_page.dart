@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../cloud/study_cloud_controller.dart';
 import '../design.dart';
 import '../reminders/reminders.dart';
 import '../study_data.dart';
 import '../ui/welcome_voice.dart';
 import '../workspace.dart';
 import 'campus_events_page.dart';
+import 'cloud_account_page.dart';
 import 'reminders_page.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -17,6 +19,7 @@ class SettingsPage extends StatelessWidget {
     required this.openAiSettings,
     this.reminders,
     this.welcomeVoice,
+    this.cloud,
   });
   final StudyData data;
   final CampusClock clock;
@@ -24,6 +27,7 @@ class SettingsPage extends StatelessWidget {
   final VoidCallback openAiSettings;
   final ReminderController? reminders;
   final WelcomeVoice? welcomeVoice;
+  final StudyCloudController? cloud;
 
   Future<void> _clearWeek(BuildContext context) async {
     final confirm = await showDialog<bool>(
@@ -72,6 +76,32 @@ class SettingsPage extends StatelessWidget {
           onTap: openAiSettings,
         ),
       ),
+      if (cloud case final controller?) ...[
+        const SizedBox(height: 10),
+        ListenableBuilder(
+          listenable: controller,
+          builder: (context, _) => DeskCard(
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              key: const Key('cloud-sync-settings'),
+              leading: const DeskGlyph(Icons.cloud_done_outlined, tones: sky),
+              title: const Text('Cloud Sync & Account'),
+              subtitle: Text(
+                controller.isSignedIn
+                    ? 'Synced as ${controller.user?.email ?? 'StudyDesk owner'} · ${controller.documents.length} cloud file(s)'
+                    : 'Sign in for Firebase sync, Cloudinary vault & EC2 n8n AI',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) =>
+                      CloudAccountPage(cloud: controller, clock: clock),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
       const SizedBox(height: 12),
       DeskCard(
         child: Column(

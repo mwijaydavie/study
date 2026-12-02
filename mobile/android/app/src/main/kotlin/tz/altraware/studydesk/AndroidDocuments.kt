@@ -27,6 +27,11 @@ internal class AndroidDocuments(private val activity: Activity) {
                 vault.remove(requireId(call.arguments))
                 null
             }
+            "readBytes" -> onWorker(result, "document_read") {
+                val doc = vault.find(requireId(call.arguments))
+                if (doc.file.length() > 20L * 1024 * 1024) throw DocumentFailure("document_too_large")
+                doc.file.readBytes()
+            }
             "open", "share" -> handoff(result, call.arguments, share = call.method == "share")
             else -> result.notImplemented()
         }

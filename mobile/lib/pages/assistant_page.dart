@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app/theme/personal_blue_theme.dart';
+import '../cloud/study_ai_client.dart';
+import '../cloud/study_cloud_controller.dart';
 import '../coach/assistant_preferences.dart';
 import '../coach/desk_answers.dart';
 import '../coach/knowledge_search.dart';
@@ -22,6 +24,7 @@ class AssistantPage extends StatefulWidget {
     required this.openSchedule,
     required this.openFolder,
     required this.openCoach,
+    this.cloud,
     this.initialQuery = '',
   });
   final StudyData data;
@@ -30,6 +33,7 @@ class AssistantPage extends StatefulWidget {
   final VoidCallback openSettings, openSchedule;
   final ValueChanged<String> openFolder;
   final ValueChanged<String?> openCoach;
+  final StudyCloudController? cloud;
   final String initialQuery;
 
   @override
@@ -40,6 +44,10 @@ class _AssistantPageState extends State<AssistantPage> {
   late final _input = TextEditingController(text: widget.initialQuery);
   late var _query = widget.initialQuery.trim();
   String? _pinStatus;
+  String _aiLang = 'sw';
+  bool _aiBusy = false;
+  String? _aiError;
+  StudyAiReply? _aiReply;
 
   void _run(String query) {
     FocusScope.of(context).unfocus();
@@ -50,7 +58,38 @@ class _AssistantPageState extends State<AssistantPage> {
     setState(() {
       _query = query.trim();
       _pinStatus = null;
+      _aiError = null;
+      _aiReply = null;
     });
+  }
+
+  Future<void> _askOnlineAi(String language) async {
+    final cloud = widget.cloud;
+    final question = _query.isNotEmpty ? _query : _input.text.trim();
+    if (cloud == null || question.isEmpty || _aiBusy) return;
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _query = question;
+      _aiLang = language;
+      _aiBusy = true;
+      _aiError = null;
+    });
+    try {
+      final reply = await cloud.askTutor(
+        message: question,
+        language: language,
+      );
+      if (mounted) setState(() => _aiReply = reply);
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => _aiError =
+              'Could not reach EC2 n8n AI hub. Offline guides and timetable remain available.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _aiBusy = false);
+    }
   }
 
   Future<void> _pin() async {
@@ -215,6 +254,7 @@ class _AssistantPageState extends State<AssistantPage> {
       pack,
       number: item?.number,
       guides: widget.data.guides,
+      cloud: widget.cloud,
     ),
   );
 
@@ -376,6 +416,85 @@ class _AssistantPageState extends State<AssistantPage> {
                         const SizedBox(height: 7),
                       ],
                       if (intent == DeskIntent.unknown) _capture(prefs),
+                    ],
+                    if (widget.cloud != null) ...[
+                      const SizedBox(height: 8),
+                      DeskCard(
+                        color: blue.surface,
+                        border: blue.surface,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            MetaLabel(
+                              Icons.auto_awesome_rounded,
+                              'EC2 N8N AI STUDY TUTOR',
+                              color: blue.ink,
+                            ),
+                            const SizedBox(height: 6),
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 4,
+                              children: [
+                                FilledButton.tonalIcon(
+                                  onPressed: _aiBusy
+                                      ? null
+                                      : () => _askOnlineAi('sw'),
+                                  icon: const Icon(
+                                    Icons.auto_awesome_outlined,
+                                    size: 16,
+                                  ),
+                                  label: Text(
+                                    _aiBusy && _aiLang == 'sw'
+                                        ? 'Thinking…'
+                                        : 'Ask AI (Swanglish)',
+                                  ),
+                                ),
+                                OutlinedButton.icon(
+                                  onPressed: _aiBusy
+                                      ? null
+                                      : () => _askOnlineAi('en'),
+                                  icon: const Icon(
+                                    Icons.translate_rounded,
+                                    size: 16,
+                                  ),
+                                  label: Text(
+                                    _aiBusy && _aiLang == 'en'
+                                        ? 'Thinking…'
+                                        : 'Ask AI (English)',
+                                  ),
+                                ),
+                              ],
+                            ),
+                            if (_aiError case final err?) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                err,
+                                style: deskType(
+                                  context,
+                                  12,
+                                  color: danger.ink,
+                                ),
+                              ),
+                            ],
+                            if (_aiReply case final ai?) ...[
+                              const SizedBox(height: 10),
+                              SelectableText(
+                                ai.reply,
+                                style: deskType(context, 13, height: 1.5),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                '${ai.model} · ${ai.provider}',
+                                style: deskType(
+                                  context,
+                                  10.5,
+                                  color: DeskColors.muted,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
                     ],
                   ],
                   if (_query.isEmpty &&

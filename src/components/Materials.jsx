@@ -4,6 +4,7 @@ import { courses } from '../schedule.js';
 import guides from '../data/guides.json';
 import practice from '../data/worked-practice.json';
 import WorkedPractice from './WorkedPractice.jsx';
+import CloudVault from './CloudVault.jsx';
 import { CourseIcon, downloads, Modal } from './ui.jsx';
 
 const workbook = (id, meta) => ({ workbook: id, label: practice[id].title, meta });
@@ -59,7 +60,7 @@ function ResourceItem({ item, onOpen }) {
   return <li>{href ? <a className="resource-link" href={href} download>{content}</a> : <button className="resource-link" type="button" onClick={() => onOpen(guide ?? workbook)}>{content}</button>}</li>;
 }
 
-export default function Materials({ selected, routeGuide }) {
+export default function Materials({ selected, routeGuide, authState, onOpenAuth }) {
   const [query, setQuery] = useState('');
   const [opened, setOpened] = useState(null);
   const linked = routeGuide && folders.find(({ id }) => id === selected)?.items.some(({ guide, workbook }) => (guide ?? workbook) === routeGuide) && routeGuide;
@@ -76,11 +77,12 @@ export default function Materials({ selected, routeGuide }) {
       <div className="hero-copy">
         <span className="hero-label"><FolderOpen size={17} /> STUDY LIBRARY</span>
         <h1 id="page-title">My materials<span>.</span></h1>
-        <p>Course folders, simple explanations, and editable files.</p>
+        <p>Course folders, simple explanations, cloud uploads, and AI study kits.</p>
         <div className="hero-meta"><BookOpen size={16} /> Semester 1 <span className="inline-dot" /> 2026/27</div>
       </div>
       <div className="hero-emblem" aria-hidden="true"><FolderOpen size={150} strokeWidth={1.15} /></div>
     </section>
+    {authState && <CloudVault authState={authState} selectedCourse={selected} onOpenAuth={onOpenAuth} />}
     <section className="materials-section" aria-labelledby="folders-heading">
       <div className="section-heading materials-heading">
         <div><h2 id="folders-heading">Course folders</h2><p>Revision guides and downloads. Original handouts are kept private and are not bundled.</p></div>
@@ -102,7 +104,7 @@ export default function Materials({ selected, routeGuide }) {
         <div className="library-empty" role="status"><Search size={26} /><h3>No matching folders</h3><p>Try a different topic or clear the search.</p><button className="button secondary" type="button" onClick={() => setQuery('')}>Clear search</button></div>}
     </section>
     {resource && (practice[resource]
-      ? <WorkedPractice key={resource} pack={practice[resource]} onClose={closeResource} />
+      ? <WorkedPractice key={resource} packId={resource} pack={practice[resource]} authState={authState} onClose={closeResource} />
       : <Guide guide={guides[resource]} onClose={closeResource} />)}
   </>;
 }

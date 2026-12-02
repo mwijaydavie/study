@@ -48,6 +48,7 @@ class Workspace extends ChangeNotifier {
   ScheduleView? _viewOverride;
   String? _weekKey;
   Set<String> _done = <String>{};
+  void Function(String week, Set<String> done)? onProgressChanged;
 
   ScheduleView get view => _viewOverride ?? defaultView;
   Set<String> doneFor(String week) =>
@@ -116,12 +117,27 @@ class Workspace extends ChangeNotifier {
     }
     if (!_done.add(id)) _done.remove(id);
     notifyListeners();
+    onProgressChanged?.call(week, Set.unmodifiable(_done));
     return _saveProgress();
   }
 
   Future<void> clearWeek(String week) {
     if (_weekKey != week) return Future.value();
     _done.clear();
+    notifyListeners();
+    onProgressChanged?.call(week, const <String>{});
+    return _saveProgress();
+  }
+
+  Future<void> mergeRemoteWeek(String week, Set<String> remoteDone) {
+    if (_disposed) return Future.value();
+    if (_weekKey == week &&
+        _done.length == remoteDone.length &&
+        _done.containsAll(remoteDone)) {
+      return Future.value();
+    }
+    _weekKey = week;
+    _done = Set<String>.of(remoteDone);
     notifyListeners();
     return _saveProgress();
   }

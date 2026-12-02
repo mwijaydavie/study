@@ -1,15 +1,95 @@
 {
-  "firestore": { "rules": "firestore.rules" },
+  "auth": {
+    "providers": {
+      "anonymous": false,
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "StudyDesk UAUT",
+        "supportEmail": "davidbyanmwijage@gmail.com",
+        "authorizedRedirectUris": [
+          "https://studydesk-uaut.firebaseapp.com/__/auth/handler",
+          "https://studydesk-uaut.web.app/__/auth/handler",
+          "http://localhost:5173",
+          "http://localhost:4173"
+        ]
+      }
+    }
+  },
+  "firestore": {
+    "database": "(default)",
+    "location": "europe-west1",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "/sw.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/index.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false
+  },
   "functions": {
     "source": "backend",
     "codebase": "studydesk-owner",
     "runtime": "nodejs22",
-    "ignore": ["node_modules", ".git", "firebase-debug.log", "firebase-debug.*.log", "*.local", ".secret.local", "*-service-account*.json", "*-firebase-adminsdk-*.json", "serviceAccountKey.json", "test", "bundle-content.mjs"],
-    "predeploy": ["npm --prefix \"$RESOURCE_DIR\" run bundle:content"]
+    "ignore": [
+      "node_modules",
+      ".git",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "*.local",
+      ".secret.local",
+      "*-service-account*.json",
+      "*-firebase-adminsdk-*.json",
+      "serviceAccountKey.json",
+      "test",
+      "bundle-content.mjs"
+    ],
+    "predeploy": [
+      "npm --prefix \"$RESOURCE_DIR\" run bundle:content"
+    ]
   },
   "emulators": {
-    "auth": { "port": 9099 },
-    "firestore": { "port": 8080 },
-    "functions": { "port": 5001 }
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "functions": {
+      "port": 5001
+    },
+    "hosting": {
+      "port": 5000
+    }
   }
 }

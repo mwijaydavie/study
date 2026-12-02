@@ -1,19 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDownToLine, ArrowUpRight, BookOpen, CalendarDays, Check, ChevronRight, CircleCheck, CloudDownload, FolderOpen, Globe2, GraduationCap, House, Info, ListChecks, Moon, RefreshCw, Share, Smartphone, Sun, WifiOff } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpRight, BookOpen, CalendarDays, Check, ChevronRight, CircleCheck, Cloud, CloudDownload, FolderOpen, Globe2, GraduationCap, House, Info, ListChecks, Moon, RefreshCw, Share, Smartphone, Sparkles, Sun, WifiOff } from 'lucide-react';
 import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import '@fontsource-variable/space-grotesk/wght.css';
 import './styles.css';
 import './studio.css';
 import './worked-practice.css';
+import './cloud-ai.css';
 import { courses, eatClock } from './schedule.js';
 import { useOffline } from './hooks/useOffline.js';
 import { useAppearance, useMedia } from './hooks/useAppearance.js';
+import { useAuth } from './hooks/useAuth.js';
 import { Modal } from './components/ui.jsx';
 import Timetable from './components/Timetable.jsx';
 import StudyPlan from './components/StudyPlan.jsx';
 import Materials from './components/Materials.jsx';
 import Home from './components/Home.jsx';
+import StudyAi from './components/StudyAi.jsx';
+import AuthDialog from './components/AuthDialog.jsx';
 import { AppearanceDialog, Welcome, shouldPlayWelcome } from './components/Welcome.jsx';
 
 const navigation = [
@@ -21,6 +25,7 @@ const navigation = [
   { id: 'timetable', title: 'Timetable', icon: CalendarDays },
   { id: 'plan', title: 'Study plan', icon: ListChecks },
   { id: 'materials', title: 'Materials', icon: FolderOpen },
+  { id: 'ai', title: 'AI Coach', icon: Sparkles },
 ];
 const standalone = () => matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 const insideFrame = window.top !== window.self;
@@ -47,14 +52,18 @@ function Navigation({ active, mobile = false }) {
   </nav>;
 }
 
-function Sidebar({ active }) {
+function Sidebar({ active, user, onOpenAuth }) {
+  const initials = (user?.displayName || 'Mwijay Davie').split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() || '').join('') || 'MD';
   return <aside className="sidebar" aria-label="StudyDesk workspace">
     <Brand />
     <p className="side-label">WORKSPACE</p>
     <Navigation active={active} />
     <div className="sidebar-bottom">
       <div className="semester-tag"><span className="square-icon"><GraduationCap size={19} /></span><div><strong>BIT Year 2</strong><span>UAUT · Semester 1</span></div></div>
-      <div className="profile"><span className="avatar">MD</span><div><strong>Mwijay Davie</strong><span>2026/27 academic year</span></div></div>
+      <button type="button" className="profile" style={{ width: '100%', textAlign: 'left', background: 'transparent', border: 0 }} onClick={onOpenAuth}>
+        <span className="avatar">{initials}</span>
+        <div><strong>{user?.displayName || 'Mwijay Davie'}</strong><span>{user ? 'Cloud sync on' : 'Sign in to sync'}</span></div>
+      </button>
     </div>
   </aside>;
 }
@@ -95,8 +104,10 @@ function UpdateNotice({ state, onUpdate }) {
 function App() {
   const [{ current, selected, guide }, setRoute] = useState(readRoute);
   const { appearance, theme, choose } = useAppearance();
+  const authState = useAuth();
   const reduceMotion = useMedia('(prefers-reduced-motion: reduce)');
   const [showAppearance, setShowAppearance] = useState(false);
+  const [showAuth, setShowAuth] = useState(false);
   const [welcome, setWelcome] = useState(() => shouldPlayWelcome(current.id, reduceMotion));
   const finishWelcome = useCallback(() => setWelcome(false), []);
   useEffect(() => {
@@ -168,7 +179,7 @@ function App() {
   const ThemeIcon = theme === 'dark' ? Moon : Sun;
   return <div className="app-shell">
     <a href="#main-content" className="skip-link" onClick={(event) => { event.preventDefault(); document.getElementById('main-content').focus(); }}>Skip to main content</a>
-    <Sidebar active={page} />
+    <Sidebar active={page} user={authState.user} onOpenAuth={() => setShowAuth(true)} />
     <div className="app-workspace">
       <header className="topbar">
         <div className="topbar-inner">
@@ -177,6 +188,19 @@ function App() {
           <div className="topbar-actions">
             <span className="timezone-label" title="East Africa Time, UTC+3"><Globe2 size={16} /> Dar es Salaam <span className="inline-dot" /> EAT</span>
             {offlineReady && <span className="offline-badge" role="status" title="The current version is saved on this device"><CircleCheck size={15} aria-hidden="true" /> Offline ready</span>}
+            <button className="auth-pill" type="button" onClick={() => setShowAuth(true)}>
+              {authState.user ? (
+                <>
+                  <span className="auth-avatar">{(authState.user.displayName || authState.user.email || 'M')[0].toUpperCase()}</span>
+                  <span>Synced</span>
+                </>
+              ) : (
+                <>
+                  <Cloud size={15} aria-hidden="true" />
+                  <span>Sign in</span>
+                </>
+              )}
+            </button>
             <button className="toolbar-icon" type="button" aria-label="Appearance" title="Appearance" onClick={() => setShowAppearance(true)}><ThemeIcon size={18} aria-hidden="true" /></button>
             <button className="button install-button" type="button" onClick={install} aria-label={installed ? 'App installed' : 'Install app'}>
               {installed ? <Check size={17} /> : <ArrowDownToLine size={17} />}<span>{installed ? 'App installed' : 'Install app'}</span>
@@ -190,8 +214,9 @@ function App() {
         <div className="page-enter" key={page}>
           {page === 'home' && <Home clock={clock} still={reduceMotion || welcome} />}
           {page === 'timetable' && <Timetable clock={clock} />}
-          {page === 'plan' && <StudyPlan clock={clock} />}
-          {page === 'materials' && <Materials selected={selected} routeGuide={guide} />}
+          {page === 'plan' && <StudyPlan clock={clock} authState={authState} />}
+          {page === 'materials' && <Materials selected={selected} routeGuide={guide} authState={authState} onOpenAuth={() => setShowAuth(true)} />}
+          {page === 'ai' && <StudyAi authState={authState} onOpenAuth={() => setShowAuth(true)} />}
         </div>
         <footer className="page-footer"><span>StudyDesk <span className="inline-dot" /> UAUT BIT Year 2</span><span>Campus time · EAT (UTC+3)</span></footer>
       </main>
@@ -199,6 +224,7 @@ function App() {
     <Navigation active={page} mobile />
     {welcome && !reduceMotion && page === 'home' && <Welcome onFinish={finishWelcome} />}
     {showAppearance && <AppearanceDialog appearance={appearance} choose={choose} reduceMotion={reduceMotion} replay={replayWelcome} onClose={() => setShowAppearance(false)} />}
+    {showAuth && <AuthDialog authState={authState} onClose={() => setShowAuth(false)} />}
     {showInstall && <InstallDialog installed={installed} offlineStatus={offlineStatus} onClose={() => setShowInstall(false)} />}
   </div>;
 }
