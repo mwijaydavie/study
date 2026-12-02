@@ -21,11 +21,11 @@ import AuthDialog from './components/AuthDialog.jsx';
 import { AppearanceDialog, Welcome, shouldPlayWelcome } from './components/Welcome.jsx';
 
 const navigation = [
-  { id: 'home', title: 'Home', icon: House },
-  { id: 'timetable', title: 'Timetable', icon: CalendarDays },
-  { id: 'plan', title: 'Study plan', icon: ListChecks },
-  { id: 'materials', title: 'Materials', icon: FolderOpen },
-  { id: 'ai', title: 'AI Coach', icon: Sparkles },
+  { id: 'home', title: 'Home', shortTitle: 'Home', icon: House },
+  { id: 'timetable', title: 'Timetable', shortTitle: 'Classes', icon: CalendarDays },
+  { id: 'plan', title: 'Study plan', shortTitle: 'Plan', icon: ListChecks },
+  { id: 'materials', title: 'Materials', shortTitle: 'Files', icon: FolderOpen },
+  { id: 'ai', title: 'AI Coach', shortTitle: 'AI', icon: Sparkles },
 ];
 const standalone = () => matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 const insideFrame = window.top !== window.self;
@@ -46,8 +46,8 @@ function Brand({ offlineReady = false }) {
 
 function Navigation({ active, mobile = false }) {
   return <nav aria-label={mobile ? 'Main navigation' : 'Workspace'} className={mobile ? 'mobile-nav' : 'side-nav'}>
-    {navigation.map(({ id, title, icon: Icon }) => <a key={id} href={`#${id}`} aria-current={active === id ? 'page' : undefined}>
-      <span className="nav-icon"><Icon size={19} /></span><span>{title}</span>{!mobile && active === id && <ChevronRight className="nav-chevron" size={16} />}
+    {navigation.map(({ id, title, shortTitle, icon: Icon }) => <a key={id} href={`#${id}`} aria-current={active === id ? 'page' : undefined} aria-label={title}>
+      <span className="nav-icon"><Icon size={mobile ? 18 : 19} /></span><span>{mobile ? shortTitle : title}</span>{!mobile && active === id && <ChevronRight className="nav-chevron" size={16} />}
     </a>)}
   </nav>;
 }

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { BookOpen, Cloud, FileSearch, Loader2, NotebookPen, Pin, Plus, Send, Sparkles, Trash2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { BookOpen, Check, Cloud, Copy, FileSearch, Loader2, NotebookPen, Pin, Plus, RotateCcw, Send, Sparkles, Trash2 } from 'lucide-react';
 import {
   subscribeCloudNotes,
   saveCloudNote,
@@ -13,22 +13,29 @@ import { StudyKitViewer } from './AiKitModal.jsx';
 
 const COURSE_OPTIONS = [
   { id: '', label: 'All BIT Year 2' },
-  { id: 'FN200', label: 'FN200 · Principles of Finance' },
-  { id: 'ST119', label: 'ST119 · Operations Research (Simplex)' },
+  { id: 'FN200', label: 'FN200 · Finance' },
+  { id: 'ST119', label: 'ST119 · Simplex (OR)' },
   { id: 'IS274', label: 'IS274 · OOAD & UML' },
-  { id: 'IS264', label: 'IS264 · Database Systems & SQL' },
-  { id: 'networking', label: 'Networking (IP & Subnetting)' },
-  { id: 'CS243', label: 'CS243 · Computer Administration' },
+  { id: 'IS264', label: 'IS264 · Databases' },
+  { id: 'networking', label: 'Networking' },
+  { id: 'CS243', label: 'CS243 · Comp Admin' },
   { id: 'IS237', label: 'IS237 · Algorithms' },
 ];
 
 const QUICK_PROMPTS = [
-  { label: 'PV vs FV formula (FN200)', course: 'FN200', prompt: 'Nielezee tofauti ya Present Value na Future Value na formula zake kwa mfano rahisi.' },
-  { label: 'Simplex Cj − Zj pivot', course: 'ST119', prompt: 'Nielezee jinsi ya kuchagua entering variable, pivot row na kuupdate tableau kwa kutumia Cj - Zj.' },
-  { label: 'Software myths (IS274)', course: 'IS274', prompt: 'Fupisha management, customer, na developer software myths za IS274 na mifano ya mtihani.' },
-  { label: 'SQL Normalization 1NF–3NF', course: 'IS264', prompt: 'Eleza 1NF, 2NF na 3NF kwa mfano mfupi wa jedwali la chuo.' },
-  { label: 'VLSM Subnetting steps', course: 'networking', prompt: 'Nipe hatua rahisi za kufanya VLSM subnetting kwa mtihani wa Networking.' },
+  { label: 'PV vs FV (FN200)', course: 'FN200', prompt: 'Nielezee tofauti ya Present Value na Future Value na formula zake kwa mfano rahisi.' },
+  { label: 'Simplex Cj − Zj', course: 'ST119', prompt: 'Nielezee jinsi ya kuchagua entering variable, pivot row na kuupdate tableau kwa kutumia Cj - Zj.' },
+  { label: 'Software myths', course: 'IS274', prompt: 'Fupisha management, customer, na developer software myths za IS274 na mifano ya mtihani.' },
+  { label: '1NF–3NF SQL', course: 'IS264', prompt: 'Eleza 1NF, 2NF na 3NF kwa mfano mfupi wa jedwali la chuo.' },
+  { label: 'VLSM Subnetting', course: 'networking', prompt: 'Nipe hatua rahisi za kufanya VLSM subnetting kwa mtihani wa Networking.' },
 ];
+
+const WELCOME_MSG = {
+  id: 'welcome',
+  role: 'assistant',
+  text: 'Karibu StudyDesk AI (EC2 n8n)! Niulize swali lolote la FN200 Finance, ST119 Simplex, IS274 OOAD, IS264 SQL, Networking, CS243 au IS237 — kwa Swanglish au English.',
+  model: 'n8n-ec2',
+};
 
 const LOCAL_NOTES_KEY = 'studydesk:web-notes-v1';
 
@@ -48,17 +55,12 @@ export default function StudyAi({ authState, onOpenAuth }) {
   // Tutor state
   const [prompt, setPrompt] = useState('');
   const [attachedNoteId, setAttachedNoteId] = useState('');
-  const [messages, setMessages] = useState([
-    {
-      id: 'welcome',
-      role: 'assistant',
-      text: 'Karibu StudyDesk AI (EC2 n8n)! Niulize swali lolote la FN200 Finance, ST119 Simplex, IS274 OOAD, IS264 SQL, Networking, CS243 au IS237 — kwa Swanglish au English.',
-      model: 'n8n-ec2',
-    },
-  ]);
+  const [messages, setMessages] = useState([WELCOME_MSG]);
   const [recentHistory, setRecentHistory] = useState([]);
   const [tutorBusy, setTutorBusy] = useState(false);
   const [tutorError, setTutorError] = useState('');
+  const [copiedId, setCopiedId] = useState('');
+  const feedRef = useRef(null);
 
   // Analyzer state
   const [analyzeTitle, setAnalyzeTitle] = useState('');
@@ -77,6 +79,12 @@ export default function StudyAi({ authState, onOpenAuth }) {
   const [noteBusy, setNoteBusy] = useState(false);
 
   useEffect(() => {
+    if (feedRef.current) {
+      feedRef.current.scrollTop = feedRef.current.scrollHeight;
+    }
+  }, [messages, tutorBusy]);
+
+  useEffect(() => {
     if (!user?.uid) {
       setNotes(readLocalNotes());
       setRecentHistory([]);
@@ -92,6 +100,14 @@ export default function StudyAi({ authState, onOpenAuth }) {
       unsubChats();
     };
   }, [user?.uid]);
+
+  async function copyReply(id, text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((curr) => (curr === id ? '' : curr)), 1800);
+    } catch {}
+  }
 
   async function sendTutorMessage(customText = '', customCourse = '') {
     const text = (customText || prompt).trim();
@@ -217,28 +233,36 @@ export default function StudyAi({ authState, onOpenAuth }) {
 
   return (
     <>
-      <section className="hero secondary-hero" aria-labelledby="page-title">
+      <section className="hero secondary-hero ai-hero" aria-labelledby="page-title">
         <div className="hero-copy">
-          <span className="hero-label"><Sparkles size={17} /> EC2 N8N AI HUB · CLOUD SYNC</span>
+          <span className="hero-label"><Sparkles size={16} /> EC2 N8N AI HUB · CLOUD SYNC</span>
           <h1 id="page-title">StudyDesk AI<span>.</span></h1>
-          <p>Swanglish & English step-by-step tutor, PDF/notes quiz generator, and real-time notes synced with your Android APK.</p>
+          <p>Swanglish & English step-by-step tutor, instant note quizzes, and real-time class notes synced with your Android APK.</p>
           <div className="hero-meta">
-            <Cloud size={16} /> {user ? `Synced as ${user.email || user.displayName}` : 'Sign in for cloud sync across Web & APK'}
+            <Cloud size={15} /> {user ? `Synced as ${user.email || user.displayName}` : 'Sign in for cloud sync across Web & APK'}
           </div>
         </div>
         <div className="hero-emblem" aria-hidden="true"><Sparkles size={142} strokeWidth={1.15} /></div>
       </section>
 
-      <div className="ai-hub-tabs" role="tablist" aria-label="StudyDesk AI tools">
-        <button type="button" role="tab" className="ai-tab-btn" aria-selected={tab === 'tutor'} onClick={() => setTab('tutor')}>
-          <Sparkles size={16} aria-hidden="true" /> AI Study Tutor
-        </button>
-        <button type="button" role="tab" className="ai-tab-btn" aria-selected={tab === 'analyzer'} onClick={() => setTab('analyzer')}>
-          <FileSearch size={16} aria-hidden="true" /> Notes → Summary & Quiz
-        </button>
-        <button type="button" role="tab" className="ai-tab-btn" aria-selected={tab === 'notes'} onClick={() => setTab('notes')}>
-          <NotebookPen size={16} aria-hidden="true" /> Synced Class Notes ({notes.length})
-        </button>
+      <div className="ai-hub-bar">
+        <div className="ai-hub-tabs" role="tablist" aria-label="StudyDesk AI tools">
+          <button type="button" role="tab" className="ai-tab-btn" aria-selected={tab === 'tutor'} onClick={() => setTab('tutor')}>
+            <Sparkles size={15} aria-hidden="true" /> <span>AI Tutor</span>
+          </button>
+          <button type="button" role="tab" className="ai-tab-btn" aria-selected={tab === 'analyzer'} onClick={() => setTab('analyzer')}>
+            <FileSearch size={15} aria-hidden="true" /> <span>Quiz Maker</span>
+          </button>
+          <button type="button" role="tab" className="ai-tab-btn" aria-selected={tab === 'notes'} onClick={() => setTab('notes')}>
+            <NotebookPen size={15} aria-hidden="true" /> <span>Notes ({notes.length})</span>
+          </button>
+        </div>
+
+        {tab === 'tutor' && messages.length > 1 && (
+          <button type="button" className="sd-btn-sm" onClick={() => { setMessages([WELCOME_MSG]); setTutorError(''); }}>
+            <RotateCcw size={14} aria-hidden="true" /> New chat
+          </button>
+        )}
       </div>
 
       {tab === 'tutor' && (
@@ -254,7 +278,7 @@ export default function StudyAi({ authState, onOpenAuth }) {
               </select>
               {notes.length > 0 && (
                 <select aria-label="Attach synced note" className="sd-select" value={attachedNoteId} onChange={(e) => setAttachedNoteId(e.target.value)}>
-                  <option value="">No attached note</option>
+                  <option value="">Attach note (optional)</option>
                   {notes.map((n) => <option key={n.id} value={n.id}>Note: {n.title}</option>)}
                 </select>
               )}
@@ -277,12 +301,20 @@ export default function StudyAi({ authState, onOpenAuth }) {
               ))}
             </div>
 
-            <div className="ai-chat-feed" aria-live="polite">
+            <div className="ai-chat-feed" ref={feedRef} aria-live="polite">
               {messages.map((m) => (
                 <div key={m.id} className={`ai-bubble ${m.role}`}>
                   <div className="ai-bubble-meta">
                     <span>{m.role === 'user' ? 'You' : 'StudyDesk AI'}</span>
-                    {m.model && <span>{m.model}</span>}
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                      {m.model && <span>{m.model}</span>}
+                      {m.role === 'assistant' && m.id !== 'welcome' && (
+                        <button type="button" className="sd-btn-sm" style={{ minHeight: 24, padding: '2px 7px', fontSize: 11 }} onClick={() => copyReply(m.id, m.text)}>
+                          {copiedId === m.id ? <Check size={12} /> : <Copy size={12} />}
+                          <span>{copiedId === m.id ? 'Copied' : 'Copy'}</span>
+                        </button>
+                      )}
+                    </span>
                   </div>
                   <p className="ai-bubble-text">{m.text}</p>
                 </div>
@@ -303,21 +335,29 @@ export default function StudyAi({ authState, onOpenAuth }) {
                 placeholder="Uliza chochote (mfano: Nisaidie kukokotoa NPV, au eleza pivot ya Simplex hatua kwa hatua)…"
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
+                onKeyDown={(e) => {
+                  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    sendTutorMessage();
+                  }
+                }}
               />
               <div className="ai-composer-foot">
-                <span className="sd-status-line"><BookOpen size={15} /> Powered by EC2 n8n (Groq + Gemini)</span>
+                <span className="sd-status-line"><BookOpen size={15} /> EC2 n8n · Groq + Gemini</span>
                 <button className="button primary" type="submit" disabled={tutorBusy || !prompt.trim()}>
-                  <Send size={16} aria-hidden="true" /> Ask AI Tutor
+                  <Send size={15} aria-hidden="true" /> Ask AI Tutor
                 </button>
               </div>
             </form>
           </section>
 
           <aside className="ai-panel" aria-label="Saved AI sessions">
-            <h3>Recent synced chats</h3>
+            <div className="ai-panel-head">
+              <h3>Recent synced chats</h3>
+            </div>
             {!user ? (
               <>
-                <p className="note-body-preview">Sign in to save your AI explanations and access them across your phone APK and browser.</p>
+                <p className="note-body-preview">Sign in to save your AI explanations and access them across your Android APK and browser.</p>
                 <button className="button secondary" type="button" onClick={onOpenAuth}>Sign in to sync</button>
               </>
             ) : recentHistory.length === 0 ? (
@@ -325,14 +365,24 @@ export default function StudyAi({ authState, onOpenAuth }) {
             ) : (
               <div className="notes-list">
                 {recentHistory.slice(0, 6).map((item) => (
-                  <article className="note-card" key={item.id}>
+                  <button
+                    type="button"
+                    className="note-card"
+                    style={{ textAlign: 'left' }}
+                    key={item.id}
+                    onClick={() => setMessages([
+                      WELCOME_MSG,
+                      { id: `${item.id}-u`, role: 'user', text: item.prompt },
+                      { id: item.id, role: 'assistant', text: item.reply, model: item.model },
+                    ])}
+                  >
                     <div className="note-card-head">
                       <span className="vault-badge">{item.course}</span>
                       <span className="vault-meta">{item.model}</span>
                     </div>
-                    <strong>{item.prompt.slice(0, 90)}</strong>
-                    <p className="note-body-preview">{item.reply.slice(0, 140)}…</p>
-                  </article>
+                    <strong>{item.prompt.slice(0, 88)}</strong>
+                    <p className="note-body-preview">{item.reply.slice(0, 120)}…</p>
+                  </button>
                 ))}
               </div>
             )}
@@ -343,14 +393,14 @@ export default function StudyAi({ authState, onOpenAuth }) {
       {tab === 'analyzer' && (
         <div className="ai-grid">
           <section className="ai-panel" aria-label="AI Notes Analyzer">
-            <h3>Paste lecture notes → Instant Summary & 5-Question Quiz</h3>
+            <h3>Paste lecture notes → Summary & 5-Question Quiz</h3>
             <p className="note-body-preview">
-              Want to scan a full PDF or whiteboard photo? Upload it in <strong>Materials → My cloud study files</strong> and tap <strong>AI Summary & Quiz</strong>.
+              Want to scan a full PDF or whiteboard photo? Upload it in <strong>Files → My cloud study files</strong> and tap <strong>AI Summary & Quiz</strong>.
             </p>
             <div className="ai-controls-row">
               <input
                 className="sd-input"
-                style={{ flex: 1, minWidth: 180 }}
+                style={{ flex: '2 1 180px' }}
                 placeholder="Topic or lecture title (e.g. FN200 Risk & Return)"
                 value={analyzeTitle}
                 onChange={(e) => setAnalyzeTitle(e.target.value)}
@@ -365,7 +415,7 @@ export default function StudyAi({ authState, onOpenAuth }) {
             </div>
             <textarea
               className="sd-textarea"
-              style={{ minHeight: 160 }}
+              style={{ minHeight: 150 }}
               placeholder="Paste your class notes, handout excerpt, or revision text here…"
               value={analyzeText}
               onChange={(e) => setAnalyzeText(e.target.value)}
@@ -418,14 +468,14 @@ export default function StudyAi({ authState, onOpenAuth }) {
         <div className="ai-grid">
           <section className="ai-panel" aria-label="Create class note">
             <h3>{user ? 'Synced Class Notes (Web ↔ APK)' : 'Local Class Notes (Sign in to sync)'}</h3>
-            <form className="ai-composer" onSubmit={handleSaveNote}>
+            <form className="ai-composer" style={{ borderTop: 0, paddingTop: 0 }} onSubmit={handleSaveNote}>
               <div className="ai-controls-row">
                 <select className="sd-select" value={noteCourse} onChange={(e) => setNoteCourse(e.target.value)}>
                   {COURSE_OPTIONS.filter((c) => c.id).map((c) => <option key={c.id} value={c.id}>{c.id}</option>)}
                 </select>
                 <input
                   className="sd-input"
-                  style={{ flex: 1, minWidth: 180 }}
+                  style={{ flex: '2 1 180px' }}
                   placeholder="Note title (e.g. Simplex Big-M reminder)"
                   value={noteTitle}
                   onChange={(e) => setNoteTitle(e.target.value)}

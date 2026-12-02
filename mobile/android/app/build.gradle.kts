@@ -20,10 +20,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
     androidResources {
         // The greeting player opens a seekable raw-resource descriptor.
         noCompress += "mp3"
@@ -40,6 +36,12 @@ android {
         versionName = flutter.versionName
     }
 
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
     if (smokeInstall) {
         buildTypes.named("debug") {
             // Test beside an installed StudyDesk with a different signing key.
@@ -51,6 +53,12 @@ android {
 
 flutter {
     source = "../.."
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }
 
 dependencies {
